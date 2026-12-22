@@ -45,7 +45,7 @@ struct Opts {
     /// Probe a tunnel that has been quiet this many seconds before the next connect (0 = off).
     #[arg(long, global = true, default_value_t = 10)]
     liveness_after: u64,
-    /// DoH resolver as [name=]IP@hostname; repeat to replace the defaults (quad9, mullvad, cloudflare).
+    /// DoH resolver as [name=]IP@hostname; repeat to replace the defaults (quad9, cloudflare).
     #[arg(long = "doh", global = true)]
     doh: Vec<String>,
     /// nym-api URL.

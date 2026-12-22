@@ -54,11 +54,10 @@ impl DohServer {
     }
 }
 
-/// Quad9, Mullvad and Cloudflare: no client-subnet forwarding from the first two, all three speak HTTP/2 DoH.
+/// Quad9 first (no client-subnet forwarding), then Cloudflare. Both speak HTTP/2 DoH.
 pub fn default_servers() -> Vec<DohServer> {
     vec![
         DohServer::new("quad9", "9.9.9.9", "dns.quad9.net"),
-        DohServer::new("mullvad", "194.242.2.2", "dns.mullvad.net"),
         DohServer::new("cloudflare", "1.1.1.1", "cloudflare-dns.com"),
     ]
 }

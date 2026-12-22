@@ -141,7 +141,7 @@ connection, and talk to the server over its stdin and stdout. mixpool (Python) a
    drops everything after it fails here, not on your first real connection. The resolver connection stays open,
    so the first real lookup is warm.
 5. **DNS.** Names are resolved with DNS-over-HTTPS (RFC 8484) through the tunnel. The resolvers are Quad9
-   (`9.9.9.9`), Mullvad (`194.242.2.2`) and Cloudflare (`1.1.1.1`), dialed at those pinned IPs and verified by
+   (`9.9.9.9`) and Cloudflare (`1.1.1.1`), dialed at those pinned IPs and verified by
    hostname, over HTTP/2 connections that stay open. Queries carry ID 0, no client subnet, no cookie, and are
    padded to 128 bytes (RFC 8467). Answers are cached for their TTL (30 s to 1 h). NXDOMAIN is final; if every
    resolver fails, that counts against the tunnel, not the name.
