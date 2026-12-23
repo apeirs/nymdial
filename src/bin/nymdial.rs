@@ -474,7 +474,34 @@ fn error_event(e: &Error) -> serde_json::Value {
 /// Copy `input` to `stream` and `stream` to `output` until the server closes the stream. When `input` ends
 /// first, the write side is shut down (TCP FIN / TLS close_notify) and the answer is still read to the end.
 /// Returns the bytes sent (`None` if the input was still open) and received.
-async fn pipe<S, I, O>(stream: S, mut input: I, mut output: O) -> (Option<u64>, u64)
+/// Copy until end of stream or an error. Returns the bytes copied either way, and the error if there was one, so a
+/// connection that was cut can't pass for a normal close.
+async fn copy_counted<R, W>(r: &mut R, w: &mut W) -> (u64, Option<std::io::Error>)
+where
+    R: AsyncRead + Unpin,
+    W: AsyncWrite + Unpin,
+{
+    let mut buf = vec![0u8; 16 * 1024];
+    let mut n = 0;
+    loop {
+        let got = match r.read(&mut buf).await {
+            Ok(0) => return (n, None),
+            Ok(got) => got,
+            Err(e) => return (n, Some(e)),
+        };
+        if let Err(e) = w.write_all(&buf[..got]).await {
+            return (n, Some(e));
+        }
+        if let Err(e) = w.flush().await {
+            return (n, Some(e));
+        }
+        n += got as u64;
+    }
+}
+
+/// What `pipe` moved: bytes sent (None while the input is still open), bytes received, and why receiving ended if it
+/// wasn't a normal close.
+async fn pipe<S, I, O>(stream: S, mut input: I, mut output: O) -> (Option<u64>, u64, Option<std::io::Error>)
 where
     S: AsyncRead + AsyncWrite + Send + 'static,
     I: AsyncRead + Unpin + Send + 'static,
@@ -483,15 +510,14 @@ where
     let (mut r, mut w) = tokio::io::split(stream);
     let (tx, mut rx) = tokio::sync::oneshot::channel();
     let up = tokio::spawn(async move {
-        let n = tokio::io::copy(&mut input, &mut w).await.unwrap_or(0);
+        let (n, _) = copy_counted(&mut input, &mut w).await;
         let _ = tx.send(n);
         let _ = w.shutdown().await;
     });
-    let down = tokio::io::copy(&mut r, &mut output).await.unwrap_or(0);
-    let _ = output.flush().await;
+    let (down, err) = copy_counted(&mut r, &mut output).await;
     let sent = rx.try_recv().ok();
     up.abort();
-    (sent, down)
+    (sent, down, err)
 }
 
 async fn connect_cmd(o: &Opts, host: &str, port: u16, tls: bool, events: bool) -> Result<(), Error> {
@@ -526,10 +552,14 @@ async fn connect_cmd(o: &Opts, host: &str, port: u16, tls: bool, events: bool) -
         emit(&connected_event(&info, host, port, tls, tunnel, t2.elapsed()));
     }
     eprintln!("connected to {host}:{port}{} via exit {} in {}", if tls { " (TLS)" } else { "" }, info.exit.label(), secs(t.elapsed()));
-    let (sent, recvd) = pipe(s, stdin, stdout).await;
+    let (sent, recvd, err) = pipe(s, stdin, stdout).await;
+    let how = match err {
+        Some(e) => format!("connection ended with an error ({e})"),
+        None => "closed by the server".to_string(),
+    };
     match sent {
-        Some(n) => eprintln!("closed by the server: {n} bytes sent, {recvd} received"),
-        None => eprintln!("closed by the server: {recvd} bytes received (input still open)"),
+        Some(n) => eprintln!("{how}: {n} bytes sent, {recvd} received"),
+        None => eprintln!("{how}: {recvd} bytes received (input still open)"),
     }
     d.shutdown().await;
     Ok(())
@@ -682,11 +712,34 @@ mod tests {
         let (input, mut feed) = tokio::io::duplex(64);
         feed.write_all(b"hello").await.unwrap(); // `feed` stays open, like stdin of a live parent
         let mut out = Vec::new();
-        let (_, recvd) = tokio::time::timeout(Duration::from_secs(5), pipe(client, input, &mut out)).await.expect("pipe must end when the server closes");
+        let (_, recvd, err) = tokio::time::timeout(Duration::from_secs(5), pipe(client, input, &mut out)).await.expect("pipe must end when the server closes");
         srv.await.unwrap();
         assert_eq!(out, b"pong:hello");
         assert_eq!(recvd, 10);
+        assert!(err.is_none());
         drop(feed);
+    }
+
+    /// Hands out `data`, then fails: a connection cut in the middle.
+    struct Cut(&'static [u8]);
+    impl AsyncRead for Cut {
+        fn poll_read(mut self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>, buf: &mut tokio::io::ReadBuf<'_>) -> std::task::Poll<std::io::Result<()>> {
+            if self.0.is_empty() {
+                return std::task::Poll::Ready(Err(std::io::ErrorKind::UnexpectedEof.into()));
+            }
+            buf.put_slice(self.0);
+            self.0 = b"";
+            std::task::Poll::Ready(Ok(()))
+        }
+    }
+
+    #[tokio::test]
+    async fn pipe_counts_what_arrived_before_an_error_and_reports_it() {
+        let mut out = Vec::new();
+        let stream = tokio::io::join(Cut(b"partial"), tokio::io::sink());
+        let (_, recvd, err) = pipe(stream, tokio::io::empty(), &mut out).await;
+        assert_eq!((out.as_slice(), recvd), (&b"partial"[..], 7));
+        assert_eq!(err.map(|e| e.kind()), Some(std::io::ErrorKind::UnexpectedEof));
     }
 
     #[tokio::test]
@@ -698,7 +751,7 @@ mod tests {
             server.write_all(&req).await.unwrap();
         });
         let mut out = Vec::new();
-        let (sent, _) = tokio::time::timeout(Duration::from_secs(5), pipe(client, &b"GET / HTTP/1.0\r\n\r\n"[..], &mut out)).await.unwrap();
+        let (sent, _, _) = tokio::time::timeout(Duration::from_secs(5), pipe(client, &b"GET / HTTP/1.0\r\n\r\n"[..], &mut out)).await.unwrap();
         srv.await.unwrap();
         assert_eq!(out, b"GET / HTTP/1.0\r\n\r\n");
         assert_eq!(sent, Some(18));

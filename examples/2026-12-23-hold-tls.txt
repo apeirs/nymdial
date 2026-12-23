@@ -44,4 +44,5 @@ stderr: connected to electrum.blockstream.info:50002 (TLS) via exit node 2229 (J
 +  613s ping 37: ok 1.20s
 # held 613 s on one connection: 37 pings ok, 0 failed; median 1.15 s, max 4.25 s
 stderr: closed by the server: 1915 bytes sent, 0 received
+# The "0 received" is wrong: this build lost the count when the connection ended with a read error. Fixed since; the replies above did arrive.
 exit 0
