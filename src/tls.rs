@@ -6,6 +6,7 @@ use std::sync::Arc;
 use tokio_rustls::TlsConnector;
 
 /// A connector that verifies certificates against the webpki roots and offers `alpn` (may be empty).
+#[allow(deprecated)] // rustls 0.23.48+ deprecates ring for lacking post-quantum key exchange
 pub fn connector(alpn: &[&[u8]]) -> TlsConnector {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());

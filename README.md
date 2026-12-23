@@ -18,12 +18,15 @@ let dialer = nymdial::Dialer::start(nymdial::Config::default()).await?;
 let stream = dialer.connect_tls("blockstream.info", 443).await?;   // tokio AsyncRead + AsyncWrite
 ```
 
-> **Status, 2026-11-08: works on mainnet, but the stock IPR path stalls; the cause is upstream and found.** On
-> nym-sdk / nym-smolmix 1.21.6, an IPR tunnel stops receiving for good as soon as one reply frame from the exit
-> is lost: the SDK's `MixnetStream` waits for the missing sequence number and holds every later frame behind it.
-> A raw nym-smolmix loop with no nymdial code stalls the same way (2 of 10 tunnels lived 2 minutes). With a
-> 1.5 s gap skip patched into the SDK, 10 of 10 did. See "Known problem". nymdial ships on stock nym-sdk with a
-> liveness probe that fails over quickly; for long-lived connections, wait for the upstream fix.
+> **Status, 2026-12-23 (0.2.0): the stall on long connections is fixed upstream, and nymdial now builds on that
+> fix.** On nym-sdk 1.21.6 to 4.0.0, an IPR tunnel stops receiving for good once one reply frame from the exit is
+> lost. [nymtech/nym#7416](https://github.com/nymtech/nym/pull/7416) skips the lost frame after 1.5 s; it was merged
+> into nym's `develop` branch on 2026-12-23. In a same-day test, 3 of 10 tunnels on 4.0.0 still answered after two
+> minutes, against 10 of 10 on the fixed code. Single requests still fail now and then: 9 of 162 on the fixed code.
+> See "The stall, and the fix".
+>
+> **No crate release has the fix yet**, so nymdial depends on nym-sdk and nym-smolmix **by git, pinned to the merge
+> commit** `551b68d3`. That is unreleased code. nymdial goes back to crates.io versions once a release has the fix.
 
 ## Why
 
@@ -33,13 +36,13 @@ local port. Or it can link Nym's Rust crates. Nym's own [`nym-smolmix`](https://
 does the hard part there: a userspace TCP/IP stack (smoltcp) over an IP Packet Router (IPR) exit gateway, with a
 `TcpStream` that works with tokio, rustls, hyper and tonic.
 
-What `nym-smolmix` 1.21.6 does not do yet, and what a wallet needs before it can rely on it:
+What `nym-smolmix` does not do yet, and what a wallet needs before it can rely on it:
 
 - **Names.** `tcp_connect` takes a `SocketAddr`. Resolving the host with the system resolver would hand every
   server name, with your IP, to your ISP or DNS provider. nymdial resolves names through the mixnet.
 - **Exits that don't work.** `nym-smolmix` picks one exit at random, weighted by its directory score, and if
-  that exit doesn't answer, setup fails after up to 75 s. In my live runs (below), 28 of 47 exits that
-  completed the IPR handshake then carried no traffic at all. nymdial tries exits one after another with a short budget
+  that exit doesn't answer, setup fails after up to 75 s. In my first live runs (November, nym-sdk 1.21.6), 28 of 47
+  exits completed the IPR handshake and then carried no traffic at all. nymdial tries exits one after another with a short budget
   each, checks every new tunnel with a real lookup before handing it out, and moves to a new exit when a running
   tunnel stops working.
 - **Timeouts.** Without them, a stalled mixnet connect waits forever. Every step in nymdial has a budget, and
@@ -56,7 +59,15 @@ nymdial = { git = "https://github.com/apeirs/nymdial" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
-The first build compiles nym-sdk and takes a few minutes (3.5 min on a 16-thread desktop, about 630 crates).
+Needs Rust 1.94 or newer (nym-sdk 4.0.0 pulls in sqlx 0.9.1, which asks for it). The first build compiles nym-sdk and
+takes a few minutes (9 minutes with 12 jobs on my laptop).
+
+What the git pin means for a library user:
+
+- Cargo downloads the nym repository on the first build: about 410 MB in `~/.cargo/git`.
+- If your own crate also uses `nym-sdk` or `nym-smolmix`, give it the same `git` and `rev`. With the crates.io 4.0.0
+  next to it, Cargo builds both copies and their types don't match.
+- crates.io doesn't accept git dependencies, so a crate that depends on nymdial can't be published there for now.
 
 ```rust
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -146,14 +157,15 @@ connection, and talk to the server over its stdin and stdout. mixpool (Python) a
    padded to 128 bytes (RFC 8467). Answers are cached for their TTL (30 s to 1 h). NXDOMAIN is final; if every
    resolver fails, that counts against the tunnel, not the name.
 6. **Connect.** If the tunnel has been quiet for 10 s, a quick DoH probe first, and a new exit if it fails
-   (see "Known problem"). Then TCP through the tunnel within `connect_timeout` (30 s). If it times out, nymdial runs the
-   health check. If the tunnel fails it (or the tunnel's channel is closed), nymdial moves to the next exit
+   (see "The stall, and the fix"). Then TCP through the tunnel within `connect_timeout` (30 s). If it times out,
+   nymdial runs the health check. If the tunnel fails it (or the tunnel's channel is closed), nymdial moves to the next exit
    and tries the connect once more. If the tunnel is fine, the error is yours: the server is down, or the
    exit policy blocks the port.
 
-## Proof it works (live, Nym mainnet, 2026-11-08)
+## Proof it works (live, Nym mainnet, 2026-11-08, nymdial 0.1.0 on nym-sdk 1.21.6)
 
-Raw output of every run is in `examples/`.
+Raw output of every run is in `examples/`. These are the November runs, before the upstream fix; the December runs on
+0.2.0 are in the next section.
 
 Every "the server saw" line below is an IP-echo service answering through the mixnet, with the IP looked up in
 the nym-api node list. My own IP never appeared.
@@ -183,34 +195,69 @@ third run, `NetworkRequesterSelector::any()` picked a requester on a gateway tha
 ("no node with identity … is known"), and nothing could be sent at all. It chooses from all 892 described
 nodes, not only the active ones.
 
-## Known problem: IPR tunnels stop receiving (upstream, cause found)
+## The stall, and the fix
 
-**Symptom.** The handshake succeeds, packets flow both ways, then inbound stops for good while outbound goes on
-(83 packets out, 39 in on one tunnel). Nothing returns an error, so the app sees a stalled connection.
+**Symptom, on nym-sdk 1.21.6 to 4.0.0.** The handshake succeeds, packets flow both ways, then inbound stops for good
+while outbound goes on. Nothing returns an error, so the app sees a stalled connection.
 
-**It isn't nymdial.** `src/bin/smolmix_repro.rs` is a loop on raw nym-smolmix 1.21.6 (`Tunnel::new()`, then a
-plain-HTTP request to Cloudflare every 5 s by IP, no DNS, no TLS, up to 120 s per tunnel). Ten tunnels on stock
-1.21.6: **2 lived the full 120 s**, 6 stalled after 3, 21, 21, 32, 38 and 65 s, and 2 never received a single
-packet. Bandwidth and reply SURBs look fine in the logs: each client
-claims its free bandwidth once and never reports running low, and the reply controller logs nothing unusual.
+**Cause.** The IPR wraps every reply in a stream frame with a sequence number, and nym-sdk's `MixnetStream` delivers
+frames strictly in order. A missing frame was only skipped when a large backlog had piled up behind it (256 frames in
+1.21.6, 8 MiB in 4.0.0), which a tunnel with a few TCP connections never reaches. So one reply frame lost in the mixnet
+blocked every frame after it. Report, logs and an experimental patch:
+[nymtech/nym#7400](https://github.com/nymtech/nym/issues/7400).
 
-**Cause.** The IPR wraps every reply in a stream frame with a sequence number, and nym-sdk's `MixnetStream`
-delivers frames strictly in order. A missing frame is only skipped when 256 later frames are waiting (8 MiB of
-data on `develop`), which a tunnel with a few TCP connections never reaches. So one reply frame lost in the
-mixnet blocks every frame after it. With one debug line added to the SDK, the stall looks like this: seq 54
-never arrives, and 55, 56, … 77 pile up behind it (22 pending) while the probes time out.
+**Fix.** [#7416](https://github.com/nymtech/nym/pull/7416), merged 2026-12-23: an IPR tunnel skips a missing frame once
+later ones have waited 1.5 s, and TCP inside the tunnel retransmits what was in it.
 
-**Fix, measured.** The same repro on an SDK patched to skip a gap once later frames have waited 1.5 s: **10 of
-10 tunnels lived the full 120 s**, 174 of 175 probes answered, with 29 gaps skipped along the way. For IP packets
-that is safe: TCP retransmits what was in the lost frame. The patch and the logs are in
-[nymtech/nym#7400](https://github.com/nymtech/nym/issues/7400). Until Nym ships a fix, nymdial depends on stock nym-sdk.
+**Measured, 2026-12-23.** `src/bin/smolmix_repro.rs` is a loop on raw nym-smolmix with no nymdial code: open a tunnel,
+then a plain-HTTP request to Cloudflare every 5 s by IP, up to 120 s, stop after two failures in a row. Ten pairs of
+tunnels, one on crates.io 4.0.0 and one on the fixed commit, started 2 s apart, all ten reported:
 
-**Mitigation in nymdial.** A tunnel that hasn't proved it is alive for 10 s gets a quick DoH probe (8 s budget)
-before the next connect, and is replaced at once if the probe fails (`Config::liveness_after`). Noticing a stall
-then takes the 8 s probe instead of up to 54 s (connect timeout plus health check). In a live run on stock
-nym-sdk, the call after a stall completed in 18 s, failover included (`examples/2026-11-08-A2-stock-liveness.txt`). It can't rescue a stream that is already open on the
-stalled tunnel: **streams have no read timeout of their own, so put a timeout on every read or request**, as the
-CLI does (30 s per HTTP exchange).
+| Pair | 4.0.0: requests ok / failed, last answer, end | `551b68d3`: ok / failed, last answer, end | frames skipped |
+|---|---|---|---|
+| 1 | 3 / 2, 16 s, **stalled** | 14 / 1, 123 s, full 2 min | 4 |
+| 2 | 0 / 2, never, **stalled** | 10 / 3, 112 s, full 2 min | 3 |
+| 3 | 4 / 2, 22 s, **stalled** | 16 / 1, 117 s, full 2 min | 2 |
+| 4 | 1 / 2, 1 s, **stalled** | 18 / 0, 121 s, full 2 min | 2 |
+| 5 | 14 / 1, 117 s, full 2 min | 17 / 0, 115 s, full 2 min | 2 |
+| 6 | 5 / 3, 52 s, **stalled** | 18 / 0, 119 s, full 2 min | 1 |
+| 7 | 6 / 2, 46 s, **stalled** | 14 / 1, 117 s, full 2 min | 2 |
+| 8 | 6 / 2, 35 s, **stalled** | 16 / 1, 115 s, full 2 min | 2 |
+| 9 | 17 / 0, 118 s, full 2 min | 15 / 1, 115 s, full 2 min | 4 |
+| 10 | 18 / 0, 121 s, full 2 min | 15 / 1, 115 s, full 2 min | 3 |
+| **Total** | **74 / 16, 3 of 10 full** | **153 / 9, 10 of 10 full** | **25** |
+
+"Stalled" means two failures in a row (15 s timeouts, all of them), which ends the run. 4.0.0 doesn't log a missing frame,
+so those logs show the stall, not its cause. To repeat it: `cargo run --release --bin smolmix_repro -- 1 5 120`; for the
+other column, set both nym crates to `"=4.0.0"` in `Cargo.toml` first. Logs:
+`examples/2026-12-23-repro-4.0.0.txt` and `examples/2026-12-23-repro-551b68d3.txt`.
+
+The commit is 25 commits after the 4.0.0 release, and other changes are in it too (cover traffic, TLS provider). So this
+compares the release with the fixed code, not the one patch by itself.
+
+**nymdial 0.2.0 itself, same day:**
+
+| Run | What happened |
+|---|---|
+| `whoami`, 10 runs in a row | 10 of 10 answered, each on the first exit tried, and each time the server saw that Nym exit's IP. Tunnel incl. health check 7.4-20.3 s (median 10.8 s), DNS+TCP+TLS 3.7-18.4 s (median 6.7 s), request 0.4-4.6 s (median 0.8 s). Six of the runs skipped a lost frame along the way |
+| `connect electrum.blockstream.info 50002 --tls`, one connection held open | 613 s on node 2229 (JP): 37 of 37 `server.ping` calls answered, one every 15 s, median 1.2 s, slowest 4.3 s. One connection only, so this shows that it can last, not how often |
+
+Logs: `examples/2026-12-23-whoami.txt` and `examples/2026-12-23-hold-tls.txt`.
+
+**What can still go wrong.**
+
+- The skip check runs when a frame arrives, so a gap can last longer than 1.5 s: in the 25 above, 1.5 to 6.2 s,
+  median 2.7 s. Expect short pauses.
+- Requests still fail now and then on a live tunnel: 9 of 162 in the table. Four got no answer within 15 s.
+  In the other five the connection closed with no data and no error, four of them within about a second of a skipped
+  frame. I haven't found the cause of those. Check that a reply is complete, and retry.
+- The fix covers `nym_smolmix::Tunnel`, which nymdial uses. Streams opened directly with nym-sdk's `open_stream()` keep
+  strict ordering.
+
+**Liveness check in nymdial.** It stays, because an exit can also just go away. A tunnel that hasn't proved it is alive
+for 10 s gets a quick DoH probe (8 s budget) before the next connect, and is replaced at once if the probe fails
+(`Config::liveness_after`). It can't rescue a stream that is already open: **streams have no read timeout of their own,
+so put a timeout on every read or request**, as the CLI does (30 s per HTTP exchange).
 
 ## Limits, plainly
 
@@ -223,14 +270,13 @@ CLI does (30 s per HTTP exchange).
   example one exit per transaction broadcast.
 - **What leaves outside the mixnet:** the nym-api directory fetch, and nym-sdk's own lookup of the entry
   gateway's hostname. Both say "this IP uses Nym", nothing more.
-- **A stalled tunnel gives no error.** nymdial probes a tunnel that has been quiet for 10 s before the next
-  connect, and fails over when the probe fails. Streams already open on a stalled tunnel stay stalled; they
-  are not moved to the new one. Put your own timeout on reads.
+- **A dead tunnel gives no error.** nymdial probes a tunnel that has been quiet for 10 s before the next connect, and
+  fails over when the probe fails. Streams already open on a dead tunnel are not moved to the new one. Put your own
+  timeout on reads.
 - **Exit policy.** Exits enforce the Nym exit policy, so some ports are refused at the exit. The common wallet
-  ports (443, 50002) worked in the runs below.
-- **Dependency pins.** nym-sdk 1.21.6 asks for its sibling crates as `^1.21.6`, and the 1.22.x siblings that a
-  fresh resolution picks don't compile against it. `Cargo.toml` pins the whole nym crate family to 1.21.6 so
-  the crate builds as a dependency. Moving to a newer nym-sdk means moving all the pins together.
+  ports (443, 50002) worked in these runs.
+- **Unreleased dependency.** nymdial is pinned to one commit of nym's `develop` branch, not to a release, until a crate
+  release has the stall fix (see "Use" for what that means in your own project).
 - **Not audited.** It's a thin layer over Nym's crates (about 1,100 lines of library code, plus the CLI and
   tests), and it hasn't had an external review.
 

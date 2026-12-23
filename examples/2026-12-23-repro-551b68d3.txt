@@ -1,0 +1,257 @@
+# smolmix_repro on nym-sdk/nym-smolmix 551b68d3: 10 tunnels, one per pair, started 2 s apart from the other arm, order alternated. All 10 are here.
+
+===== pair 1
+# arm=fix pair=1 start=2026-12-23T15:35:30Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	2.8	fail	14	1	123	max_life	185.254.197.241
+exit=0
+--- log
+2026-12-23T15:35:31.232996Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:35:31.235940Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 5zM7mnmx2oR8YgA611hqaySJ6azRyTBdKFHCcUuArK2q.DRTdsF7XibQ9ajzwjKzSj9jTx9PMt8TFjApA1PR6D6q1@D7gPSUZYWKMTZ34eCZvpifnatcqWYXfDiZADrogKkh5t (Gateway: D7gPSUZYWKMTZ34eCZvpifnatcqWYXfDiZADrogKkh5t, version: 1.46.0)
+2026-12-23T15:35:32.178331Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:35:32.223885Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 5zM7mnmx2oR8YgA611hqaySJ6azRyTBdKFHCcUuArK2q.DRTdsF7XibQ9ajzwjKzSj9jTx9PMt8TFjApA1PR6D6q1@D7gPSUZYWKMTZ34eCZvpifnatcqWYXfDiZADrogKkh5t
+2026-12-23T15:35:33.142320Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.21.127, IPv6: fc00::157f, MTU: 1500
+2026-12-23T15:35:33.142421Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.21.127
+2026-12-23T15:35:33.142580Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:35:42.282426Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x4dbaef248f21bf9e): seq 1 missing while later frames waited 5.575924187s, skipping to 2 (3 messages pending)
+2026-12-23T15:35:42.282487Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +10s: no ip= in 0 bytes
+2026-12-23T15:35:49.010470Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x4dbaef248f21bf9e): seq 6 missing while later frames waited 5.715700079s, skipping to 7 (2 messages pending)
+2026-12-23T15:35:49.010528Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:35:53.289192Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x4dbaef248f21bf9e): seq 11 missing while later frames waited 1.756279925s, skipping to 12 (3 messages pending)
+2026-12-23T15:35:53.289313Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:36:25.079271Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x4dbaef248f21bf9e): seq 30 missing while later frames waited 1.952370402s, skipping to 31 (2 messages pending)
+2026-12-23T15:36:25.079339Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:36:44.794582Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x4dbaef248f21bf9e): dropping old seq 30 (expected >= 41)
+2026-12-23T15:37:40.741248Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:37:40.741322Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=79 packets_received=88
+2026-12-23T15:37:40.741346Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:37:40.743154Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:37:40.745201Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 2
+# arm=fix pair=2 start=2026-12-23T15:37:40Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	9.2	ok	10	3	112	max_life	128.127.180.149
+exit=0
+--- log
+2026-12-23T15:37:41.904297Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:37:41.904371Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: A7hBtJUHzH8uciK4UoDBVQAfzggaHDTdx3cDnFyigzNL.E24WfLiZktJNVUaxa6EnU7BqRoNz1n5YYgHb512WYj92@2Z2xnZNnaCnL1ERtDxzfSfVAnzt68Y5W7RNsSG6NMG2v (Gateway: 2Z2xnZNnaCnL1ERtDxzfSfVAnzt68Y5W7RNsSG6NMG2v, version: 1.46.0)
+2026-12-23T15:37:46.073710Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:37:46.359042Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at A7hBtJUHzH8uciK4UoDBVQAfzggaHDTdx3cDnFyigzNL.E24WfLiZktJNVUaxa6EnU7BqRoNz1n5YYgHb512WYj92@2Z2xnZNnaCnL1ERtDxzfSfVAnzt68Y5W7RNsSG6NMG2v
+2026-12-23T15:37:49.970340Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.11.248, IPv6: fc00::bf8, MTU: 1500
+2026-12-23T15:37:49.970454Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:37:49.970534Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.11.248
+2026-12-23T15:38:09.896428Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x03112e07a51dbb55): seq 12 missing while later frames waited 1.838354143s, skipping to 13 (3 messages pending)
+2026-12-23T15:38:09.896491Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +31s: timeout 15s
+2026-12-23T15:38:27.211608Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x03112e07a51dbb55): seq 18 missing while later frames waited 5.994654412s, skipping to 19 (2 messages pending)
+2026-12-23T15:38:27.211667Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:38:33.996491Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x03112e07a51dbb55): dropping old seq 12 (expected >= 25)
+attempt 1: probe failed at +70s: no ip= in 0 bytes
+2026-12-23T15:39:55.943042Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x03112e07a51dbb55): seq 69 missing while later frames waited 2.433253571s, skipping to 72 (2 messages pending)
+2026-12-23T15:39:55.943093Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +132s: timeout 15s
+2026-12-23T15:40:06.660889Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:40:06.660944Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=92 packets_received=85
+2026-12-23T15:40:06.660951Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:40:06.663042Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:40:06.663097Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 3
+# arm=fix pair=3 start=2026-12-23T15:40:08Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	2.7	ok	16	1	117	max_life	147.78.2.112
+exit=0
+--- log
+2026-12-23T15:40:09.693973Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:40:09.694047Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 915qP3FaE7shteB179uf88bu8DATZbkG58cmmdrJZaRv.8mwccxRchb8X9EU5CZRjbdz7G9udH6pyYAobmNMPahFK@2cJK2Cz4XJQxEGdYyNgxXJ7uQxRtVehox6PRsrQzn3sA (Gateway: 2cJK2Cz4XJQxEGdYyNgxXJ7uQxRtVehox6PRsrQzn3sA, version: 1.46.0)
+2026-12-23T15:40:10.462588Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:40:10.482712Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 915qP3FaE7shteB179uf88bu8DATZbkG58cmmdrJZaRv.8mwccxRchb8X9EU5CZRjbdz7G9udH6pyYAobmNMPahFK@2cJK2Cz4XJQxEGdYyNgxXJ7uQxRtVehox6PRsrQzn3sA
+2026-12-23T15:40:11.374296Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.213.45, IPv6: fc00::d52d, MTU: 1500
+2026-12-23T15:40:11.374370Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.213.45
+2026-12-23T15:40:11.374495Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:40:33.433786Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x77cfaec989501a83): seq 11 missing while later frames waited 5.866259269s, skipping to 12 (3 messages pending)
+2026-12-23T15:40:33.433840Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +22s: no ip= in 0 bytes
+2026-12-23T15:40:39.163358Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x77cfaec989501a83): seq 15 missing while later frames waited 4.98133796s, skipping to 17 (3 messages pending)
+2026-12-23T15:40:39.163416Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:42:13.753254Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:42:13.753302Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=84 packets_received=95
+2026-12-23T15:42:13.753327Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:42:13.759213Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:42:13.761238Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 4
+# arm=fix pair=4 start=2026-12-23T15:42:13Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	4.1	ok	18	0	121	max_life	138.226.252.54
+exit=0
+--- log
+2026-12-23T15:42:14.729581Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:42:14.729659Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: CzbqirP7AJh3MKf74G5xW4tbYXXQW9JScUfcUqpUFhFa.Gboydp3doQj5qSF5Rp29fswKxJppVZyVFNyYJdV6tkvL@CVhVBAhsoPCSU9KwF7WHgpav7JDzZ7Dw3jKAsV1EorG9 (Gateway: CVhVBAhsoPCSU9KwF7WHgpav7JDzZ7Dw3jKAsV1EorG9, version: 1.46.0)
+2026-12-23T15:42:15.606556Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:42:15.632801Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at CzbqirP7AJh3MKf74G5xW4tbYXXQW9JScUfcUqpUFhFa.Gboydp3doQj5qSF5Rp29fswKxJppVZyVFNyYJdV6tkvL@CVhVBAhsoPCSU9KwF7WHgpav7JDzZ7Dw3jKAsV1EorG9
+2026-12-23T15:42:17.958344Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.233.51, IPv6: fc00::e933, MTU: 1500
+2026-12-23T15:42:17.958417Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:42:17.958467Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.233.51
+2026-12-23T15:42:50.272931Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x809849716ffe1c09): seq 19 missing while later frames waited 3.0671604s, skipping to 20 (2 messages pending)
+2026-12-23T15:42:50.272989Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:43:10.333448Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x809849716ffe1c09): seq 32 missing while later frames waited 2.324766961s, skipping to 33 (3 messages pending)
+2026-12-23T15:43:10.333500Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:43:30.939729Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x809849716ffe1c09): dropping old seq 32 (expected >= 45)
+2026-12-23T15:44:23.581237Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:44:23.584235Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=83 packets_received=103
+2026-12-23T15:44:23.584269Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:44:23.584609Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:44:23.584658Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 5
+# arm=fix pair=5 start=2026-12-23T15:44:25Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	5.5	ok	17	0	115	max_life	91.226.227.190
+exit=0
+--- log
+2026-12-23T15:44:27.026545Z  INFO nym_sdk::ip_packet_client::discovery: Found 634 Exit Gateways
+2026-12-23T15:44:27.026625Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: BnstVgcR4zdvRXQXBPVQjwevsjMvdfv874BELU9GUGsP.85cD88fQnpRzWtbg79H23dUWvApXyGBwFeK9o3zxJz9q@ADyWTZXYXrvN9xbDJV1H7fnwPRFpuMMrJP3GkDRqbDmG (Gateway: ADyWTZXYXrvN9xbDJV1H7fnwPRFpuMMrJP3GkDRqbDmG, version: 1.46.0)
+2026-12-23T15:44:30.572308Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:44:30.610682Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at BnstVgcR4zdvRXQXBPVQjwevsjMvdfv874BELU9GUGsP.85cD88fQnpRzWtbg79H23dUWvApXyGBwFeK9o3zxJz9q@ADyWTZXYXrvN9xbDJV1H7fnwPRFpuMMrJP3GkDRqbDmG
+2026-12-23T15:44:31.137374Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.254.143, IPv6: fc00::fe8f, MTU: 1500
+2026-12-23T15:44:31.137466Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.254.143
+2026-12-23T15:44:31.139162Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:45:50.734029Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x151d9d18820a1c96): seq 43 missing while later frames waited 1.510777486s, skipping to 44 (2 messages pending)
+2026-12-23T15:45:50.734085Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:46:24.755210Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x151d9d18820a1c96): seq 60 missing while later frames waited 1.965249223s, skipping to 61 (3 messages pending)
+2026-12-23T15:46:24.755259Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:46:31.600741Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:46:31.600825Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=80 packets_received=92
+2026-12-23T15:46:31.600843Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:46:31.601221Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:46:31.601277Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 6
+# arm=fix pair=6 start=2026-12-23T15:46:35Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	4.3	ok	18	0	119	max_life	85.17.179.240
+exit=0
+--- log
+2026-12-23T15:46:36.749771Z  INFO nym_sdk::ip_packet_client::discovery: Found 634 Exit Gateways
+2026-12-23T15:46:36.749839Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: C5DTLronGmsus2pXEdcaGhkvtwLXDXkZtefwj8WrTBuM.6HdHiN4oFfcfCjEGUHkYEQ9X9uKYmze2AarCPokef426@9SvX81LdCuLF3HyBaATRwLppcSGSuS75dXHLggptTbkq (Gateway: 9SvX81LdCuLF3HyBaATRwLppcSGSuS75dXHLggptTbkq, version: 1.46.0)
+2026-12-23T15:46:37.967517Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:46:38.004739Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at C5DTLronGmsus2pXEdcaGhkvtwLXDXkZtefwj8WrTBuM.6HdHiN4oFfcfCjEGUHkYEQ9X9uKYmze2AarCPokef426@9SvX81LdCuLF3HyBaATRwLppcSGSuS75dXHLggptTbkq
+2026-12-23T15:46:40.138308Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.15.128, IPv6: fc00::f80, MTU: 1500
+2026-12-23T15:46:40.138381Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.15.128
+2026-12-23T15:46:40.138492Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:46:54.155376Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xc1a375772b25087e): seq 8 missing while later frames waited 3.654569957s, skipping to 9 (3 messages pending)
+2026-12-23T15:46:54.155470Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:47:21.713396Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xc1a375772b25087e): dropping old seq 8 (expected >= 29)
+2026-12-23T15:48:44.557561Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:48:44.557632Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=90 packets_received=104
+2026-12-23T15:48:44.557648Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:48:44.558111Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:48:44.558164Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 7
+# arm=fix pair=7 start=2026-12-23T15:48:46Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	3.3	ok	14	1	117	max_life	185.229.116.63
+exit=0
+--- log
+2026-12-23T15:48:47.669445Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:48:47.669528Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: CnQ5egdvaSxHaFsrVBX6SK95qAFFWRSHLWPVCJAh3McN.GAPw3vPW5GhKhVuPSZdBv3JcGgknaBwyULHCbhFcyD8a@FDu4UYc2wvf7vtBnaK2Ew6MK88MgdkaoTFcCVachXwr4 (Gateway: FDu4UYc2wvf7vtBnaK2Ew6MK88MgdkaoTFcCVachXwr4, version: 1.46.0)
+2026-12-23T15:48:48.720254Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:48:48.766644Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at CnQ5egdvaSxHaFsrVBX6SK95qAFFWRSHLWPVCJAh3McN.GAPw3vPW5GhKhVuPSZdBv3JcGgknaBwyULHCbhFcyD8a@FDu4UYc2wvf7vtBnaK2Ew6MK88MgdkaoTFcCVachXwr4
+2026-12-23T15:48:49.878539Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.47.169, IPv6: fc00::2fa9, MTU: 1500
+2026-12-23T15:48:49.878645Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.47.169
+2026-12-23T15:48:49.881108Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:49:04.850573Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x5b505a3453835b19): seq 5 missing while later frames waited 3.7510633s, skipping to 6 (4 messages pending)
+2026-12-23T15:49:04.850632Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:49:42.602362Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x5b505a3453835b19): seq 27 missing while later frames waited 3.595396385s, skipping to 28 (2 messages pending)
+2026-12-23T15:49:42.602433Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +63s: timeout 15s
+2026-12-23T15:50:52.106655Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:50:52.106715Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=81 packets_received=88
+2026-12-23T15:50:52.106737Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:50:52.107174Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:50:52.107226Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 8
+# arm=fix pair=8 start=2026-12-23T15:50:52Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	4.0	ok	16	1	115	max_life	92.223.62.202
+exit=0
+--- log
+2026-12-23T15:50:52.642857Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:50:52.642976Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 4dhBUx4N366xXdNmpagn9Y6PNx94zd7xiUCUfbMXZnMP.pEEsynN6DZ3yzi3LXJUbriuxpTRuKwrUqYq2JrmwEgX@iS5UXKJcZ7j8h6mqyyjSTzxCTfPBctZPCk9Nx3cFBps (Gateway: iS5UXKJcZ7j8h6mqyyjSTzxCTfPBctZPCk9Nx3cFBps, version: 1.46.0)
+2026-12-23T15:50:53.327301Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:50:53.347891Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 4dhBUx4N366xXdNmpagn9Y6PNx94zd7xiUCUfbMXZnMP.pEEsynN6DZ3yzi3LXJUbriuxpTRuKwrUqYq2JrmwEgX@iS5UXKJcZ7j8h6mqyyjSTzxCTfPBctZPCk9Nx3cFBps
+2026-12-23T15:50:56.080330Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.185.160, IPv6: fc00::b9a0, MTU: 1500
+2026-12-23T15:50:56.080476Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.185.160
+2026-12-23T15:50:56.082245Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:52:09.595917Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xbe2137f6f0384751): seq 39 missing while later frames waited 2.694528113s, skipping to 40 (3 messages pending)
+2026-12-23T15:52:09.595971Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:52:29.674252Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xbe2137f6f0384751): seq 51 missing while later frames waited 2.946295282s, skipping to 52 (3 messages pending)
+2026-12-23T15:52:29.674305Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:52:55.764366Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xbe2137f6f0384751): dropping old seq 51 (expected >= 67)
+attempt 1: probe failed at +135s: timeout 15s
+2026-12-23T15:53:16.038522Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:53:16.038574Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=85 packets_received=93
+2026-12-23T15:53:16.038584Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:53:16.039053Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:53:16.039097Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 9
+# arm=fix pair=9 start=2026-12-23T15:53:18Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	2.7	ok	15	1	115	max_life	87.121.162.124
+exit=0
+--- log
+2026-12-23T15:53:19.079690Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:53:19.079766Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 35BR1Ae1L2DgdATHU3DrDumJX8ho3aBYm36CLYJVn5H5.8fVCrsXJPkPrJfv1Mc9heokwB4Z4UPb3Zgko7mXevCAX@GN2h2HZjLyfdCjB7ikYNkio53RHAMr2Ee9LYBfbHfntJ (Gateway: GN2h2HZjLyfdCjB7ikYNkio53RHAMr2Ee9LYBfbHfntJ, version: 1.46.0)
+2026-12-23T15:53:20.150341Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:53:20.199735Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 35BR1Ae1L2DgdATHU3DrDumJX8ho3aBYm36CLYJVn5H5.8fVCrsXJPkPrJfv1Mc9heokwB4Z4UPb3Zgko7mXevCAX@GN2h2HZjLyfdCjB7ikYNkio53RHAMr2Ee9LYBfbHfntJ
+2026-12-23T15:53:20.831221Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.151.199, IPv6: fc00::97c7, MTU: 1500
+2026-12-23T15:53:20.831320Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:53:20.831362Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.151.199
+2026-12-23T15:54:05.297885Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x87ff3f1b1dfcfaed): seq 18 missing while later frames waited 6.222257019s, skipping to 19 (3 messages pending)
+2026-12-23T15:54:05.297940Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:54:06.883917Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x87ff3f1b1dfcfaed): seq 21 missing while later frames waited 1.586033092s, skipping to 22 (4 messages pending)
+2026-12-23T15:54:06.883975Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +46s: no ip= in 0 bytes
+2026-12-23T15:54:08.708331Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x87ff3f1b1dfcfaed): dropping old seq 21 (expected >= 27)
+2026-12-23T15:54:19.169897Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x87ff3f1b1dfcfaed): seq 29 missing while later frames waited 1.635753904s, skipping to 30 (2 messages pending)
+2026-12-23T15:54:19.169953Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:54:54.647769Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x87ff3f1b1dfcfaed): seq 48 missing while later frames waited 1.86793737s, skipping to 49 (2 messages pending)
+2026-12-23T15:54:54.647807Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:55:21.116991Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:55:21.117045Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=78 packets_received=91
+2026-12-23T15:55:21.117062Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:55:21.117335Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:55:21.117417Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 10
+# arm=fix pair=10 start=2026-12-23T15:55:25Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	2.0	ok	15	1	115	max_life	128.127.180.121
+exit=0
+--- log
+2026-12-23T15:55:25.635621Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:55:25.635684Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: ADaRpFxwqzet4ra5EXBGM3VQWr3WwyjEUmNEP1qFQJX5.7nMxEvg1U5e6MKTuk2jbBhVZrBJtMvquARLtCnMcuPWL@ADyNZzZYTfSBgE4uDqecDWBbCZnpkmdrNvPvfM9xLPc6 (Gateway: ADyNZzZYTfSBgE4uDqecDWBbCZnpkmdrNvPvfM9xLPc6, version: 1.46.0)
+2026-12-23T15:55:26.197140Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:55:26.213317Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at ADaRpFxwqzet4ra5EXBGM3VQWr3WwyjEUmNEP1qFQJX5.7nMxEvg1U5e6MKTuk2jbBhVZrBJtMvquARLtCnMcuPWL@ADyNZzZYTfSBgE4uDqecDWBbCZnpkmdrNvPvfM9xLPc6
+2026-12-23T15:55:27.138009Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.64.247, IPv6: fc00::40f7, MTU: 1500
+2026-12-23T15:55:27.138081Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:55:27.138090Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.64.247
+2026-12-23T15:56:30.455374Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x29e85e92e7460c61): seq 33 missing while later frames waited 2.207885983s, skipping to 34 (3 messages pending)
+2026-12-23T15:56:30.455425Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:57:05.612833Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x29e85e92e7460c61): seq 51 missing while later frames waited 5.603659512s, skipping to 52 (3 messages pending)
+2026-12-23T15:57:05.612898Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+attempt 1: probe failed at +99s: no ip= in 0 bytes
+2026-12-23T15:57:10.999525Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x29e85e92e7460c61): dropping old seq 51 (expected >= 58)
+2026-12-23T15:57:15.030373Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x29e85e92e7460c61): seq 58 missing while later frames waited 1.863195597s, skipping to 59 (3 messages pending)
+2026-12-23T15:57:15.030479Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:57:27.613520Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:57:27.613586Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=77 packets_received=89
+2026-12-23T15:57:27.613617Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:57:27.613985Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:57:27.614038Z  INFO nym_smolmix::tunnel: Tunnel shut down

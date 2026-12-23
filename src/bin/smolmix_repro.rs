@@ -1,4 +1,4 @@
-//! Minimal liveness repro on raw nym-smolmix 1.21.6, with no nymdial code in the path.
+//! Minimal liveness repro on raw nym-smolmix (the version in Cargo.toml), with no nymdial code in the path.
 //!
 //! For each attempt: `Tunnel::new()` (smolmix's own IPR discovery), then a plain-HTTP probe every `interval`
 //! seconds: TCP to 104.16.132.229:80 (cloudflare.com, dialed by IP, no DNS), `GET /cdn-cgi/trace`, read the

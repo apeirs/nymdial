@@ -38,8 +38,8 @@ pub struct Config {
     /// query through the mixnet) took 4-6 s in live runs.
     pub health_timeout: Duration,
     /// A tunnel that hasn't shown it is alive for this long gets a quick probe before the next connect, and is
-    /// replaced if the probe fails. nym-sdk 1.21.6 tunnels can stop receiving for good after one lost reply
-    /// frame (see the README), so an idle tunnel can't be trusted. `None` turns this off.
+    /// replaced if the probe fails. An exit can go away without any error on our side, so a quiet tunnel can't be
+    /// trusted. `None` turns this off.
     pub liveness_after: Option<Duration>,
     /// Budget for that probe (one DoH query on the warm resolver connection).
     pub liveness_timeout: Duration,

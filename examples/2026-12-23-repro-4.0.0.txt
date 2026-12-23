@@ -1,0 +1,207 @@
+# smolmix_repro on nym-sdk/nym-smolmix 4.0.0: 10 tunnels, one per pair, started 2 s apart from the other arm, order alternated. All 10 are here.
+
+===== pair 1
+# arm=stock pair=1 start=2026-12-23T15:35:28Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	4.2	ok	3	2	16	2 fails (timeout 15s)	138.226.252.51
+exit=0
+--- log
+2026-12-23T15:35:29.158780Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:35:29.158864Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: BZpGVLh9DQUgBtgFXfPLjZu246GBvuEwYxZFpmcqyw5X.D1yBXz7b5SjFL2ydPjysaf2NYPrq9e4YM64pn95rrdV3@FPS6BJYSYgDHm5SLtsouCQGA1LCjBgusCKFjXJFgPTL5 (Gateway: FPS6BJYSYgDHm5SLtsouCQGA1LCjBgusCKFjXJFgPTL5, version: 1.46.0)
+2026-12-23T15:35:30.149455Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:35:30.200421Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at BZpGVLh9DQUgBtgFXfPLjZu246GBvuEwYxZFpmcqyw5X.D1yBXz7b5SjFL2ydPjysaf2NYPrq9e4YM64pn95rrdV3@FPS6BJYSYgDHm5SLtsouCQGA1LCjBgusCKFjXJFgPTL5
+2026-12-23T15:35:32.529994Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.117.229, IPv6: fc00::75e5, MTU: 1500
+2026-12-23T15:35:32.530092Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.117.229
+2026-12-23T15:35:32.530272Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +36s: timeout 15s
+attempt 1: probe failed at +56s: timeout 15s
+2026-12-23T15:36:28.059439Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:36:28.059496Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=22 packets_received=16
+2026-12-23T15:36:28.059506Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:36:28.063384Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:36:28.063457Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 2
+# arm=stock pair=2 start=2026-12-23T15:37:42Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	5.2	fail	0	2	-	2 fails (timeout 15s)	-
+exit=0
+--- log
+2026-12-23T15:37:43.485765Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:37:43.485853Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: B3m7PbizsPYsBNX7o6fpcoCy4b6DfVZNMTAhgoNAkZNp.9SFhtLhoVVNwvkvoMKEWeFu3ztjk2ui3Le9PbcS3GiNZ@3RRYKJST6Lk5HZtQ7S41rhEQF3DDMw6jNFXZXyExu6ih (Gateway: 3RRYKJST6Lk5HZtQ7S41rhEQF3DDMw6jNFXZXyExu6ih, version: 1.46.0)
+2026-12-23T15:37:45.662336Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:37:45.784363Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at B3m7PbizsPYsBNX7o6fpcoCy4b6DfVZNMTAhgoNAkZNp.9SFhtLhoVVNwvkvoMKEWeFu3ztjk2ui3Le9PbcS3GiNZ@3RRYKJST6Lk5HZtQ7S41rhEQF3DDMw6jNFXZXyExu6ih
+2026-12-23T15:37:48.038034Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.180.47, IPv6: fc00::b42f, MTU: 1500
+2026-12-23T15:37:48.038107Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.180.47
+2026-12-23T15:37:48.038264Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +15s: timeout 15s
+attempt 1: probe failed at +35s: timeout 15s
+2026-12-23T15:38:23.047307Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:38:23.050448Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=9 packets_received=1
+2026-12-23T15:38:23.050480Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:38:23.063153Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:38:23.067062Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 3
+# arm=stock pair=3 start=2026-12-23T15:40:06Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	3.3	ok	4	2	22	2 fails (timeout 15s)	141.227.129.110
+exit=0
+--- log
+2026-12-23T15:40:07.369693Z  INFO nym_sdk::ip_packet_client::discovery: Found 633 Exit Gateways
+2026-12-23T15:40:07.369761Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 7bmBbdhfbutPVsxtShVh1HpeYCHAX6kgDBjU86H59KBR.DEG6ggsFsR8CXzBqLinh8zjEZM2LkZqBEkUiD3M5bpbp@CWkVgyxmhjZgjw5azYAoqNzqaGCQEWhhQf5bfiiDyede (Gateway: CWkVgyxmhjZgjw5azYAoqNzqaGCQEWhhQf5bfiiDyede, version: 1.46.0)
+2026-12-23T15:40:08.153277Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:40:08.176574Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 7bmBbdhfbutPVsxtShVh1HpeYCHAX6kgDBjU86H59KBR.DEG6ggsFsR8CXzBqLinh8zjEZM2LkZqBEkUiD3M5bpbp@CWkVgyxmhjZgjw5azYAoqNzqaGCQEWhhQf5bfiiDyede
+2026-12-23T15:40:10.000054Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.111.102, IPv6: fc00::6f66, MTU: 1500
+2026-12-23T15:40:10.000144Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.111.102
+2026-12-23T15:40:10.001205Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +42s: timeout 15s
+attempt 1: probe failed at +62s: timeout 15s
+2026-12-23T15:41:12.263260Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:41:12.263316Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=28 packets_received=23
+2026-12-23T15:41:12.263346Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:41:12.263660Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:41:12.263712Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 4
+# arm=stock pair=4 start=2026-12-23T15:42:15Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	2.3	ok	1	2	1	2 fails (timeout 15s)	203.96.177.107
+exit=0
+--- log
+2026-12-23T15:42:16.598037Z  INFO nym_sdk::ip_packet_client::discovery: Found 634 Exit Gateways
+2026-12-23T15:42:16.598113Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: EvXK68f3zRQd1hzZeDCBoWbGSC4heajD3BrA6TNBxZs1.6HF7S8rNPfDeT5E3Foc1vYh1Uh8BbccTCwavKgAu9W2K@AG1jucgspds2xXJAftZHr7tqf3haPNjWLyRsn9NzfWje (Gateway: AG1jucgspds2xXJAftZHr7tqf3haPNjWLyRsn9NzfWje, version: 1.46.0)
+2026-12-23T15:42:17.374293Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:42:17.394151Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at EvXK68f3zRQd1hzZeDCBoWbGSC4heajD3BrA6TNBxZs1.6HF7S8rNPfDeT5E3Foc1vYh1Uh8BbccTCwavKgAu9W2K@AG1jucgspds2xXJAftZHr7tqf3haPNjWLyRsn9NzfWje
+2026-12-23T15:42:18.151226Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.41.148, IPv6: fc00::2994, MTU: 1500
+2026-12-23T15:42:18.151317Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.41.148
+2026-12-23T15:42:18.151409Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +21s: timeout 15s
+attempt 1: probe failed at +41s: timeout 15s
+2026-12-23T15:42:59.556276Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:42:59.556321Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=15 packets_received=7
+2026-12-23T15:42:59.556345Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:42:59.563050Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:42:59.563156Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 5
+# arm=stock pair=5 start=2026-12-23T15:44:23Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	10.4	ok	14	1	117	max_life	38.58.108.220
+exit=0
+--- log
+2026-12-23T15:44:26.267671Z  INFO nym_sdk::ip_packet_client::discovery: Found 634 Exit Gateways
+2026-12-23T15:44:26.267744Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: DhQUzQFMYzFSgYdtWBjRXqdwezYDYPNyJygqM61RHoHM.6qpeLJfjwvz5txLi4WisDg2nwnLyg8cPheEXF9ssmdzp@4guGXvkFNN6He39aBKyhyWDeALijQBioEFaN3QENSnXk (Gateway: 4guGXvkFNN6He39aBKyhyWDeALijQBioEFaN3QENSnXk, version: 1.46.0)
+2026-12-23T15:44:30.115290Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:44:30.226719Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at DhQUzQFMYzFSgYdtWBjRXqdwezYDYPNyJygqM61RHoHM.6qpeLJfjwvz5txLi4WisDg2nwnLyg8cPheEXF9ssmdzp@4guGXvkFNN6He39aBKyhyWDeALijQBioEFaN3QENSnXk
+2026-12-23T15:44:33.982049Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.150.213, IPv6: fc00::96d5, MTU: 1500
+2026-12-23T15:44:33.982126Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.150.213
+2026-12-23T15:44:33.982257Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +80s: timeout 15s
+2026-12-23T15:46:35.804857Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:46:35.804913Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=85 packets_received=90
+2026-12-23T15:46:35.804926Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:46:35.805334Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:46:35.805365Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 6
+# arm=stock pair=6 start=2026-12-23T15:46:37Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	3.7	ok	5	3	52	2 fails (timeout 15s)	178.128.60.159
+exit=0
+--- log
+2026-12-23T15:46:38.767471Z  INFO nym_sdk::ip_packet_client::discovery: Found 634 Exit Gateways
+2026-12-23T15:46:38.767541Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 86CNNR3uoi9brL6zrNSSvEZvoSyNoBwKaUWnQGnZhdsa.A5u2bhU6XHX88RP1z9Ge47UDWfBi5Cm5Zpa32EHuy4Xg@3B7PsbXFuqq6rerYFLw5HPbQb4UmBqAhfWURRovMmWoj (Gateway: 3B7PsbXFuqq6rerYFLw5HPbQb4UmBqAhfWURRovMmWoj, version: 1.46.0)
+2026-12-23T15:46:39.826414Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:46:39.857725Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 86CNNR3uoi9brL6zrNSSvEZvoSyNoBwKaUWnQGnZhdsa.A5u2bhU6XHX88RP1z9Ge47UDWfBi5Cm5Zpa32EHuy4Xg@3B7PsbXFuqq6rerYFLw5HPbQb4UmBqAhfWURRovMmWoj
+2026-12-23T15:46:41.557015Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.212.17, IPv6: fc00::d411, MTU: 1500
+2026-12-23T15:46:41.557077Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.212.17
+2026-12-23T15:46:41.557083Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +35s: timeout 15s
+attempt 1: probe failed at +72s: timeout 15s
+attempt 1: probe failed at +92s: timeout 15s
+2026-12-23T15:48:13.922508Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:48:13.922555Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=47 packets_received=39
+2026-12-23T15:48:13.922584Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:48:13.922915Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:48:13.922958Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 7
+# arm=stock pair=7 start=2026-12-23T15:48:44Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	7.6	ok	6	2	46	2 fails (timeout 15s)	57.131.13.241
+exit=0
+--- log
+2026-12-23T15:48:45.242426Z  INFO nym_sdk::ip_packet_client::discovery: Found 634 Exit Gateways
+2026-12-23T15:48:45.242545Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: EsuijhDPcEXyBjtJ5CvY1M4aHLwsCKJyvzWxxCXjZCeJ.XsSULjVt8yng9395WP6oXEY4hrpMtyrmKQEXzYNMjcx@24h2yanCFU5iy7xNQmW6RowFa6EzmAYQdM1bs8Y1X6iH (Gateway: 24h2yanCFU5iy7xNQmW6RowFa6EzmAYQdM1bs8Y1X6iH, version: 1.46.0)
+2026-12-23T15:48:50.260308Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:48:50.569287Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at EsuijhDPcEXyBjtJ5CvY1M4aHLwsCKJyvzWxxCXjZCeJ.XsSULjVt8yng9395WP6oXEY4hrpMtyrmKQEXzYNMjcx@24h2yanCFU5iy7xNQmW6RowFa6EzmAYQdM1bs8Y1X6iH
+2026-12-23T15:48:52.150546Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.161.106, IPv6: fc00::a16a, MTU: 1500
+2026-12-23T15:48:52.150629Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.161.106
+2026-12-23T15:48:52.150746Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +66s: timeout 15s
+attempt 1: probe failed at +86s: timeout 15s
+2026-12-23T15:50:17.851736Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:50:17.851792Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=48 packets_received=41
+2026-12-23T15:50:17.851811Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:50:17.852754Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:50:17.852847Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 8
+# arm=stock pair=8 start=2026-12-23T15:50:54Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	3.3	ok	6	2	35	2 fails (timeout 15s)	185.100.86.110
+exit=0
+--- log
+2026-12-23T15:50:54.594302Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:50:54.594388Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: CJQGDZs6vj5aMpXYJYn5hnvh4ZHhFKgXgrRnEyWQ9MKT.CgRJkbhfRbyz4T9dW3WJRxvH5MHuMVi5J3ZLtiCJ7zsz@6HBDx4NMfe3ggAEw4Yt9KViZAM6xKCQrtKsEM7fy2K7 (Gateway: 6HBDx4NMfe3ggAEw4Yt9KViZAM6xKCQrtKsEM7fy2K7, version: 1.46.0)
+2026-12-23T15:50:55.161742Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:50:55.181924Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at CJQGDZs6vj5aMpXYJYn5hnvh4ZHhFKgXgrRnEyWQ9MKT.CgRJkbhfRbyz4T9dW3WJRxvH5MHuMVi5J3ZLtiCJ7zsz@6HBDx4NMfe3ggAEw4Yt9KViZAM6xKCQrtKsEM7fy2K7
+2026-12-23T15:50:57.441870Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.205.8, IPv6: fc00::cd08, MTU: 1500
+2026-12-23T15:50:57.441938Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.205.8
+2026-12-23T15:50:57.441949Z  INFO nym_smolmix::bridge: Starting bridge
+attempt 1: probe failed at +55s: timeout 15s
+attempt 1: probe failed at +75s: timeout 15s
+2026-12-23T15:52:12.793304Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:52:12.793364Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=38 packets_received=35
+2026-12-23T15:52:12.793373Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:52:12.793958Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:52:12.793989Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 9
+# arm=stock pair=9 start=2026-12-23T15:53:16Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	5.5	ok	17	0	118	max_life	154.26.153.210
+exit=0
+--- log
+2026-12-23T15:53:16.903389Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:53:16.903476Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 3eQd15a3jHQajuNgN1jaRzbkvNFqBv3HgBfBvzgZDyFV.EWMuidxARM2Y1aiqBaVuhagUoeD1DBaNTCGY9EJSZwrH@8g616KUzunb8fqFFGYzYtjk9jH5n9Zo72B2o9NV88K1m (Gateway: 8g616KUzunb8fqFFGYzYtjk9jH5n9Zo72B2o9NV88K1m, version: 1.46.0)
+2026-12-23T15:53:17.809360Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:53:17.858548Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 3eQd15a3jHQajuNgN1jaRzbkvNFqBv3HgBfBvzgZDyFV.EWMuidxARM2Y1aiqBaVuhagUoeD1DBaNTCGY9EJSZwrH@8g616KUzunb8fqFFGYzYtjk9jH5n9Zo72B2o9NV88K1m
+2026-12-23T15:53:21.598971Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.101.221, IPv6: fc00::65dd, MTU: 1500
+2026-12-23T15:53:21.599070Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.101.221
+2026-12-23T15:53:21.599205Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:55:25.090129Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:55:25.090249Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=81 packets_received=95
+2026-12-23T15:55:25.090271Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:55:25.091926Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:55:25.092004Z  INFO nym_smolmix::tunnel: Tunnel shut down
+
+===== pair 10
+# arm=stock pair=10 start=2026-12-23T15:55:27Z
+attempt	setup_s	first_probe	probes_ok	probes_failed	last_ok_s	end	exit_ip
+1	2.3	ok	18	0	121	max_life	185.100.84.197
+exit=0
+--- log
+2026-12-23T15:55:27.663245Z  INFO nym_sdk::ip_packet_client::discovery: Found 635 Exit Gateways
+2026-12-23T15:55:27.663291Z  INFO nym_sdk::ip_packet_client::discovery: Using IPR: 4PVPxWsC7cSzvFEDCse1hbcQ4Eg4MUrjF9BPqCsiNqLg.7a7Y8MJoeUdSExoZvHkN7PnAqXr5fwjwtEskNwDewWHP@C2oL8bP8GpEvG78ymrogX2fz2fxiyxHQFu4Ay3sQE9pq (Gateway: C2oL8bP8GpEvG78ymrogX2fz2fxiyxHQFu4Ay3sQE9pq, version: 1.46.0)
+2026-12-23T15:55:28.531531Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:55:28.565670Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 4PVPxWsC7cSzvFEDCse1hbcQ4Eg4MUrjF9BPqCsiNqLg.7a7Y8MJoeUdSExoZvHkN7PnAqXr5fwjwtEskNwDewWHP@C2oL8bP8GpEvG78ymrogX2fz2fxiyxHQFu4Ay3sQE9pq
+2026-12-23T15:55:29.445143Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.42.52, IPv6: fc00::2a34, MTU: 1500
+2026-12-23T15:55:29.445231Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.42.52
+2026-12-23T15:55:29.445259Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-23T15:57:35.104620Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-23T15:57:35.104680Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=91 packets_received=102
+2026-12-23T15:57:35.104709Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-23T15:57:35.105012Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-23T15:57:35.105044Z  INFO nym_smolmix::tunnel: Tunnel shut down

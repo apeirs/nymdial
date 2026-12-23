@@ -16,7 +16,8 @@ use crate::Error;
 /// Default nym-api (mainnet).
 pub const DEFAULT_NYM_API: &str = "https://validator.nymtech.net/api";
 
-/// IPR protocol v9 (LP Stream framing) is what nym-sdk 1.21.6 speaks; older nodes can't be used.
+/// IPR protocol v9 (LP Stream framing) is the oldest nym-sdk speaks (it asks for v10 where the node has it), so older
+/// nodes can't be used.
 /// Same value as `nym_ip_packet_requests::v9::MIN_RELEASE_VERSION`.
 pub const MIN_NODE_VERSION: (u64, u64, u64) = (1, 30, 0);
 
@@ -139,8 +140,11 @@ fn version_ok(v: &str) -> bool {
     }
 }
 
+/// Node id to the node's public IPs and self-declared country.
+pub type NodeMap = HashMap<u32, (Vec<IpAddr>, Option<String>)>;
+
 /// Every node the nym-api describes, keyed by node id (also used to map an IP back to a node).
-pub fn parse_described(described_json: &str) -> Result<HashMap<u32, (Vec<IpAddr>, Option<String>)>, Error> {
+pub fn parse_described(described_json: &str) -> Result<NodeMap, Error> {
     let d: Described = serde_json::from_str(described_json).map_err(|e| Error::Directory(e.to_string()))?;
     Ok(d.data
         .into_iter()

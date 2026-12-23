@@ -1,0 +1,141 @@
+# nymdial 0.2.0: 10 whoami runs in a row. All 10 are here.
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T15:58:17Z
+$ nymdial -v whoami
+2026-12-23T15:58:18.334481Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T15:58:19.446782Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:58:29.455210Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xbcb5ae6c1344de7f): seq 7 missing while later frames waited 3.263244145s, skipping to 8 (3 messages pending)
+2026-12-23T15:58:29.455264Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:58:29.455500Z  INFO nymdial::dialer: health check: DoH via quad9 in 9.5s
+2026-12-23T15:58:29.455570Z  INFO nymdial::rotate: node 3279 (NL): tunnel up in 11.1s
+  exit node 3279 (NL)           up after 11.12s (incl. health check)
+tunnel up via node 3279 (NL) [91.226.227.193] in 11.63s (tunnel IP 10.0.74.0)
+2026-12-23T15:58:33.040417Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xbcb5ae6c1344de7f): seq 10 missing while later frames waited 3.58521362s, skipping to 11 (2 messages pending)
+2026-12-23T15:58:33.040465Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 3279 (NL) (DNS+TCP+TLS 7.41s, request 0.68s)
+  the server saw 91.226.227.193 = Nym node 3279 (NL) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T15:58:38Z
+$ nymdial -v whoami
+2026-12-23T15:58:38.542715Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T15:58:40.587949Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:58:56.283261Z  INFO nymdial::dialer: health check: DoH via cloudflare in 14.8s
+2026-12-23T15:58:56.283324Z  INFO nymdial::rotate: node 2571: tunnel up in 17.7s
+  exit node 2571                up after 17.74s (incl. health check)
+tunnel up via node 2571 [13.140.190.165] in 18.22s (tunnel IP 10.0.54.224)
+2026-12-23T15:59:02.132063Z  WARN nymdial::dns: DoH quad9: resolver answered Query Refused; trying the next resolver
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 2571 (DNS+TCP+TLS 10.09s, request 0.70s)
+  the server saw 13.140.190.165 = Nym node 2571 (?) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T15:59:07Z
+$ nymdial -v whoami
+2026-12-23T15:59:08.025541Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T15:59:11.180663Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:59:17.257030Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x0d08d9f2ad974d4c): seq 2 missing while later frames waited 1.588503166s, skipping to 3 (2 messages pending)
+2026-12-23T15:59:17.257092Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T15:59:21.305144Z  INFO nymdial::dialer: health check: DoH via quad9 in 7.5s
+2026-12-23T15:59:21.306217Z  INFO nymdial::rotate: node 3243 (RO): tunnel up in 13.3s
+  exit node 3243 (RO)           up after 13.28s (incl. health check)
+tunnel up via node 3243 (RO) [185.100.84.204] in 13.76s (tunnel IP 10.0.95.36)
+2026-12-23T15:59:30.212376Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x0d08d9f2ad974d4c): seq 18 missing while later frames waited 1.94382131s, skipping to 19 (2 messages pending)
+2026-12-23T15:59:30.212429Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 3243 (RO) (DNS+TCP+TLS 6.01s, request 4.17s)
+  the server saw 185.100.84.204 = Nym node 3243 (RO) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T15:59:32Z
+$ nymdial -v whoami
+2026-12-23T15:59:32.605797Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T15:59:34.305199Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:59:42.993095Z  INFO nymdial::dialer: health check: DoH via quad9 in 6.4s
+2026-12-23T15:59:42.993214Z  INFO nymdial::rotate: node 2716 (IT): tunnel up in 10.4s
+  exit node 2716 (IT)           up after 10.39s (incl. health check)
+tunnel up via node 2716 (IT) [57.131.24.48, 2001:41d0:2005:100::4af] in 10.95s (tunnel IP 10.0.71.41)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 2716 (IT) (DNS+TCP+TLS 4.97s, request 0.67s)
+  the server saw 57.131.24.48 = Nym node 2716 (IT) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T15:59:49Z
+$ nymdial -v whoami
+2026-12-23T15:59:49.491227Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T15:59:50.807351Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T15:59:58.027701Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x940c812d541cd747): seq 2 missing while later frames waited 3.759764982s, skipping to 3 (4 messages pending)
+2026-12-23T15:59:58.027752Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T16:00:09.791765Z  INFO nymdial::dialer: health check: DoH via cloudflare in 17.0s
+2026-12-23T16:00:09.791821Z  INFO nymdial::rotate: node 3028 (CH): tunnel up in 20.3s
+  exit node 3028 (CH)           up after 20.30s (incl. health check)
+tunnel up via node 3028 (CH) [141.227.148.103, 2001:41d0:ab05::4:0:3e9] in 20.70s (tunnel IP 10.0.212.120)
+2026-12-23T16:00:14.511836Z  WARN nymdial::dns: DoH quad9: resolver answered Query Refused; trying the next resolver
+2026-12-23T16:00:28.217946Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x940c812d541cd747): seq 47 missing while later frames waited 6.544548142s, skipping to 48 (4 messages pending)
+2026-12-23T16:00:28.218020Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 3028 (CH) (DNS+TCP+TLS 18.43s, request 0.43s)
+  the server saw 141.227.148.103 = Nym node 3028 (CH) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T16:00:29Z
+$ nymdial -v whoami
+2026-12-23T16:00:29.587142Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T16:00:30.766455Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T16:00:36.941064Z  INFO nymdial::dialer: health check: DoH via quad9 in 5.2s
+2026-12-23T16:00:36.941125Z  INFO nymdial::rotate: node 2849 (AU): tunnel up in 7.4s
+  exit node 2849 (AU)           up after 7.35s (incl. health check)
+tunnel up via node 2849 (AU) [46.250.242.170, 2407:3641:2293:7036::1] in 7.75s (tunnel IP 10.0.0.68)
+2026-12-23T16:00:44.018264Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x500067ff0c12a710): seq 19 missing while later frames waited 1.850157462s, skipping to 20 (3 messages pending)
+2026-12-23T16:00:44.018317Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 2849 (AU) (DNS+TCP+TLS 4.63s, request 4.62s)
+  the server saw 46.250.242.170 = Nym node 2849 (AU) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T16:00:46Z
+$ nymdial -v whoami
+2026-12-23T16:00:46.911573Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T16:00:48.242392Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T16:00:54.624673Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x198616b22b202df7): seq 3 missing while later frames waited 2.188079921s, skipping to 4 (3 messages pending)
+2026-12-23T16:00:54.624747Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T16:00:58.364601Z  INFO nymdial::dialer: health check: DoH via quad9 in 9.4s
+2026-12-23T16:00:58.364733Z  INFO nymdial::rotate: node 2299 (US): tunnel up in 11.5s
+  exit node 2299 (US)           up after 11.45s (incl. health check)
+tunnel up via node 2299 (US) [172.245.232.205] in 11.81s (tunnel IP 10.0.95.166)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 2299 (US) (DNS+TCP+TLS 5.03s, request 1.80s)
+  the server saw 172.245.232.205 = Nym node 2299 (US) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T16:01:05Z
+$ nymdial -v whoami
+2026-12-23T16:01:06.174428Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T16:01:07.391349Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T16:01:13.615701Z  INFO nymdial::dialer: health check: DoH via quad9 in 5.3s
+2026-12-23T16:01:13.615826Z  INFO nymdial::rotate: node 3285 (NL): tunnel up in 7.4s
+  exit node 3285 (NL)           up after 7.44s (incl. health check)
+tunnel up via node 3285 (NL) [91.226.227.215] in 7.90s (tunnel IP 10.0.12.92)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 3285 (NL) (DNS+TCP+TLS 7.98s, request 0.71s)
+  the server saw 91.226.227.215 = Nym node 3285 (NL) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T16:01:22Z
+$ nymdial -v whoami
+2026-12-23T16:01:23.295342Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T16:01:24.769437Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T16:01:30.945473Z  INFO nymdial::dialer: health check: DoH via quad9 in 5.5s
+2026-12-23T16:01:30.946209Z  INFO nymdial::rotate: node 2168 (ES): tunnel up in 7.7s
+  exit node 2168 (ES)           up after 7.65s (incl. health check)
+tunnel up via node 2168 (ES) [141.227.129.27] in 8.11s (tunnel IP 10.0.213.66)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 2168 (ES) (DNS+TCP+TLS 7.36s, request 1.06s)
+  the server saw 141.227.129.27 = Nym node 2168 (ES) in the nym-api node list
+exit=0
+
+# nymdial 0.2.0 (nym 551b68d3) 2026-12-23T16:01:39Z
+$ nymdial -v whoami
+2026-12-23T16:01:40.254146Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-23T16:01:41.623485Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-23T16:01:47.087410Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x54833baa0a76e294): seq 4 missing while later frames waited 3.123368295s, skipping to 5 (5 messages pending)
+2026-12-23T16:01:47.087463Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-23T16:01:49.203540Z  INFO nymdial::dialer: health check: DoH via quad9 in 6.9s
+2026-12-23T16:01:49.203614Z  INFO nymdial::rotate: node 2005 (GR): tunnel up in 8.9s
+  exit node 2005 (GR)           up after 8.95s (incl. health check)
+tunnel up via node 2005 (GR) [83.212.79.67] in 9.38s (tunnel IP 10.0.254.33)
+GET https://cloudflare.com/cdn-cgi/trace -> HTTP 200 via exit node 2005 (GR) (DNS+TCP+TLS 3.66s, request 0.83s)
+  the server saw 83.212.79.67 = Nym node 2005 (GR) in the nym-api node list
+exit=0

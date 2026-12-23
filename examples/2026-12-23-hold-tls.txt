@@ -1,0 +1,47 @@
+# 2026-12-23T15:58:19Z nymdial connect electrum.blockstream.info 50002 --tls --events; server.ping every 15 s for 600 s
+stderr:   exit node 2229 (JP)           up after 7.26s (incl. health check)
+stderr: tunnel up via node 2229 (JP) [217.178.53.49] in 7.66s (tunnel IP 10.0.117.150)
+stderr: {"elapsed_s":7.263121325,"error":null,"event":"attempt","label":"node 2229 (JP)","node_id":2229,"ok":true}
+stderr: {"connect_s":10.483216043,"event":"connected","exit":{"country":"JP","identity":"28tXg9mEW4mifgU1TdetVVAN5PvmhtLpHzFRMfJBT6ND","ips":["217.178.53.49"],"label":"node 2229 (JP)","node_id":2229,"version":"1.46.0"},"generation":1,"host":"electrum.blockstream.info","port":50002,"tls":true,"tunnel_s":7.660228298}
+stderr: connected to electrum.blockstream.info:50002 (TLS) via exit node 2229 (JP) in 18.14s
++    1s server.version 1.06s {'id': 1, 'jsonrpc': '2.0', 'result': ['electrs-esplora 0.4.1', '1.4']}
++   17s ping 1: ok 1.16s
++   33s ping 2: ok 1.06s
++   51s ping 3: ok 2.59s
++   67s ping 4: ok 1.36s
++   84s ping 5: ok 1.45s
++  100s ping 6: ok 0.96s
++  116s ping 7: ok 1.20s
++  132s ping 8: ok 1.15s
++  148s ping 9: ok 0.95s
++  164s ping 10: ok 0.94s
++  181s ping 11: ok 1.70s
++  197s ping 12: ok 0.95s
++  213s ping 13: ok 1.05s
++  229s ping 14: ok 1.10s
++  245s ping 15: ok 1.01s
++  261s ping 16: ok 1.14s
++  279s ping 17: ok 2.81s
++  297s ping 18: ok 3.08s
++  313s ping 19: ok 1.01s
++  331s ping 20: ok 2.76s
++  348s ping 21: ok 2.53s
++  364s ping 22: ok 1.15s
++  380s ping 23: ok 0.99s
++  399s ping 24: ok 4.25s
++  417s ping 25: ok 2.67s
++  433s ping 26: ok 1.04s
++  449s ping 27: ok 0.91s
++  467s ping 28: ok 2.68s
++  483s ping 29: ok 0.90s
++  499s ping 30: ok 1.20s
++  515s ping 31: ok 1.30s
++  531s ping 32: ok 1.12s
++  547s ping 33: ok 1.21s
++  565s ping 34: ok 2.50s
++  581s ping 35: ok 0.99s
++  597s ping 36: ok 1.09s
++  613s ping 37: ok 1.20s
+# held 613 s on one connection: 37 pings ok, 0 failed; median 1.15 s, max 4.25 s
+stderr: closed by the server: 1915 bytes sent, 0 received
+exit 0
