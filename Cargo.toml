@@ -45,3 +45,7 @@ path = "src/bin/nymdial.rs"
 [[bin]]
 name = "smolmix_repro"
 path = "src/bin/smolmix_repro.rs"
+
+# nymdial-bdk (BDK Electrum backend) lives here as its own crate, so nymdial itself doesn't pull in BDK.
+[workspace]
+members = ["nymdial-bdk"]

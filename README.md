@@ -2,7 +2,7 @@
 
 Open TCP and TLS connections through the [Nym mixnet](https://nym.com) from inside your own process. There is no
 `nym-socks5-client` to install, init and keep running, and no local proxy port that any program on the machine
-could use. A Rust crate plus a small CLI, MIT.
+could use. A Rust crate plus a small CLI, MIT. For BDK wallets, [`nymdial-bdk/`](nymdial-bdk/) syncs from Electrum over it.
 
 ```
 nymdial exits                      # the IP Packet Router exits the nym-api offers right now
@@ -106,7 +106,7 @@ Plugging the stream into other libraries:
   `nymdial get` does exactly this (`src/bin/nymdial.rs`, `http_get`).
 - **Electrum over TLS:** `connect_tls(host, 50002)`, then newline-delimited JSON-RPC. Many Electrum servers use
   self-signed certificates, which `connect_tls` rejects; for those, use `connect` and your own rustls config
-  (pin the certificate, as Electrum clients do).
+  (pin the certificate, as Electrum clients do). [`nymdial-bdk`](nymdial-bdk/) does that for BDK wallets.
 - **gRPC (lightwalletd):** `connect_tls_alpn(host, 443, &[b"h2"])` inside a tonic `Endpoint::connect_with_connector`
   service.
 
