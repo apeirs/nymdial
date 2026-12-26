@@ -16,7 +16,8 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::time::{timeout, Instant};
 
 const TARGET: &str = "104.16.132.229:80";
-const REQUEST: &[u8] = b"GET /cdn-cgi/trace HTTP/1.1\r\nHost: cloudflare.com\r\nUser-Agent: smolmix-repro\r\nConnection: close\r\n\r\n";
+const REQUEST: &[u8] =
+    b"GET /cdn-cgi/trace HTTP/1.1\r\nHost: cloudflare.com\r\nUser-Agent: smolmix-repro\r\nConnection: close\r\n\r\n";
 
 async fn probe(tunnel: &Tunnel) -> Result<String, String> {
     let addr: SocketAddr = TARGET.parse().unwrap();
@@ -34,7 +35,9 @@ async fn probe(tunnel: &Tunnel) -> Result<String, String> {
 #[tokio::main]
 async fn main() {
     tracing_subscriber::fmt()
-        .with_env_filter(std::env::var("RUST_LOG").unwrap_or_else(|_| "nym_smolmix=info,nym_sdk::ip_packet_client=info,warn".into()))
+        .with_env_filter(
+            std::env::var("RUST_LOG").unwrap_or_else(|_| "nym_smolmix=info,nym_sdk::ip_packet_client=info,warn".into()),
+        )
         .with_ansi(false)
         .with_writer(std::io::stderr)
         .init();
@@ -69,7 +72,8 @@ async fn main() {
                 end = "max_life".to_string();
                 break;
             }
-            let r = timeout(Duration::from_secs(15), probe(&tunnel)).await.unwrap_or_else(|_| Err("timeout 15s".into()));
+            let r =
+                timeout(Duration::from_secs(15), probe(&tunnel)).await.unwrap_or_else(|_| Err("timeout 15s".into()));
             match r {
                 Ok(seen) => {
                     ok += 1;

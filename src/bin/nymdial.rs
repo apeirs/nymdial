@@ -27,6 +27,10 @@ struct Opts {
     /// Use only the --exit exits.
     #[arg(long, global = true)]
     pinned_only: bool,
+    /// Skip exits that a health list calls failed: this project's published list, or --health=URL / --health=FILE
+    /// (with the equals sign). Off by default; with a URL it is one more request over the clearnet.
+    #[arg(long, global = true, value_name = "URL|FILE", num_args = 0..=1, require_equals = true, default_missing_value = nymdial::health::DEFAULT_URL)]
+    health: Option<String>,
     /// Only exits in this country (ISO alpha-2); repeat for more.
     #[arg(long = "country", global = true)]
     countries: Vec<String>,
@@ -156,7 +160,10 @@ async fn http_get<S>(stream: S, url: &Url) -> Result<(u16, Bytes), Error>
 where
     S: AsyncRead + AsyncWrite + Unpin + Send + 'static,
 {
-    let e = |x: hyper::Error| Error::Connect { addr: SocketAddr::from(([0, 0, 0, 0], url.port)), reason: format!("HTTP: {x}") };
+    let e = |x: hyper::Error| Error::Connect {
+        addr: SocketAddr::from(([0, 0, 0, 0], url.port)),
+        reason: format!("HTTP: {x}"),
+    };
     let (mut sender, conn) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(e)?;
     tokio::spawn(conn);
     let host = if (url.https && url.port == 443) || (!url.https && url.port == 80) {
@@ -229,7 +236,9 @@ async fn show_ip(api: &str, ip: Option<IpAddr>) {
         Err(_) => None,
     };
     match described.as_ref().and_then(|d| exits::node_for_ip(d, ip)) {
-        Some((id, c)) => println!("  the server saw {ip} = Nym node {id} ({}) in the nym-api node list", c.unwrap_or("?".into())),
+        Some((id, c)) => {
+            println!("  the server saw {ip} = Nym node {id} ({}) in the nym-api node list", c.unwrap_or("?".into()))
+        }
         None => println!("  the server saw {ip}: NOT a Nym node in the nym-api list"),
     }
 }
@@ -239,6 +248,7 @@ fn config(o: &Opts) -> Result<Config, Error> {
         nym_api: o.nym_api.clone(),
         exits: o.exits.clone(),
         pinned_only: o.pinned_only,
+        health_url: o.health.clone(),
         attempt_timeout: Duration::from_secs(o.attempt_timeout),
         health_timeout: Duration::from_secs(o.health_timeout),
         liveness_after: (o.liveness_after > 0).then(|| Duration::from_secs(o.liveness_after)),
@@ -299,12 +309,24 @@ async fn run(cli: Cli) -> Result<(), Error> {
             if *json {
                 println!("{}", serde_json::to_string_pretty(&ordered).unwrap());
             } else {
-                println!("{} IPR exits in the directory, {} after filters (random order, weighted by performance):", list.len(), ordered.len());
+                println!(
+                    "{} IPR exits in the directory, {} after filters (random order, weighted by performance):",
+                    list.len(),
+                    ordered.len()
+                );
                 use std::io::Write;
                 let mut out = std::io::stdout().lock();
                 for e in &ordered {
                     let ip = e.ips.iter().find(|i| i.is_ipv4()).map(|i| i.to_string()).unwrap_or_default();
-                    let line = format!("  {:>5}  {:<3} perf {:.2}  v{:<8} {:<16} {}", e.node_id, e.country.as_deref().unwrap_or("-"), e.performance, e.version, ip, e.identity);
+                    let line = format!(
+                        "  {:>5}  {:<3} perf {:.2}  v{:<8} {:<16} {}",
+                        e.node_id,
+                        e.country.as_deref().unwrap_or("-"),
+                        e.performance,
+                        e.version,
+                        ip,
+                        e.identity
+                    );
                     if writeln!(out, "{line}").is_err() {
                         break; // reader went away (| head)
                     }
@@ -324,7 +346,11 @@ async fn run(cli: Cli) -> Result<(), Error> {
                 let info = d.exit().unwrap();
                 println!(
                     "GET https://{}{} -> HTTP {status} via exit {} (DNS+TCP+TLS {}, request {})",
-                    url.host, url.path, info.exit.label(), secs(conn), secs(req)
+                    url.host,
+                    url.path,
+                    info.exit.label(),
+                    secs(conn),
+                    secs(req)
                 );
                 show_ip(&o.nym_api, find_ip(&String::from_utf8_lossy(&body))).await;
             }
@@ -334,7 +360,13 @@ async fn run(cli: Cli) -> Result<(), Error> {
             let url = parse_url(url)?;
             let d = dial(o).await?;
             let (status, body, conn, req) = fetch(&d, &url).await?;
-            eprintln!("HTTP {status}, {} bytes (DNS+connect{} {}, request {})", body.len(), if url.https { "+TLS" } else { "" }, secs(conn), secs(req));
+            eprintln!(
+                "HTTP {status}, {} bytes (DNS+connect{} {}, request {})",
+                body.len(),
+                if url.https { "+TLS" } else { "" },
+                secs(conn),
+                secs(req)
+            );
             tokio::io::stdout().write_all(&body).await.ok();
             d.shutdown().await;
         }
@@ -343,7 +375,11 @@ async fn run(cli: Cli) -> Result<(), Error> {
             for n in names {
                 let t = Instant::now();
                 match d.resolve(n).await {
-                    Ok(ips) => println!("{n}\t{}\t({})", ips.iter().map(|i| i.to_string()).collect::<Vec<_>>().join(" "), secs(t.elapsed())),
+                    Ok(ips) => println!(
+                        "{n}\t{}\t({})",
+                        ips.iter().map(|i| i.to_string()).collect::<Vec<_>>().join(" "),
+                        secs(t.elapsed())
+                    ),
                     Err(e) => println!("{n}\t{e}\t({})", secs(t.elapsed())),
                 }
             }
@@ -371,10 +407,21 @@ async fn run(cli: Cli) -> Result<(), Error> {
                     tokio::time::sleep(Duration::from_secs(*interval)).await;
                 }
                 let t = Instant::now();
-                eprint!("[+{:>5.0}s, exit {}] ", t0.elapsed().as_secs_f64(), d.exit().map(|x| x.exit.label()).unwrap_or_default());
+                eprint!(
+                    "[+{:>5.0}s, exit {}] ",
+                    t0.elapsed().as_secs_f64(),
+                    d.exit().map(|x| x.exit.label()).unwrap_or_default()
+                );
                 match fetch(&d, &url).await {
                     Ok((status, body, conn, req)) => {
-                        println!("{:>3}  HTTP {status}  {:>7} B  connect {}  request {}  total {}", i + 1, body.len(), secs(conn), secs(req), secs(t.elapsed()));
+                        println!(
+                            "{:>3}  HTTP {status}  {:>7} B  connect {}  request {}  total {}",
+                            i + 1,
+                            body.len(),
+                            secs(conn),
+                            secs(req),
+                            secs(t.elapsed())
+                        );
                         totals.push(t.elapsed().as_secs_f64());
                     }
                     Err(e) => println!("{:>3}  error after {}: {e}", i + 1, secs(t.elapsed())),
@@ -382,7 +429,14 @@ async fn run(cli: Cli) -> Result<(), Error> {
             }
             if !totals.is_empty() {
                 totals.sort_by(|a, b| a.partial_cmp(b).unwrap());
-                println!("ok {}/{}  median {:.2}s  min {:.2}s  max {:.2}s", totals.len(), n, totals[totals.len() / 2], totals[0], totals[totals.len() - 1]);
+                println!(
+                    "ok {}/{}  median {:.2}s  min {:.2}s  max {:.2}s",
+                    totals.len(),
+                    n,
+                    totals[totals.len() / 2],
+                    totals[0],
+                    totals[totals.len() - 1]
+                );
             }
             d.shutdown().await;
         }
@@ -439,7 +493,14 @@ fn attempt_event(a: &nymdial::rotate::Attempt) -> serde_json::Value {
     })
 }
 
-fn connected_event(info: &nymdial::ExitInfo, host: &str, port: u16, tls: bool, tunnel: Duration, connect: Duration) -> serde_json::Value {
+fn connected_event(
+    info: &nymdial::ExitInfo,
+    host: &str,
+    port: u16,
+    tls: bool,
+    tunnel: Duration,
+    connect: Duration,
+) -> serde_json::Value {
     serde_json::json!({
         "event": "connected",
         "host": host,
@@ -551,7 +612,12 @@ async fn connect_cmd(o: &Opts, host: &str, port: u16, tls: bool, events: bool) -
     if events {
         emit(&connected_event(&info, host, port, tls, tunnel, t2.elapsed()));
     }
-    eprintln!("connected to {host}:{port}{} via exit {} in {}", if tls { " (TLS)" } else { "" }, info.exit.label(), secs(t.elapsed()));
+    eprintln!(
+        "connected to {host}:{port}{} via exit {} in {}",
+        if tls { " (TLS)" } else { "" },
+        info.exit.label(),
+        secs(t.elapsed())
+    );
     let (sent, recvd, err) = pipe(s, stdin, stdout).await;
     let how = match err {
         Some(e) => format!("connection ended with an error ({e})"),
@@ -627,37 +693,42 @@ async fn whoami_nr(o: &Opts, url: &Url, n: usize, interval: u64) -> Result<(), E
     eprintln!("nym-sdk Socks5MixnetClient up in {} (SOCKS5 on {bind})", secs(setup));
     let t0 = Instant::now();
     for i in 0..n.max(1) {
-    if i > 0 && interval > 0 {
-        tokio::time::sleep(Duration::from_secs(interval)).await;
-    }
-    eprint!("[+{:>5.0}s] ", t0.elapsed().as_secs_f64());
-    let t = Instant::now();
-    let r = async {
-        let tcp = socks5_connect(bind, &url.host, url.port)
-            .await
-            .map_err(|e| Error::Connect { addr: bind, reason: e.to_string() })?;
-        let c = t.elapsed();
-        let name = rustls::pki_types::ServerName::try_from(url.host.clone()).map_err(|e| Error::Invalid(e.to_string()))?;
-        let tls = nymdial::tls::connector(&[])
-            .connect(name, tcp)
-            .await
-            .map_err(|e| Error::Tls { host: url.host.clone(), reason: e.to_string() })?;
-        let c2 = t.elapsed();
-        let (status, body) = http_get_bounded(tls, url).await?;
-        Ok::<_, Error>((status, body, c, c2))
-    };
-    let r = tokio::time::timeout(Duration::from_secs(120), r).await;
-    match r {
-        Ok(Ok((status, body, c, c2))) => {
-            println!(
-                "GET https://{}{} -> HTTP {status} via network requester (SOCKS5 CONNECT {}, +TLS {}, total {})",
-                url.host, url.path, secs(c), secs(c2), secs(t.elapsed())
-            );
-            show_ip(&o.nym_api, find_ip(&String::from_utf8_lossy(&body))).await;
+        if i > 0 && interval > 0 {
+            tokio::time::sleep(Duration::from_secs(interval)).await;
         }
-        Ok(Err(e)) => println!("network requester path failed after {}: {e}", secs(t.elapsed())),
-        Err(_) => println!("network requester path: no answer within 120 s"),
-    }
+        eprint!("[+{:>5.0}s] ", t0.elapsed().as_secs_f64());
+        let t = Instant::now();
+        let r = async {
+            let tcp = socks5_connect(bind, &url.host, url.port)
+                .await
+                .map_err(|e| Error::Connect { addr: bind, reason: e.to_string() })?;
+            let c = t.elapsed();
+            let name =
+                rustls::pki_types::ServerName::try_from(url.host.clone()).map_err(|e| Error::Invalid(e.to_string()))?;
+            let tls = nymdial::tls::connector(&[])
+                .connect(name, tcp)
+                .await
+                .map_err(|e| Error::Tls { host: url.host.clone(), reason: e.to_string() })?;
+            let c2 = t.elapsed();
+            let (status, body) = http_get_bounded(tls, url).await?;
+            Ok::<_, Error>((status, body, c, c2))
+        };
+        let r = tokio::time::timeout(Duration::from_secs(120), r).await;
+        match r {
+            Ok(Ok((status, body, c, c2))) => {
+                println!(
+                    "GET https://{}{} -> HTTP {status} via network requester (SOCKS5 CONNECT {}, +TLS {}, total {})",
+                    url.host,
+                    url.path,
+                    secs(c),
+                    secs(c2),
+                    secs(t.elapsed())
+                );
+                show_ip(&o.nym_api, find_ip(&String::from_utf8_lossy(&body))).await;
+            }
+            Ok(Err(e)) => println!("network requester path failed after {}: {e}", secs(t.elapsed())),
+            Err(_) => println!("network requester path: no answer within 120 s"),
+        }
     }
     client.disconnect().await;
     Ok(())
@@ -690,6 +761,16 @@ mod tests {
     use super::*;
 
     #[test]
+    fn health_option() {
+        let url = |args: &[&str]| config(&Cli::try_parse_from(args).unwrap().opts).unwrap().health_url;
+        assert_eq!(url(&["nymdial", "whoami"]), None, "off by default");
+        let default = Some(nymdial::health::DEFAULT_URL.to_string());
+        assert_eq!(url(&["nymdial", "--health", "whoami"]), default, "the command isn't taken for a URL");
+        assert_eq!(url(&["nymdial", "whoami", "--health"]), default);
+        assert_eq!(url(&["nymdial", "--health=./exits.json", "whoami"]), Some("./exits.json".into()));
+    }
+
+    #[test]
     fn urls() {
         let u = parse_url("https://blockstream.info/api/blocks/tip/height").unwrap();
         assert!(u.https && u.host == "blockstream.info" && u.port == 443 && u.path == "/api/blocks/tip/height");
@@ -712,7 +793,9 @@ mod tests {
         let (input, mut feed) = tokio::io::duplex(64);
         feed.write_all(b"hello").await.unwrap(); // `feed` stays open, like stdin of a live parent
         let mut out = Vec::new();
-        let (_, recvd, err) = tokio::time::timeout(Duration::from_secs(5), pipe(client, input, &mut out)).await.expect("pipe must end when the server closes");
+        let (_, recvd, err) = tokio::time::timeout(Duration::from_secs(5), pipe(client, input, &mut out))
+            .await
+            .expect("pipe must end when the server closes");
         srv.await.unwrap();
         assert_eq!(out, b"pong:hello");
         assert_eq!(recvd, 10);
@@ -723,7 +806,11 @@ mod tests {
     /// Hands out `data`, then fails: a connection cut in the middle.
     struct Cut(&'static [u8]);
     impl AsyncRead for Cut {
-        fn poll_read(mut self: std::pin::Pin<&mut Self>, _: &mut std::task::Context<'_>, buf: &mut tokio::io::ReadBuf<'_>) -> std::task::Poll<std::io::Result<()>> {
+        fn poll_read(
+            mut self: std::pin::Pin<&mut Self>,
+            _: &mut std::task::Context<'_>,
+            buf: &mut tokio::io::ReadBuf<'_>,
+        ) -> std::task::Poll<std::io::Result<()>> {
             if self.0.is_empty() {
                 return std::task::Poll::Ready(Err(std::io::ErrorKind::UnexpectedEof.into()));
             }
@@ -751,7 +838,10 @@ mod tests {
             server.write_all(&req).await.unwrap();
         });
         let mut out = Vec::new();
-        let (sent, _, _) = tokio::time::timeout(Duration::from_secs(5), pipe(client, &b"GET / HTTP/1.0\r\n\r\n"[..], &mut out)).await.unwrap();
+        let (sent, _, _) =
+            tokio::time::timeout(Duration::from_secs(5), pipe(client, &b"GET / HTTP/1.0\r\n\r\n"[..], &mut out))
+                .await
+                .unwrap();
         srv.await.unwrap();
         assert_eq!(out, b"GET / HTTP/1.0\r\n\r\n");
         assert_eq!(sent, Some(18));
@@ -768,8 +858,20 @@ mod tests {
             country: Some("FR".into()),
             ips: vec!["192.0.2.7".parse().unwrap()],
         };
-        let info = nymdial::ExitInfo { exit, tunnel_ipv4: "10.0.0.2".parse().unwrap(), setup: Duration::from_secs(5), generation: 1 };
-        let v = connected_event(&info, "mempool.space", 443, false, Duration::from_millis(5250), Duration::from_millis(1500));
+        let info = nymdial::ExitInfo {
+            exit,
+            tunnel_ipv4: "10.0.0.2".parse().unwrap(),
+            setup: Duration::from_secs(5),
+            generation: 1,
+        };
+        let v = connected_event(
+            &info,
+            "mempool.space",
+            443,
+            false,
+            Duration::from_millis(5250),
+            Duration::from_millis(1500),
+        );
         let line = v.to_string();
         assert!(!line.contains('\n'));
         assert_eq!(v["event"], "connected");

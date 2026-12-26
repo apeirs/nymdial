@@ -7,9 +7,11 @@ use std::time::{Duration, Instant};
 
 use nym_smolmix::{Recipient, Tunnel};
 use serde::Serialize;
+use time::OffsetDateTime;
 
 use crate::dns::{self, DohClient, DohServer, LookupError};
 use crate::exits::{self, Exit, Selection};
+use crate::health::HealthList;
 use crate::rotate::{self, Attempt};
 use crate::{tls, Error, TcpStream, TlsStream};
 
@@ -24,6 +26,10 @@ pub struct Config {
     pub exits: Vec<String>,
     /// Use only `exits`, never other exits from the directory.
     pub pinned_only: bool,
+    /// Read an exit health list from here (an `https://` URL or a local file) and skip the exits it lists as failed.
+    /// `None`, the default, asks nobody. With a URL this is one more request over the clearnet, at start.
+    /// See [`health`](crate::health) for the rules, and [`health::DEFAULT_URL`](crate::health::DEFAULT_URL).
+    pub health_url: Option<String>,
     /// How many exits to try before giving up on getting a tunnel.
     pub max_attempts: usize,
     /// Budget for one exit: mixnet client start, IPR handshake and the health check.
@@ -56,6 +62,7 @@ impl Default for Config {
             selection: Selection::default(),
             exits: vec![],
             pinned_only: false,
+            health_url: None,
             max_attempts: 6,
             attempt_timeout: Duration::from_secs(45),
             connect_timeout: Duration::from_secs(30),
@@ -102,6 +109,7 @@ impl Active {
 struct State {
     queue: VecDeque<Exit>,
     directory: Vec<Exit>,
+    health: Option<HealthList>,
     bad: HashSet<String>,
     generation: u64,
     log: Vec<Attempt>,
@@ -119,14 +127,18 @@ fn parse_recipient(s: &str) -> Result<Recipient, Error> {
     s.parse::<Recipient>().map_err(|e| Error::Invalid(format!("exit address {s:?}: {e}")))
 }
 
-/// Fill the queue: pinned exits first, then (unless pinned-only) the directory in weighted random order.
-fn plan(cfg: &Config, directory: &[Exit], bad: &HashSet<String>) -> Result<VecDeque<Exit>, Error> {
+/// Fill the queue: pinned exits first, then (unless pinned-only) the directory in weighted random order, without the
+/// exits the health list calls failed. The list has no say over the pinned ones.
+fn plan(
+    cfg: &Config,
+    directory: &[Exit],
+    bad: &HashSet<String>,
+    health: Option<&HealthList>,
+) -> Result<VecDeque<Exit>, Error> {
     let mut q = VecDeque::new();
     for p in &cfg.exits {
-        let found = directory
-            .iter()
-            .find(|e| e.node_id.to_string() == *p || e.ipr_address == *p || e.identity == *p)
-            .cloned();
+        let found =
+            directory.iter().find(|e| e.node_id.to_string() == *p || e.ipr_address == *p || e.identity == *p).cloned();
         let exit = match found {
             Some(e) => e,
             None if p.contains('@') => {
@@ -150,7 +162,17 @@ fn plan(cfg: &Config, directory: &[Exit], bad: &HashSet<String>) -> Result<VecDe
         sel.exclude.extend(bad.iter().cloned());
         sel.exclude.extend(q.iter().map(|e| e.ipr_address.clone()));
         let pinned: HashSet<String> = q.iter().map(|e| e.ipr_address.clone()).collect();
-        q.extend(exits::order(directory, &sel, &mut rand::thread_rng()).into_iter().filter(|e| !pinned.contains(&e.ipr_address)));
+        let mut rest = exits::order(directory, &sel, &mut rand::thread_rng());
+        rest.retain(|e| !pinned.contains(&e.ipr_address));
+        if let Some(h) = health {
+            let (left, outcome) = h.apply(rest, OffsetDateTime::now_utc());
+            match outcome {
+                Ok(n) => tracing::info!("health list: skipping {n} exits that failed, {} left", left.len()),
+                Err(why) => tracing::warn!("health list not used, going on with every exit: {why}"),
+            }
+            rest = left;
+        }
+        q.extend(rest);
     }
     if q.is_empty() {
         return Err(Error::NoExit(format!(
@@ -166,7 +188,22 @@ fn plan(cfg: &Config, directory: &[Exit], bad: &HashSet<String>) -> Result<VecDe
 impl Dialer {
     /// Read the exit list, then bring up a tunnel on the first exit that works.
     pub async fn start(cfg: Config) -> Result<Self, Error> {
-        let directory = match exits::fetch(&cfg.nym_api, cfg.directory_timeout).await {
+        let health = async {
+            // With pinned exits only, the list has nothing to decide.
+            let from = cfg.health_url.as_deref().filter(|_| !cfg.pinned_only)?;
+            match HealthList::load(from).await {
+                Ok(h) => {
+                    tracing::info!("health list: {} exits, measured {}", h.listed(), h.generated_at());
+                    Some(h)
+                }
+                Err(e) => {
+                    tracing::warn!("health list not used, going on with every exit: {e}");
+                    None
+                }
+            }
+        };
+        let (directory, health) = tokio::join!(exits::fetch(&cfg.nym_api, cfg.directory_timeout), health);
+        let directory = match directory {
             Ok(d) => d,
             // With pinned exits given as full addresses the directory is only used for labels.
             Err(e) if cfg.pinned_only && cfg.exits.iter().all(|p| p.contains('@')) => {
@@ -176,11 +213,18 @@ impl Dialer {
             Err(e) => return Err(e),
         };
         tracing::info!("nym-api lists {} IPR exits", directory.len());
-        let queue = plan(&cfg, &directory, &HashSet::new())?;
+        let queue = plan(&cfg, &directory, &HashSet::new(), health.as_ref())?;
         let d = Self {
             cfg,
             active: RwLock::new(None),
-            state: tokio::sync::Mutex::new(State { queue, directory, bad: HashSet::new(), generation: 0, log: vec![] }),
+            state: tokio::sync::Mutex::new(State {
+                queue,
+                directory,
+                health,
+                bad: HashSet::new(),
+                generation: 0,
+                log: vec![],
+            }),
             cache: dns::Cache::default(),
         };
         let mut st = d.state.lock().await;
@@ -194,7 +238,7 @@ impl Dialer {
             if st.bad.len() >= st.directory.len() {
                 st.bad.clear(); // everything failed once: give them all a second chance
             }
-            st.queue = plan(&self.cfg, &st.directory, &st.bad)?;
+            st.queue = plan(&self.cfg, &st.directory, &st.bad, st.health.as_ref())?;
         }
         let candidates: Vec<Exit> = st.queue.iter().cloned().collect();
         let servers = self.cfg.doh.clone();
@@ -398,8 +442,9 @@ impl Dialer {
                 }
                 Ok(Err(e)) => {
                     let msg = e.to_string();
-                    let tunnel_gone = matches!(e, nym_smolmix::SmolmixError::ChannelClosed | nym_smolmix::SmolmixError::NotConnected)
-                        || msg.contains("Channel closed");
+                    let tunnel_gone =
+                        matches!(e, nym_smolmix::SmolmixError::ChannelClosed | nym_smolmix::SmolmixError::NotConnected)
+                            || msg.contains("Channel closed");
                     if round == 0 && tunnel_gone {
                         a = self.failover(&a, &format!("tunnel closed: {msg}")).await?;
                         continue;
@@ -408,7 +453,9 @@ impl Dialer {
                 }
                 Err(_) => {
                     if round == 0 && !self.healthy(&a).await {
-                        a = self.failover(&a, &format!("TCP connect to {addr} timed out and the health check failed")).await?;
+                        a = self
+                            .failover(&a, &format!("TCP connect to {addr} timed out and the health check failed"))
+                            .await?;
                         continue;
                     }
                     return Err(Error::ConnectTimeout { addr, after: self.cfg.connect_timeout });
@@ -431,7 +478,9 @@ impl Dialer {
         match tokio::time::timeout(self.cfg.tls_timeout, tls::connector(alpn).connect(name, tcp)).await {
             Ok(Ok(s)) => Ok(s),
             Ok(Err(e)) => Err(Error::Tls { host: host.into(), reason: e.to_string() }),
-            Err(_) => Err(Error::Tls { host: host.into(), reason: format!("no handshake within {:?}", self.cfg.tls_timeout) }),
+            Err(_) => {
+                Err(Error::Tls { host: host.into(), reason: format!("no handshake within {:?}", self.cfg.tls_timeout) })
+            }
         }
     }
 
@@ -475,7 +524,7 @@ mod tests {
         let dir: Vec<Exit> = (1..=6).map(|i| exit(i, "DE")).collect();
         let cfg = Config { exits: vec!["4".into(), "c2.e2@id2".into()], ..Default::default() };
         let bad: HashSet<String> = ["c5.e5@id5".to_string()].into_iter().collect();
-        let q: Vec<u32> = plan(&cfg, &dir, &bad).unwrap().iter().map(|e| e.node_id).collect();
+        let q: Vec<u32> = plan(&cfg, &dir, &bad, None).unwrap().iter().map(|e| e.node_id).collect();
         assert_eq!(&q[..2], &[4, 2]);
         assert_eq!(q.len(), 5, "6 exits, 1 bad: {q:?}");
         assert!(!q.contains(&5));
@@ -486,10 +535,10 @@ mod tests {
     fn plan_pinned_only_and_unknown_pins() {
         let dir: Vec<Exit> = (1..=3).map(|i| exit(i, "DE")).collect();
         let cfg = Config { exits: vec!["3".into()], pinned_only: true, ..Default::default() };
-        let q: Vec<u32> = plan(&cfg, &dir, &HashSet::new()).unwrap().iter().map(|e| e.node_id).collect();
+        let q: Vec<u32> = plan(&cfg, &dir, &HashSet::new(), None).unwrap().iter().map(|e| e.node_id).collect();
         assert_eq!(q, vec![3]);
         let cfg = Config { exits: vec!["77".into()], ..Default::default() };
-        assert!(matches!(plan(&cfg, &dir, &HashSet::new()), Err(Error::NoExit(_))));
+        assert!(matches!(plan(&cfg, &dir, &HashSet::new(), None), Err(Error::NoExit(_))));
     }
 
     #[test]
@@ -497,6 +546,54 @@ mod tests {
         let dir: Vec<Exit> = (1..=3).map(|i| exit(i, "DE")).collect();
         let mut cfg = Config::default();
         cfg.selection.countries = vec!["JP".into()];
-        assert!(matches!(plan(&cfg, &dir, &HashSet::new()), Err(Error::NoExit(_))));
+        assert!(matches!(plan(&cfg, &dir, &HashSet::new(), None), Err(Error::NoExit(_))));
+    }
+
+    fn health(age_hours: i64, failed: std::ops::RangeInclusive<u32>) -> HealthList {
+        let at = OffsetDateTime::now_utc() - time::Duration::hours(age_hours);
+        let at = at.format(&time::format_description::well_known::Rfc3339).unwrap();
+        let exits: Vec<_> = failed
+            .map(|i| serde_json::json!({"address": exit(i, "DE").ipr_address, "state": "failed", "checked_at": at}))
+            .collect();
+        let json = serde_json::json!({"schema": 1, "generated_at": at, "run": {"valid": true}, "exits": exits});
+        HealthList::parse(json.to_string().as_bytes()).unwrap()
+    }
+
+    fn ids(q: VecDeque<Exit>) -> Vec<u32> {
+        let mut ids: Vec<u32> = q.iter().map(|e| e.node_id).collect();
+        ids.sort();
+        ids
+    }
+
+    #[test]
+    fn plan_leaves_out_listed_failures_but_not_pinned_ones() {
+        let dir: Vec<Exit> = (1..=6).map(|i| exit(i, "DE")).collect();
+        let none = HashSet::new();
+        let h = health(1, 1..=2);
+        assert_eq!(ids(plan(&Config::default(), &dir, &none, Some(&h)).unwrap()), vec![3, 4, 5, 6]);
+        let cfg = Config { exits: vec!["2".into()], ..Default::default() };
+        let q = plan(&cfg, &dir, &none, Some(&h)).unwrap();
+        assert_eq!(q[0].node_id, 2, "a pinned exit is tried first, whatever the list says");
+        assert_eq!(ids(q), vec![2, 3, 4, 5, 6]);
+        let cfg = Config { exits: vec!["1".into()], pinned_only: true, ..Default::default() };
+        assert_eq!(ids(plan(&cfg, &dir, &none, Some(&h)).unwrap()), vec![1]);
+    }
+
+    #[test]
+    fn plan_goes_back_to_every_exit_when_the_list_is_no_use() {
+        let dir: Vec<Exit> = (1..=6).map(|i| exit(i, "DE")).collect();
+        let none = HashSet::new();
+        let all: Vec<u32> = (1..=6).collect();
+        assert_eq!(ids(plan(&Config::default(), &dir, &none, Some(&health(49, 1..=2))).unwrap()), all, "too old");
+        assert_eq!(ids(plan(&Config::default(), &dir, &none, Some(&health(1, 1..=6))).unwrap()), all, "all failed");
+        // the healthy ones have all gone bad in this session: the listed failures are still there to try
+        let bad: HashSet<String> = (3..=6).map(|i| exit(i, "DE").ipr_address).collect();
+        assert_eq!(ids(plan(&Config::default(), &dir, &bad, Some(&health(1, 1..=2))).unwrap()), vec![1, 2]);
+        // a country filter that leaves only one exit, and the list calls it failed
+        let mut dir = dir;
+        dir[0].country = Some("CH".into());
+        let mut cfg = Config::default();
+        cfg.selection.countries = vec!["CH".into()];
+        assert_eq!(ids(plan(&cfg, &dir, &none, Some(&health(1, 1..=1))).unwrap()), vec![1]);
     }
 }

@@ -122,9 +122,10 @@ mod tests {
     #[tokio::test(start_paused = true)]
     async fn skips_a_dead_and_a_failing_exit() {
         let mut log = vec![];
-        let (t, e) = first_working(&[exit(1), exit(2), exit(3)], 5, Duration::from_secs(20), fake, |_| async {}, &mut log)
-            .await
-            .unwrap();
+        let (t, e) =
+            first_working(&[exit(1), exit(2), exit(3)], 5, Duration::from_secs(20), fake, |_| async {}, &mut log)
+                .await
+                .unwrap();
         assert_eq!((t, e.node_id), (3, 3));
         assert_eq!(log.len(), 3);
         assert!(log[0].error.as_deref().unwrap().contains("no answer"));
@@ -137,7 +138,8 @@ mod tests {
     #[tokio::test(start_paused = true)]
     async fn stops_after_max_attempts() {
         let mut log = vec![];
-        let r = first_working(&[exit(1), exit(2), exit(3)], 2, Duration::from_secs(20), fake, |_| async {}, &mut log).await;
+        let r =
+            first_working(&[exit(1), exit(2), exit(3)], 2, Duration::from_secs(20), fake, |_| async {}, &mut log).await;
         match r {
             Err(Error::ExitsExhausted { attempts: 2, last }) => assert!(last.contains("handshake refused")),
             other => panic!("{other:?}"),

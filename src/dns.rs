@@ -194,7 +194,13 @@ impl DohClient {
     /// Health probe: one uncached lookup of `name`, at most `max_servers` resolvers, each bounded by `each`.
     /// A tunnel that completed the IPR handshake can still drop every packet after it (seen live); this is how
     /// that gets noticed in seconds instead of on the user's first real connection.
-    pub async fn probe(&self, tunnel: &Tunnel, name: &str, max_servers: usize, each: Duration) -> Result<String, String> {
+    pub async fn probe(
+        &self,
+        tunnel: &Tunnel,
+        name: &str,
+        max_servers: usize,
+        each: Duration,
+    ) -> Result<String, String> {
         let query = build_query(name)?;
         let mut errors = vec![];
         for idx in 0..self.servers.len().min(max_servers.max(1)) {
@@ -346,7 +352,10 @@ mod tests {
 
     #[test]
     fn server_spec_parsing() {
-        assert_eq!(DohServer::parse("q=9.9.9.9@dns.quad9.net").unwrap(), DohServer::new("q", "9.9.9.9", "dns.quad9.net"));
+        assert_eq!(
+            DohServer::parse("q=9.9.9.9@dns.quad9.net").unwrap(),
+            DohServer::new("q", "9.9.9.9", "dns.quad9.net")
+        );
         assert_eq!(DohServer::parse("1.1.1.1@cloudflare-dns.com").unwrap().name, "cloudflare-dns.com");
         assert!(DohServer::parse("dns.quad9.net").is_err());
         assert!(DohServer::parse("x=notanip@h").is_err());

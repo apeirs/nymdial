@@ -1,0 +1,628 @@
+Sat Dec 26 02:32:54 PM UTC 2026
+623 IPR exits in the directory, probing 623, 6 at a time
+node 3277 (NL)   ok         9.8 s, 1 tried: handshake 1.4 dns 2.8 tls_443 2.1 tls_50002 2.6
+node 2168 (ES)   ok        11.1 s, 1 tried: handshake 1.6 dns 3.7 tls_443 2.4 tls_50002 2.9
+node 2560 (AU)   ok        14.0 s, 1 tried: handshake 1.9 dns 5.2 tls_443 2.9 tls_50002 4.0
+node 3335 (US)   ok        15.1 s, 1 tried: handshake 2.7 dns 5.7 tls_443 3.1 tls_50002 3.6
+node 3476 (UA)   ok        12.8 s, 1 tried: handshake 2.3 dns 4.7 tls_443 2.6 tls_50002 3.2
+node 3469 (UA)   ok        11.8 s, 1 tried: handshake 2.0 dns 3.9 tls_443 2.7 tls_50002 3.3
+node 3269 (NL)   ok        13.5 s, 1 tried: handshake 2.6 dns 4.1 tls_443 3.2 tls_50002 3.5
+node 2689 (AT)   ok        11.5 s, 1 tried: handshake 1.5 dns 4.2 tls_443 2.6 tls_50002 3.1
+node 1020        ok        14.7 s, 1 tried: handshake 1.4 dns 7.2 tls_443 2.9 tls_50002 3.2
+node 3377 (NL)   ok        16.7 s, 1 tried: handshake 4.0 dns 5.2 tls_443 4.1 tls_50002 3.4
+node 3540 (UA)   failed    51.8 s, 2 tried: handshake 2.0 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3288 (NL)   ok        20.2 s, 1 tried: handshake 5.1 dns 6.0 tls_443 4.3 tls_50002 4.8
+node 3303 (RU)   ok        13.0 s, 1 tried: handshake 1.6 dns 4.8 tls_443 2.9 tls_50002 3.7
+node 3157 (CH)   failed    55.1 s, 2 tried: handshake 4.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2913 (FI)   ok        12.9 s, 1 tried: handshake 2.0 dns 4.2 tls_443 3.2 tls_50002 3.4
+node 2059 (DE)   ok         9.9 s, 1 tried: handshake 1.5 dns 3.2 tls_443 2.2 tls_50002 3.0
+node 3147 (CH)   failed    54.9 s, 2 tried: handshake 4.7 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2861 (FR)   ok        14.2 s, 1 tried: handshake 2.0 dns 7.0 tls_443 2.6 tls_50002 2.6
+node 3447 (CH)   ok        10.7 s, 1 tried: handshake 1.4 dns 3.5 tls_443 2.5 tls_50002 3.3
+node 2902 (FI)   ok        17.5 s, 1 tried: handshake 3.8 dns 5.7 tls_443 4.0 tls_50002 4.0
+node 2539 (PL)   ok        15.8 s, 1 tried: handshake 2.7 dns 7.7 tls_443 2.5 tls_50002 2.8
+node 3494 (UA)   ok        17.7 s, 1 tried: handshake 5.0 dns 5.5 tls_443 3.5 tls_50002 3.7
+node 3532 (BG)   ok        10.9 s, 1 tried: handshake 1.7 dns 3.7 tls_443 2.2 tls_50002 3.3
+node 3126 (NL)   ok        10.9 s, 1 tried: handshake 1.8 dns 3.5 tls_443 2.5 tls_50002 3.2
+node 2599 (FR)   ok        15.6 s, 1 tried: handshake 1.7 dns 7.3 tls_443 3.2 tls_50002 3.5
+node 3049 (GB)   ok        11.8 s, 1 tried: handshake 2.1 dns 3.4 tls_443 2.9 tls_50002 3.3
+node 2783 (SG)   ok        27.8 s, 1 tried: handshake 8.8 dns 9.9 tls_443 4.3 tls_50002 4.8
+node 2842 (AL)   ok        10.8 s, 1 tried: handshake 1.6 dns 3.6 tls_443 2.4 tls_50002 3.3
+node 3468 (UA)   ok        17.0 s, 1 tried: handshake 3.7 dns 5.6 tls_443 3.9 tls_50002 3.9
+node 2898 (FI)   ok        11.2 s, 1 tried: handshake 1.8 dns 3.9 tls_443 2.3 tls_50002 3.1
+node 2114 (LT)   ok        12.1 s, 1 tried: handshake 2.2 dns 4.1 tls_443 2.5 tls_50002 3.4
+node 2005 (GR)   ok        17.5 s, 1 tried: handshake 4.6 dns 5.4 tls_443 3.5 tls_50002 3.9
+node 3355 (HR)   ok        10.2 s, 1 tried: handshake 1.6 dns 3.5 tls_443 2.0 tls_50002 3.1
+node 3164 (IS)   ok        13.6 s, 1 tried: handshake 1.9 dns 5.7 tls_443 2.6 tls_50002 3.4
+node 3365 (NL)   ok        11.2 s, 1 tried: handshake 1.8 dns 3.7 tls_443 2.4 tls_50002 3.3
+node 2620 (FI)   ok        15.5 s, 1 tried: handshake 3.3 dns 4.6 tls_443 3.7 tls_50002 3.9
+node 3290 (NL)   ok        13.4 s, 1 tried: handshake 2.3 dns 4.3 tls_443 2.9 tls_50002 3.9
+node 3465 (UA)   ok        20.0 s, 1 tried: handshake 4.8 dns 6.1 tls_443 4.5 tls_50002 4.5
+node 3199        failed     7.0 s, 2 tried: handshake FAILED (directory performance 25 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 1926 (US)   ok        12.2 s, 1 tried: handshake 2.0 dns 4.4 tls_443 2.7 tls_50002 3.0
+node 3048 (US)   ok        13.0 s, 1 tried: handshake 2.5 dns 4.5 tls_443 2.7 tls_50002 3.4
+node 2785 (HU)   ok        17.4 s, 1 tried: handshake 3.7 dns 5.1 tls_443 4.1 tls_50002 4.5
+node 1812        ok        25.1 s, 1 tried: handshake 4.7 dns 10.9 tls_443 3.8 tls_50002 5.7
+node 3111 (EE)   ok        15.9 s, 1 tried: handshake 2.0 dns 5.6 tls_443 4.6 tls_50002 3.6
+node 3472 (UA)   ok        13.3 s, 1 tried: handshake 1.6 dns 4.4 tls_443 3.2 tls_50002 4.1
+node 2065 (LT)   ok        13.6 s, 1 tried: handshake 2.9 dns 4.4 tls_443 2.4 tls_50002 3.9
+node 3484 (UA)   ok        12.1 s, 1 tried: handshake 1.7 dns 4.5 tls_443 2.7 tls_50002 3.2
+node 2922 (CA)   ok        11.8 s, 1 tried: handshake 2.2 dns 3.4 tls_443 3.1 tls_50002 3.0
+node 1909 (US)   ok        11.0 s, 1 tried: handshake 1.8 dns 4.1 tls_443 2.4 tls_50002 2.7
+node 2822 (SE)   ok        26.8 s, 1 tried: handshake 7.5 dns 9.8 tls_443 4.7 tls_50002 4.9
+node 3270 (NL)   ok        11.2 s, 1 tried: handshake 1.5 dns 4.5 tls_443 2.5 tls_50002 2.6
+node 2328 (AE)   ok        31.4 s, 1 tried: handshake 5.5 dns 18.8 tls_443 3.2 tls_50002 3.9
+node 3501 (IN)   failed     5.7 s, 2 tried: handshake FAILED (directory performance 25 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 3279 (NL)   ok        10.2 s, 1 tried: handshake 1.5 dns 3.5 tls_443 2.5 tls_50002 2.6
+node 2832 (FI)   ok        11.2 s, 1 tried: handshake 1.7 dns 3.7 tls_443 2.5 tls_50002 3.3
+node 2205 (FR)   ok        14.5 s, 1 tried: handshake 1.7 dns 7.1 tls_443 2.5 tls_50002 3.2
+node 3328 (FR)   ok        15.4 s, 1 tried: handshake 2.1 dns 7.7 tls_443 2.4 tls_50002 3.2
+node 3223 (RO)   ok        16.9 s, 1 tried: handshake 3.7 dns 5.5 tls_443 3.6 tls_50002 3.9
+node 3406 (CA)   ok        16.6 s, 1 tried: handshake 3.7 dns 5.7 tls_443 3.5 tls_50002 3.7
+node 2875 (DE)   ok        10.1 s, 1 tried: handshake 1.9 dns 3.4 tls_443 2.4 tls_50002 2.4
+node 3234 (RO)   ok        11.4 s, 1 tried: handshake 1.8 dns 3.4 tls_443 2.7 tls_50002 3.5
+node 2022 (US)   ok        27.7 s, 1 tried: handshake 16.6 dns 4.1 tls_443 3.6 tls_50002 3.4
+node 2295 (IN)   ok        20.4 s, 1 tried: handshake 4.0 dns 6.5 tls_443 5.0 tls_50002 4.9
+node 3262 (RO)   ok        14.5 s, 1 tried: handshake 2.2 dns 4.1 tls_443 3.2 tls_50002 5.1
+node 2677 (HU)   ok        11.0 s, 1 tried: handshake 1.8 dns 3.7 tls_443 2.5 tls_50002 3.1
+node 2811 (FR)   ok        16.1 s, 1 tried: handshake 2.6 dns 7.7 tls_443 2.6 tls_50002 3.2
+node 3253 (EC)   ok        11.7 s, 1 tried: handshake 1.8 dns 4.1 tls_443 2.5 tls_50002 3.2
+node 2671 (PL)   ok        12.9 s, 1 tried: handshake 1.8 dns 4.3 tls_443 3.5 tls_50002 3.3
+node 2248 (BR)   ok        18.3 s, 1 tried: handshake 3.9 dns 4.5 tls_443 3.0 tls_50002 7.0
+node 2775 (IT)   ok        11.3 s, 1 tried: handshake 1.9 dns 3.5 tls_443 2.6 tls_50002 3.2
+node 1971 (AT)   ok        12.4 s, 1 tried: handshake 2.2 dns 4.0 tls_443 2.8 tls_50002 3.3
+node 3155 (CH)   failed    52.0 s, 2 tried: handshake 2.0 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3272 (NL)   ok        12.2 s, 1 tried: handshake 2.0 dns 4.0 tls_443 3.0 tls_50002 3.1
+node 2941 (SE)   ok        14.6 s, 1 tried: handshake 2.9 dns 4.8 tls_443 3.0 tls_50002 4.0
+node 2918 (FI)   ok        12.4 s, 1 tried: handshake 2.3 dns 4.0 tls_443 2.5 tls_50002 3.7
+node 3231 (RO)   ok        24.7 s, 1 tried: handshake 6.4 dns 7.0 tls_443 4.9 tls_50002 6.3
+node 2866 (NL)   ok        11.1 s, 1 tried: handshake 1.6 dns 4.3 tls_443 2.7 tls_50002 2.6
+node 2943 (NL)   ok        10.1 s, 1 tried: handshake 1.9 dns 3.7 tls_443 1.9 tls_50002 2.7
+node 3167 (PL)   ok        13.6 s, 1 tried: handshake 1.7 dns 6.5 tls_443 2.8 tls_50002 2.7
+node 3229 (RO)   ok        16.3 s, 1 tried: handshake 3.9 dns 4.8 tls_443 3.4 tls_50002 4.2
+node 3263 (NL)   ok        11.2 s, 1 tried: handshake 2.0 dns 3.5 tls_443 2.6 tls_50002 3.0
+node 2489 (TW)   ok        14.6 s, 1 tried: handshake 2.2 dns 5.2 tls_443 3.4 tls_50002 3.8
+node 3271 (NL)   ok        11.1 s, 1 tried: handshake 1.7 dns 3.3 tls_443 2.8 tls_50002 3.3
+node 3305 (NL)   ok        10.8 s, 1 tried: handshake 1.4 dns 3.8 tls_443 2.2 tls_50002 3.4
+node 3383 (NL)   ok         9.9 s, 1 tried: handshake 1.3 dns 3.7 tls_443 2.2 tls_50002 2.7
+node 2451 (LV)   ok        12.2 s, 1 tried: handshake 1.6 dns 4.5 tls_443 2.8 tls_50002 3.4
+node 2645 (US)   ok        15.3 s, 1 tried: handshake 2.6 dns 5.7 tls_443 3.1 tls_50002 3.9
+node 2569 (US)   ok         9.8 s, 1 tried: handshake 1.6 dns 3.2 tls_443 2.6 tls_50002 2.4
+node 2045 (DE)   ok         9.8 s, 1 tried: handshake 1.7 dns 3.1 tls_443 2.3 tls_50002 2.7
+node 3095 (RO)   ok        10.6 s, 1 tried: handshake 1.6 dns 3.8 tls_443 2.3 tls_50002 3.0
+node 2154 (HK)   failed    51.3 s, 2 tried: handshake 1.7 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3073 (MA)   ok        24.8 s, 1 tried: handshake 4.3 dns 12.1 tls_443 4.1 tls_50002 4.2
+node 2708 (HU)   ok        20.0 s, 1 tried: handshake 3.6 dns 8.8 tls_443 3.6 tls_50002 4.0
+node 3220        ok        11.0 s, 1 tried: handshake 1.6 dns 3.9 tls_443 2.3 tls_50002 3.2
+node 2124 (DE)   ok        11.2 s, 1 tried: handshake 2.0 dns 3.6 tls_443 2.6 tls_50002 3.0
+node 2917 (FI)   ok        11.7 s, 1 tried: handshake 1.5 dns 3.9 tls_443 2.7 tls_50002 3.6
+node 2773 (ID)   failed    54.6 s, 2 tried: handshake 2.2 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3161 (CH)   failed    51.5 s, 2 tried: handshake 1.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3232 (RO)   ok        18.5 s, 1 tried: handshake 8.5 dns 4.0 tls_443 2.5 tls_50002 3.5
+node 3074 (HK)   ok        17.6 s, 1 tried: handshake 6.8 dns 4.7 tls_443 2.9 tls_50002 3.2
+node 3478 (UA)   ok        19.4 s, 1 tried: handshake 7.8 dns 4.7 tls_443 3.0 tls_50002 3.9
+node 3237 (RO)   ok        11.3 s, 1 tried: handshake 1.6 dns 4.0 tls_443 2.9 tls_50002 2.9
+node 2950 (CA)   ok        31.1 s, 1 tried: handshake 15.6 dns 6.3 tls_443 3.9 tls_50002 5.3
+node 3410 (CA)   ok        11.8 s, 1 tried: handshake 1.6 dns 4.4 tls_443 2.9 tls_50002 3.0
+node 1955 (US)   ok        22.3 s, 1 tried: handshake 1.7 dns 3.8 tls_443 3.6 tls_50002 3.4
+node 3327 (FR)   ok        23.3 s, 1 tried: handshake 2.3 dns 11.8 tls_443 2.7 tls_50002 2.7
+node 3152 (CH)   failed    52.8 s, 2 tried: handshake 1.7 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3411 (CA)   ok        12.1 s, 1 tried: handshake 1.8 dns 4.5 tls_443 2.6 tls_50002 3.2
+node 2448 (KZ)   ok        13.8 s, 1 tried: handshake 1.6 dns 5.4 tls_443 3.0 tls_50002 3.9
+node 3422 (US)   ok        11.6 s, 1 tried: handshake 2.4 dns 3.6 tls_443 2.5 tls_50002 3.1
+node 3298 (NL)   ok        11.6 s, 1 tried: handshake 2.0 dns 4.2 tls_443 2.2 tls_50002 3.2
+node 2906 (FI)   ok        12.6 s, 1 tried: handshake 1.4 dns 3.5 tls_443 3.4 tls_50002 4.3
+node 3475 (UA)   ok        12.1 s, 1 tried: handshake 1.5 dns 3.6 tls_443 3.5 tls_50002 3.4
+node 3160 (CH)   failed    51.3 s, 2 tried: handshake 1.5 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2021 (FR)   ok        14.1 s, 1 tried: handshake 2.2 dns 5.1 tls_443 3.3 tls_50002 3.6
+node 2323 (NZ)   failed    54.9 s, 2 tried: handshake 5.1 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3480 (UA)   ok        13.7 s, 1 tried: handshake 2.0 dns 4.7 tls_443 3.8 tls_50002 3.2
+node 2707 (AT)   ok        25.4 s, 1 tried: handshake 5.8 dns 9.9 tls_443 5.0 tls_50002 4.7
+node 2771 (BE)   ok        14.2 s, 1 tried: handshake 2.2 dns 4.6 tls_443 4.0 tls_50002 3.4
+node 2670 (RU)   ok        21.3 s, 1 tried: handshake 4.4 dns 9.4 tls_443 3.4 tls_50002 4.2
+node 2300 (US)   ok        22.7 s, 1 tried: handshake 5.4 dns 8.4 tls_443 4.4 tls_50002 4.6
+node 3320 (FR)   ok        25.6 s, 1 tried: handshake 4.8 dns 12.2 tls_443 4.1 tls_50002 4.5
+node 2155 (TH)   failed    51.4 s, 2 tried: handshake 1.4 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 1960 (LV)   ok        14.6 s, 1 tried: handshake 3.5 dns 4.4 tls_443 2.7 tls_50002 4.0
+node 2524 (FI)   ok        13.0 s, 1 tried: handshake 2.3 dns 3.9 tls_443 3.4 tls_50002 3.5
+node 3180 (IT)   ok        14.6 s, 1 tried: handshake 2.1 dns 4.5 tls_443 3.3 tls_50002 4.8
+node 2768 (BE)   ok        11.1 s, 1 tried: handshake 1.9 dns 3.8 tls_443 2.3 tls_50002 3.2
+node 927 (US)    ok        15.6 s, 1 tried: handshake 2.8 dns 5.0 tls_443 3.2 tls_50002 4.5
+node 3264 (NL)   ok        12.5 s, 1 tried: handshake 2.1 dns 4.0 tls_443 2.9 tls_50002 3.5
+node 2684 (DE)   ok        18.7 s, 1 tried: handshake 4.3 dns 5.9 tls_443 3.8 tls_50002 4.7
+node 2848 (FI)   ok        14.4 s, 1 tried: handshake 2.6 dns 4.3 tls_443 3.2 tls_50002 4.3
+node 1995 (HK)   ok        16.1 s, 1 tried: handshake 2.3 dns 5.5 tls_443 3.3 tls_50002 5.0
+node 2297 (US)   ok        23.8 s, 1 tried: handshake 5.9 dns 7.5 tls_443 5.4 tls_50002 5.0
+node 2862 (NL)   ok        13.3 s, 1 tried: handshake 2.1 dns 4.6 tls_443 3.6 tls_50002 3.0
+node 2678 (DE)   ok        13.5 s, 1 tried: handshake 2.1 dns 4.5 tls_443 3.0 tls_50002 3.9
+node 2691 (US)   ok        16.0 s, 1 tried: handshake 3.4 dns 5.5 tls_443 4.0 tls_50002 3.1
+node 2646 (US)   ok        13.0 s, 1 tried: handshake 2.5 dns 4.5 tls_443 2.8 tls_50002 3.1
+node 1901 (PL)   ok        16.4 s, 1 tried: handshake 2.9 dns 4.0 tls_443 3.0 tls_50002 6.4
+node 3483 (UA)   ok        11.9 s, 1 tried: handshake 2.0 dns 4.5 tls_443 2.6 tls_50002 2.9
+node 2829 (GE)   ok        17.0 s, 1 tried: handshake 2.7 dns 8.2 tls_443 2.8 tls_50002 3.5
+node 3477 (UA)   ok        12.0 s, 1 tried: handshake 1.5 dns 4.2 tls_443 2.6 tls_50002 3.7
+node 3299 (NL)   ok        13.1 s, 1 tried: handshake 1.8 dns 3.7 tls_443 3.5 tls_50002 4.1
+node 3341 (AU)   ok        23.6 s, 1 tried: handshake 5.5 dns 7.1 tls_443 5.7 tls_50002 5.3
+node 3276 (NL)   ok        25.0 s, 1 tried: handshake 6.3 dns 6.0 tls_443 7.0 tls_50002 5.6
+node 2793 (US)   ok        11.3 s, 1 tried: handshake 1.5 dns 3.7 tls_443 3.1 tls_50002 3.0
+node 3000 (DE)   ok        10.2 s, 1 tried: handshake 1.5 dns 3.6 tls_443 2.3 tls_50002 2.8
+node 180 (CZ)    ok        18.0 s, 1 tried: handshake 2.7 dns 9.1 tls_443 2.5 tls_50002 3.7
+node 3283 (NL)   ok        13.7 s, 1 tried: handshake 2.5 dns 4.8 tls_443 3.2 tls_50002 3.2
+node 3403 (CA)   ok        12.0 s, 1 tried: handshake 1.7 dns 5.2 tls_443 2.5 tls_50002 2.6
+node 3258        failed     4.8 s, 2 tried: handshake FAILED (directory performance 0 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 3405 (CA)   ok        41.9 s, 2 tried: handshake 5.7 dns 4.5 tls_443 2.6 tls_50002 3.3
+node 1910 (NO)   ok        11.4 s, 1 tried: handshake 1.6 dns 4.0 tls_443 2.5 tls_50002 3.2
+node 3337 (US)   ok        12.5 s, 1 tried: handshake 1.8 dns 4.4 tls_443 3.1 tls_50002 3.3
+node 3395 (US)   ok        12.4 s, 1 tried: handshake 2.0 dns 4.3 tls_443 3.2 tls_50002 2.9
+node 2940 (SE)   ok        10.6 s, 1 tried: handshake 1.5 dns 3.7 tls_443 2.6 tls_50002 2.8
+node 2644 (SE)   ok        12.4 s, 1 tried: handshake 2.0 dns 4.6 tls_443 2.8 tls_50002 3.1
+node 2908 (FI)   ok        11.3 s, 1 tried: handshake 1.7 dns 3.9 tls_443 2.9 tls_50002 2.9
+node 2674 (CA)   ok        10.5 s, 1 tried: handshake 1.4 dns 3.9 tls_443 2.5 tls_50002 2.7
+node 3490 (UA)   ok        19.7 s, 1 tried: handshake 4.9 dns 6.3 tls_443 4.0 tls_50002 4.4
+node 2226 (DE)   ok        10.2 s, 1 tried: handshake 1.4 dns 3.4 tls_443 2.3 tls_50002 3.0
+node 2592 (CA)   ok        17.0 s, 1 tried: handshake 3.8 dns 5.7 tls_443 3.5 tls_50002 4.1
+node 3404 (CA)   ok        12.3 s, 1 tried: handshake 1.5 dns 4.4 tls_443 3.3 tls_50002 3.1
+node 1706 (FR)   ok        29.3 s, 1 tried: handshake 5.7 dns 13.5 tls_443 4.6 tls_50002 5.6
+node 3150 (CH)   failed    55.5 s, 2 tried: handshake 1.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2683 (DE)   ok        24.4 s, 1 tried: handshake 6.7 dns 6.5 tls_443 6.4 tls_50002 4.7
+node 2676 (SK)   ok        15.4 s, 1 tried: handshake 1.8 dns 7.6 tls_443 3.0 tls_50002 3.1
+node 2052 (LT)   ok        10.0 s, 1 tried: handshake 1.9 dns 3.6 tls_443 1.8 tls_50002 2.8
+node 3183 (IT)   ok        13.4 s, 1 tried: handshake 1.6 dns 4.3 tls_443 2.5 tls_50002 5.1
+node 2264 (TR)   ok        14.6 s, 1 tried: handshake 2.4 dns 4.1 tls_443 3.2 tls_50002 4.9
+node 3285 (NL)   ok        11.2 s, 1 tried: handshake 1.6 dns 4.2 tls_443 2.5 tls_50002 3.0
+node 1865 (FR)   ok        12.8 s, 1 tried: handshake 1.4 dns 6.5 tls_443 2.2 tls_50002 2.7
+node 2905 (FI)   ok        15.8 s, 1 tried: handshake 3.6 dns 4.9 tls_443 3.2 tls_50002 4.0
+node 2265 (MT)   ok        14.6 s, 1 tried: handshake 1.8 dns 3.7 tls_443 2.2 tls_50002 6.8
+node 1937        ok        13.7 s, 1 tried: handshake 2.7 dns 4.4 tls_443 3.2 tls_50002 3.5
+node 534         ok        12.5 s, 1 tried: handshake 1.6 dns 4.5 tls_443 3.2 tls_50002 3.3
+node 1900 (AT)   ok        13.1 s, 1 tried: handshake 2.8 dns 4.2 tls_443 2.4 tls_50002 3.6
+node 2409 (NG)   ok        13.3 s, 1 tried: handshake 2.1 dns 4.1 tls_443 3.6 tls_50002 3.5
+node 3474 (UA)   ok        11.7 s, 1 tried: handshake 1.9 dns 4.0 tls_443 2.5 tls_50002 3.2
+node 3357 (NL)   ok        14.2 s, 1 tried: handshake 3.1 dns 4.7 tls_443 2.9 tls_50002 3.5
+node 3346 (CH)   ok        12.0 s, 1 tried: handshake 1.6 dns 4.0 tls_443 2.6 tls_50002 3.7
+node 2641 (FR)   ok        26.1 s, 1 tried: handshake 5.5 dns 11.8 tls_443 3.7 tls_50002 5.1
+node 2962 (FI)   ok        20.7 s, 1 tried: handshake 4.9 dns 6.2 tls_443 4.4 tls_50002 5.1
+node 2650 (GB)   ok        20.7 s, 1 tried: handshake 5.7 dns 5.3 tls_443 4.4 tls_50002 5.3
+node 3376 (NL)   ok        12.6 s, 1 tried: handshake 2.9 dns 3.8 tls_443 2.8 tls_50002 3.1
+node 2819 (NL)   ok        11.7 s, 1 tried: handshake 2.5 dns 4.2 tls_443 2.2 tls_50002 2.8
+node 1922 (CA)   ok        21.0 s, 1 tried: handshake 4.9 dns 6.6 tls_443 4.4 tls_50002 5.1
+node 3230 (RO)   ok        11.8 s, 1 tried: handshake 1.9 dns 3.9 tls_443 2.1 tls_50002 3.8
+node 1864 (JP)   ok        18.8 s, 1 tried: handshake 4.1 dns 5.9 tls_443 4.9 tls_50002 4.0
+node 2871 (GR)   failed     2.2 s, 2 tried: handshake FAILED (directory performance 0 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 3128 (NL)   ok        12.2 s, 1 tried: handshake 1.6 dns 4.5 tls_443 2.3 tls_50002 3.8
+node 2850 (SG)   ok        17.2 s, 1 tried: handshake 2.2 dns 5.0 tls_443 6.5 tls_50002 3.5
+node 3384 (NL)   ok        16.5 s, 1 tried: handshake 4.1 dns 5.2 tls_443 3.4 tls_50002 3.7
+node 3301 (NL)   ok         9.7 s, 1 tried: handshake 1.4 dns 3.3 tls_443 2.4 tls_50002 2.6
+node 1962        ok        12.3 s, 1 tried: handshake 1.4 dns 4.5 tls_443 2.5 tls_50002 3.9
+node 3245 (RO)   ok        10.4 s, 1 tried: handshake 1.5 dns 3.8 tls_443 2.2 tls_50002 2.9
+node 1691        ok        13.7 s, 1 tried: handshake 1.4 dns 7.2 tls_443 2.5 tls_50002 2.6
+node 3399 (CA)   ok        14.3 s, 1 tried: handshake 1.6 dns 4.4 tls_443 2.8 tls_50002 5.6
+node 2812 (JP)   ok        13.8 s, 1 tried: handshake 2.0 dns 4.5 tls_443 3.4 tls_50002 3.9
+node 2766 (CA)   ok        11.7 s, 1 tried: handshake 1.6 dns 3.5 tls_443 2.7 tls_50002 3.8
+node 2123 (FR)   ok        15.4 s, 1 tried: handshake 1.6 dns 7.5 tls_443 2.8 tls_50002 3.4
+node 3309 (PL)   ok        13.4 s, 1 tried: handshake 1.6 dns 4.4 tls_443 4.2 tls_50002 3.2
+node 2654 (US)   ok        21.8 s, 1 tried: handshake 5.7 dns 7.0 tls_443 4.6 tls_50002 4.4
+node 3243 (RO)   ok        12.4 s, 1 tried: handshake 1.6 dns 3.5 tls_443 4.0 tls_50002 3.2
+node 3308 (CH)   ok        24.0 s, 1 tried: handshake 2.4 dns 13.3 tls_443 2.8 tls_50002 5.5
+node 3396 (CA)   ok        15.4 s, 1 tried: handshake 1.7 dns 4.1 tls_443 2.9 tls_50002 6.6
+node 3497 (UA)   ok        11.0 s, 1 tried: handshake 1.9 dns 3.3 tls_443 3.0 tls_50002 2.9
+node 2694 (RO)   ok        12.6 s, 1 tried: handshake 1.8 dns 4.5 tls_443 2.8 tls_50002 3.5
+node 2946 (HK)   ok        13.3 s, 1 tried: handshake 2.0 dns 4.3 tls_443 3.5 tls_50002 3.5
+node 2874 (IT)   ok        12.1 s, 1 tried: handshake 2.2 dns 4.1 tls_443 2.6 tls_50002 3.1
+node 2715 (NO)   ok        11.4 s, 1 tried: handshake 2.3 dns 3.7 tls_443 2.0 tls_50002 3.4
+node 1028        ok        15.7 s, 1 tried: handshake 1.9 dns 7.9 tls_443 3.0 tls_50002 3.0
+node 2774 (BH)   ok        11.0 s, 1 tried: handshake 1.6 dns 3.6 tls_443 2.7 tls_50002 3.1
+node 3287 (BG)   ok        19.4 s, 1 tried: handshake 4.6 dns 5.8 tls_443 3.6 tls_50002 5.5
+node 2260 (BR)   ok        13.5 s, 1 tried: handshake 1.9 dns 4.6 tls_443 3.4 tls_50002 3.6
+node 3358 (NL)   ok        10.8 s, 1 tried: handshake 2.1 dns 3.3 tls_443 2.4 tls_50002 3.0
+node 3112 (NL)   ok        11.8 s, 1 tried: handshake 2.3 dns 3.8 tls_443 2.3 tls_50002 3.5
+node 3461 (IT)   ok        12.2 s, 1 tried: handshake 1.9 dns 3.5 tls_443 2.1 tls_50002 4.2
+node 2804 (BE)   ok        18.6 s, 1 tried: handshake 1.4 dns 11.8 tls_443 2.8 tls_50002 2.7
+node 1731 (SG)   failed    53.2 s, 2 tried: handshake 3.6 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3056 (BG)   ok        12.9 s, 1 tried: handshake 1.6 dns 3.9 tls_443 2.2 tls_50002 5.2
+node 2749 (FR)   ok        15.1 s, 1 tried: handshake 1.6 dns 8.4 tls_443 2.3 tls_50002 2.8
+node 2911 (FI)   ok        14.4 s, 1 tried: handshake 2.9 dns 4.7 tls_443 3.1 tls_50002 3.6
+node 2229 (JP)   ok        16.1 s, 1 tried: handshake 1.9 dns 5.8 tls_443 3.5 tls_50002 5.0
+node 2770 (BE)   ok        12.9 s, 1 tried: handshake 2.6 dns 3.8 tls_443 2.6 tls_50002 3.9
+node 3186 (LV)   ok        11.9 s, 1 tried: handshake 2.1 dns 4.4 tls_443 2.7 tls_50002 2.7
+node 3512 (CA)   ok        11.2 s, 1 tried: handshake 1.9 dns 3.9 tls_443 2.9 tls_50002 2.5
+node 3070 (CA)   ok        10.9 s, 1 tried: handshake 1.5 dns 3.7 tls_443 2.8 tls_50002 2.9
+node 3379 (NL)   ok        10.0 s, 1 tried: handshake 1.5 dns 3.3 tls_443 2.3 tls_50002 2.9
+node 2821 (DE)   ok        10.8 s, 1 tried: handshake 1.7 dns 3.6 tls_443 2.5 tls_50002 3.0
+node 3392 (FR)   ok        14.6 s, 1 tried: handshake 1.8 dns 7.3 tls_443 2.6 tls_50002 3.0
+node 2193        ok        11.9 s, 1 tried: handshake 1.5 dns 4.3 tls_443 2.6 tls_50002 3.5
+node 3050 (DE)   ok        10.0 s, 1 tried: handshake 1.6 dns 3.2 tls_443 2.2 tls_50002 2.9
+node 3467 (UA)   ok        25.1 s, 1 tried: handshake 6.1 dns 9.4 tls_443 3.9 tls_50002 5.7
+node 3378 (NL)   ok        10.7 s, 1 tried: handshake 1.5 dns 3.8 tls_443 2.4 tls_50002 3.0
+node 3120 (NL)   ok        12.4 s, 1 tried: handshake 2.0 dns 3.8 tls_443 3.2 tls_50002 3.4
+node 2679 (DE)   ok        11.6 s, 1 tried: handshake 1.4 dns 3.7 tls_443 2.8 tls_50002 3.7
+node 3281 (NL)   ok        11.7 s, 1 tried: handshake 1.7 dns 3.7 tls_443 3.1 tls_50002 3.1
+node 3473 (UA)   ok        11.5 s, 1 tried: handshake 1.6 dns 4.3 tls_443 2.2 tls_50002 3.4
+node 3401 (CA)   ok        19.4 s, 1 tried: handshake 4.9 dns 6.4 tls_443 3.9 tls_50002 4.2
+node 3224 (RO)   ok        13.8 s, 1 tried: handshake 3.0 dns 4.4 tls_443 2.8 tls_50002 3.6
+node 3509 (CZ)   ok        11.6 s, 1 tried: handshake 1.7 dns 4.2 tls_443 2.6 tls_50002 3.1
+node 3207 (BE)   ok        28.0 s, 1 tried: handshake 5.6 dns 10.8 tls_443 5.7 tls_50002 5.9
+node 3210 (FR)   ok        14.6 s, 1 tried: handshake 1.6 dns 7.4 tls_443 2.8 tls_50002 2.9
+node 1175        ok        15.4 s, 1 tried: handshake 1.9 dns 7.9 tls_443 2.7 tls_50002 2.9
+node 1925 (AU)   ok        14.0 s, 1 tried: handshake 1.7 dns 5.1 tls_443 3.4 tls_50002 3.7
+node 3373 (NL)   ok        10.3 s, 1 tried: handshake 1.6 dns 3.6 tls_443 2.1 tls_50002 3.1
+node 2614        ok        11.9 s, 1 tried: handshake 1.8 dns 3.3 tls_443 3.4 tls_50002 3.4
+node 3499 (UA)   ok        16.8 s, 1 tried: handshake 3.6 dns 5.6 tls_443 3.5 tls_50002 4.1
+node 3129 (NL)   ok        11.7 s, 1 tried: handshake 2.0 dns 4.1 tls_443 2.2 tls_50002 3.4
+node 3212 (SI)   ok        27.3 s, 1 tried: handshake 7.0 dns 9.7 tls_443 4.4 tls_50002 6.2
+node 3317 (SG)   ok        30.6 s, 1 tried: handshake 1.9 dns 4.3 tls_443 3.9 tls_50002 4.7
+node 2798 (AE)   ok         9.9 s, 1 tried: handshake 1.5 dns 3.3 tls_443 2.2 tls_50002 2.8
+node 2894 (FI)   ok        12.0 s, 1 tried: handshake 1.8 dns 3.6 tls_443 3.3 tls_50002 3.3
+node 3244 (RO)   ok        11.2 s, 1 tried: handshake 1.9 dns 3.6 tls_443 2.0 tls_50002 3.6
+node 2301 (US)   ok        10.9 s, 1 tried: handshake 1.8 dns 3.6 tls_443 2.4 tls_50002 3.2
+node 3163 (RO)   ok        13.7 s, 1 tried: handshake 2.1 dns 5.0 tls_443 3.1 tls_50002 3.5
+node 2846 (GB)   ok        12.0 s, 1 tried: handshake 2.0 dns 4.1 tls_443 2.9 tls_50002 3.0
+node 2605 (JP)   ok        33.8 s, 1 tried: handshake 5.3 dns 8.2 tls_443 7.7 tls_50002 12.6
+node 3289 (NL)   ok        10.0 s, 1 tried: handshake 1.5 dns 3.3 tls_443 2.2 tls_50002 3.0
+node 3081 (AU)   ok        22.1 s, 1 tried: handshake 4.0 dns 6.3 tls_443 4.7 tls_50002 7.2
+node 1791 (ES)   ok        12.8 s, 1 tried: handshake 1.8 dns 5.2 tls_443 2.6 tls_50002 3.2
+node 1690        ok        19.7 s, 1 tried: handshake 1.4 dns 11.4 tls_443 2.7 tls_50002 4.1
+node 2235 (AT)   ok        15.2 s, 1 tried: handshake 2.8 dns 5.5 tls_443 3.2 tls_50002 3.6
+node 3306 (RS)   ok        17.9 s, 1 tried: handshake 4.0 dns 5.6 tls_443 4.1 tls_50002 4.2
+node 3345 (AU)   ok        20.5 s, 1 tried: handshake 4.2 dns 6.8 tls_443 4.6 tls_50002 4.8
+node 3137 (US)   ok        12.1 s, 1 tried: handshake 1.8 dns 4.8 tls_443 2.5 tls_50002 3.0
+node 3359 (NL)   ok        10.2 s, 1 tried: handshake 1.4 dns 3.8 tls_443 2.4 tls_50002 2.6
+node 3136 (DE)   ok        10.1 s, 1 tried: handshake 1.4 dns 3.4 tls_443 2.4 tls_50002 2.9
+node 2542 (DE)   ok        10.6 s, 1 tried: handshake 1.4 dns 3.7 tls_443 2.7 tls_50002 2.8
+node 3471 (UA)   ok         9.6 s, 1 tried: handshake 1.5 dns 3.1 tls_443 2.1 tls_50002 2.9
+node 3351 (BG)   ok        11.3 s, 1 tried: handshake 1.6 dns 3.4 tls_443 2.6 tls_50002 3.7
+node 3068 (DK)   ok        10.5 s, 1 tried: handshake 1.2 dns 4.0 tls_443 2.4 tls_50002 2.9
+node 3236 (RO)   ok        13.9 s, 1 tried: handshake 3.7 dns 4.3 tls_443 2.4 tls_50002 3.5
+node 3189 (CY)   failed    51.7 s, 2 tried: handshake 1.7 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3486 (UA)   ok        12.5 s, 1 tried: handshake 1.8 dns 4.2 tls_443 2.9 tls_50002 3.6
+node 1773 (US)   ok        10.2 s, 1 tried: handshake 1.4 dns 3.7 tls_443 2.5 tls_50002 2.6
+node 724         ok        15.1 s, 1 tried: handshake 1.5 dns 7.8 tls_443 2.7 tls_50002 3.0
+node 2864 (BE)   ok        25.7 s, 1 tried: handshake 5.3 dns 6.2 tls_443 7.4 tls_50002 6.7
+node 2716 (IT)   ok        10.5 s, 1 tried: handshake 1.5 dns 3.5 tls_443 2.5 tls_50002 3.0
+node 1912        ok        16.0 s, 1 tried: handshake 2.8 dns 5.7 tls_443 3.5 tls_50002 3.9
+node 2769 (BE)   ok        16.7 s, 1 tried: handshake 3.5 dns 4.9 tls_443 3.4 tls_50002 5.0
+node 3052 (NO)   ok        12.5 s, 1 tried: handshake 1.6 dns 4.1 tls_443 2.5 tls_50002 4.2
+node 3482 (UA)   ok        11.2 s, 1 tried: handshake 1.6 dns 3.7 tls_443 2.9 tls_50002 3.0
+node 2571        ok        24.0 s, 1 tried: handshake 1.8 dns 13.8 tls_443 3.7 tls_50002 4.7
+node 1985        ok        14.8 s, 1 tried: handshake 3.2 dns 4.2 tls_443 3.4 tls_50002 4.0
+node 2712 (ZA)   ok        13.4 s, 1 tried: handshake 1.9 dns 5.3 tls_443 2.5 tls_50002 3.7
+node 3226 (RO)   ok        12.3 s, 1 tried: handshake 1.7 dns 4.5 tls_443 2.5 tls_50002 3.6
+node 1990 (DE)   failed     2.2 s, 2 tried: handshake FAILED (directory performance 11 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 3266 (NL)   ok        11.6 s, 1 tried: handshake 2.2 dns 4.1 tls_443 2.3 tls_50002 3.0
+node 3448 (AT)   ok        10.8 s, 1 tried: handshake 1.6 dns 3.6 tls_443 2.8 tls_50002 2.9
+node 3228 (RO)   ok        10.7 s, 1 tried: handshake 1.6 dns 3.8 tls_443 2.3 tls_50002 3.0
+node 2912 (FI)   ok        11.9 s, 1 tried: handshake 1.8 dns 4.0 tls_443 3.0 tls_50002 3.1
+node 3280 (NL)   ok        14.0 s, 1 tried: handshake 2.5 dns 5.2 tls_443 2.8 tls_50002 3.5
+node 1920 (DE)   ok        23.8 s, 1 tried: handshake 5.1 dns 5.4 tls_443 3.9 tls_50002 9.4
+node 2439 (CL)   ok        16.9 s, 1 tried: handshake 2.2 dns 5.1 tls_443 3.4 tls_50002 6.2
+node 3389 (IN)   failed    51.9 s, 2 tried: handshake 2.1 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3294 (DE)   ok        24.3 s, 1 tried: handshake 5.7 dns 7.0 tls_443 5.0 tls_50002 6.6
+node 3235 (RO)   ok        13.3 s, 1 tried: handshake 2.0 dns 4.2 tls_443 3.5 tls_50002 3.6
+node 3344 (AU)   ok        19.3 s, 1 tried: handshake 1.9 dns 8.8 tls_443 4.1 tls_50002 4.6
+node 3493 (PT)   ok        12.8 s, 1 tried: handshake 2.8 dns 3.8 tls_443 2.4 tls_50002 3.7
+node 2719 (GB)   ok        18.4 s, 1 tried: handshake 3.1 dns 5.9 tls_443 3.1 tls_50002 6.3
+node 1867        ok        19.6 s, 1 tried: handshake 2.7 dns 7.1 tls_443 4.3 tls_50002 5.5
+node 3479 (UA)   ok        17.6 s, 1 tried: handshake 3.0 dns 4.2 tls_443 4.1 tls_50002 6.3
+node 1170        ok        18.9 s, 1 tried: handshake 1.9 dns 9.5 tls_443 3.7 tls_50002 3.7
+node 3047 (GB)   ok        16.6 s, 1 tried: handshake 3.6 dns 6.2 tls_443 3.8 tls_50002 3.0
+node 3374 (NL)   ok        17.4 s, 1 tried: handshake 3.8 dns 7.3 tls_443 3.8 tls_50002 2.5
+node 3274 (NL)   ok        16.3 s, 1 tried: handshake 4.2 dns 6.5 tls_443 2.4 tls_50002 3.2
+node 3197 (DE)   failed     4.0 s, 2 tried: handshake FAILED (directory performance 13 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 1877 (FR)   ok        32.0 s, 1 tried: handshake 3.9 dns 17.9 tls_443 5.0 tls_50002 5.1
+node 2521 (IS)   failed    53.8 s, 2 tried: handshake 2.0 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3144 (CH)   failed    53.6 s, 2 tried: handshake 2.8 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 1698 (JP)   ok        16.8 s, 1 tried: handshake 3.1 dns 5.5 tls_443 4.9 tls_50002 3.3
+node 3084 (NO)   ok        18.0 s, 1 tried: handshake 6.9 dns 4.6 tls_443 3.1 tls_50002 3.4
+node 3340 (JP)   ok        25.5 s, 1 tried: handshake 4.6 dns 11.7 tls_443 4.5 tls_50002 4.8
+node 3402 (CA)   ok        18.6 s, 1 tried: handshake 3.2 dns 9.1 tls_443 3.1 tls_50002 3.2
+node 2808 (FR)   ok        22.2 s, 1 tried: handshake 4.6 dns 10.3 tls_443 3.5 tls_50002 3.7
+node 2643 (CZ)   ok        12.0 s, 1 tried: handshake 2.7 dns 3.7 tls_443 2.3 tls_50002 3.4
+node 1981 (AU)   ok        14.8 s, 1 tried: handshake 1.9 dns 4.9 tls_443 2.8 tls_50002 5.1
+node 2720 (SG)   ok        13.3 s, 1 tried: handshake 1.5 dns 4.5 tls_443 4.2 tls_50002 3.1
+node 3508 (PT)   ok        11.4 s, 1 tried: handshake 1.5 dns 3.2 tls_443 3.5 tls_50002 3.2
+node 2764 (CA)   ok        15.3 s, 1 tried: handshake 4.2 dns 4.9 tls_443 2.5 tls_50002 3.6
+node 2803 (ES)   ok        13.9 s, 1 tried: handshake 3.3 dns 5.1 tls_443 2.7 tls_50002 2.9
+node 2292 (ZA)   ok        14.0 s, 1 tried: handshake 1.6 dns 4.3 tls_443 3.2 tls_50002 4.1
+node 2910 (FI)   ok        11.4 s, 1 tried: handshake 1.1 dns 3.9 tls_443 3.7 tls_50002 2.7
+node 2762 (IN)   failed    56.0 s, 2 tried: handshake 4.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3130 (NL)   ok         9.5 s, 1 tried: handshake 1.4 dns 3.0 tls_443 2.0 tls_50002 3.0
+node 2914 (FI)   ok        16.6 s, 1 tried: handshake 3.9 dns 5.1 tls_443 3.7 tls_50002 3.9
+node 42 (DE)     ok         9.8 s, 1 tried: handshake 1.5 dns 3.1 tls_443 2.4 tls_50002 2.8
+node 2945 (HK)   ok        13.3 s, 1 tried: handshake 1.8 dns 4.7 tls_443 2.9 tls_50002 3.8
+node 1976 (PL)   ok        10.5 s, 1 tried: handshake 1.5 dns 3.2 tls_443 2.4 tls_50002 3.2
+node 3200        failed     2.4 s, 2 tried: handshake FAILED (directory performance 25 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 2681 (AU)   ok        15.1 s, 1 tried: handshake 2.2 dns 5.3 tls_443 3.3 tls_50002 4.2
+node 2673 (FR)   ok        13.8 s, 1 tried: handshake 1.8 dns 6.4 tls_443 2.8 tls_50002 2.8
+node 2432 (AR)   failed    53.3 s, 2 tried: handshake 3.5 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2924 (BE)   ok        10.7 s, 1 tried: handshake 1.5 dns 4.0 tls_443 2.3 tls_50002 2.9
+node 2786 (HU)   ok        10.5 s, 1 tried: handshake 1.6 dns 3.6 tls_443 1.8 tls_50002 3.6
+node 1939 (BE)   ok        13.2 s, 1 tried: handshake 2.7 dns 4.2 tls_443 2.9 tls_50002 3.5
+node 2412 (GE)   ok        12.2 s, 1 tried: handshake 1.7 dns 4.2 tls_443 2.9 tls_50002 3.4
+node 3360 (NL)   ok        11.1 s, 1 tried: handshake 1.7 dns 3.8 tls_443 2.8 tls_50002 2.9
+node 2692 (US)   ok         9.9 s, 1 tried: handshake 1.5 dns 3.2 tls_443 2.4 tls_50002 2.8
+node 3381 (NL)   ok        15.7 s, 1 tried: handshake 3.6 dns 4.8 tls_443 3.6 tls_50002 3.7
+node 3489 (UA)   ok        22.1 s, 1 tried: handshake 5.6 dns 6.5 tls_443 4.4 tls_50002 5.6
+node 2993 (AU)   ok        13.4 s, 1 tried: handshake 2.3 dns 4.6 tls_443 2.7 tls_50002 3.8
+node 3342 (FI)   ok        12.4 s, 1 tried: handshake 1.7 dns 4.1 tls_443 3.0 tls_50002 3.5
+node 1459 (SG)   ok        14.8 s, 1 tried: handshake 2.4 dns 5.2 tls_443 3.4 tls_50002 3.9
+node 3487 (UA)   ok        11.4 s, 1 tried: handshake 1.6 dns 4.0 tls_443 2.7 tls_50002 3.2
+node 2442        ok        16.2 s, 1 tried: handshake 3.3 dns 5.3 tls_443 3.6 tls_50002 3.9
+node 3433 (ES)   ok        10.6 s, 1 tried: handshake 1.8 dns 3.6 tls_443 2.2 tls_50002 3.0
+node 2249 (FR)   ok        15.7 s, 1 tried: handshake 2.4 dns 7.9 tls_443 2.2 tls_50002 3.1
+node 3510 (CZ)   ok        11.9 s, 1 tried: handshake 1.7 dns 3.5 tls_443 2.9 tls_50002 3.8
+node 3028 (CH)   ok        13.2 s, 1 tried: handshake 1.5 dns 6.7 tls_443 2.3 tls_50002 2.7
+node 3239 (RO)   ok        17.9 s, 1 tried: handshake 4.2 dns 5.5 tls_443 3.6 tls_50002 4.5
+node 3153 (CH)   failed    51.3 s, 2 tried: handshake 1.8 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3323 (LV)   ok        11.3 s, 1 tried: handshake 1.6 dns 3.7 tls_443 2.8 tls_50002 3.2
+node 2827 (FR)   ok        17.5 s, 1 tried: handshake 1.6 dns 8.8 tls_443 3.1 tls_50002 4.0
+node 3117 (NL)   ok        15.4 s, 1 tried: handshake 3.1 dns 4.5 tls_443 3.9 tls_50002 3.9
+node 2717 (ES)   ok        13.7 s, 1 tried: handshake 2.4 dns 4.7 tls_443 3.0 tls_50002 3.6
+node 3174 (BE)   ok        10.9 s, 1 tried: handshake 1.8 dns 3.5 tls_443 2.5 tls_50002 3.0
+node 2199 (SG)   ok        14.9 s, 1 tried: handshake 2.6 dns 4.9 tls_443 3.5 tls_50002 3.8
+node 3408 (CA)   ok        16.2 s, 1 tried: handshake 3.4 dns 5.7 tls_443 3.4 tls_50002 3.8
+node 2685 (ES)   ok        12.0 s, 1 tried: handshake 1.9 dns 3.9 tls_443 2.9 tls_50002 3.1
+node 3368 (NL)   ok        10.4 s, 1 tried: handshake 1.5 dns 3.5 tls_443 2.1 tls_50002 3.2
+node 1227 (HK)   failed    60.1 s, 2 tried: handshake 6.2 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2973 (BE)   ok        12.2 s, 1 tried: handshake 1.5 dns 5.1 tls_443 2.7 tls_50002 2.9
+node 1362 (US)   ok        13.9 s, 1 tried: handshake 1.4 dns 6.7 tls_443 2.7 tls_50002 3.1
+node 1956 (FR)   ok        16.9 s, 1 tried: handshake 1.9 dns 9.1 tls_443 2.8 tls_50002 3.2
+node 3282 (NL)   ok        10.9 s, 1 tried: handshake 1.5 dns 3.4 tls_443 2.6 tls_50002 3.4
+node 3115 (NL)   ok        13.7 s, 1 tried: handshake 2.9 dns 4.7 tls_443 2.6 tls_50002 3.5
+node 3123 (NL)   ok        18.3 s, 1 tried: handshake 4.5 dns 5.6 tls_443 3.3 tls_50002 4.9
+node 3118 (NL)   ok        11.4 s, 1 tried: handshake 1.6 dns 3.9 tls_443 2.8 tls_50002 3.2
+node 3312 (CH)   ok        11.6 s, 1 tried: handshake 2.0 dns 3.9 tls_443 2.6 tls_50002 3.1
+node 869 (US)    ok        15.9 s, 1 tried: handshake 3.2 dns 5.7 tls_443 3.7 tls_50002 3.3
+node 2944 (HK)   ok        13.8 s, 1 tried: handshake 2.2 dns 5.2 tls_443 3.0 tls_50002 3.4
+node 2734 (DE)   ok        11.9 s, 1 tried: handshake 1.8 dns 5.0 tls_443 2.5 tls_50002 2.6
+node 2904 (FI)   ok        21.4 s, 1 tried: handshake 5.6 dns 6.8 tls_443 4.3 tls_50002 4.8
+node 3116 (NL)   ok        11.8 s, 1 tried: handshake 1.6 dns 3.5 tls_443 2.4 tls_50002 4.2
+node 3113 (NL)   ok        16.7 s, 1 tried: handshake 3.5 dns 4.6 tls_443 3.7 tls_50002 4.8
+node 3121 (NL)   ok        18.8 s, 1 tried: handshake 4.0 dns 5.3 tls_443 4.6 tls_50002 4.8
+node 2120 (FR)   ok        17.3 s, 1 tried: handshake 1.5 dns 9.4 tls_443 2.9 tls_50002 3.3
+node 3275 (NL)   ok        14.5 s, 1 tried: handshake 3.5 dns 3.9 tls_443 2.8 tls_50002 4.3
+node 1530 (BE)   ok        11.8 s, 1 tried: handshake 2.3 dns 4.7 tls_443 1.9 tls_50002 2.8
+node 2718 (BR)   ok        15.5 s, 1 tried: handshake 3.1 dns 6.0 tls_443 3.2 tls_50002 3.2
+node 3466 (UA)   ok        13.7 s, 1 tried: handshake 2.0 dns 3.4 tls_443 3.2 tls_50002 4.9
+node 3348 (CH)   ok        12.4 s, 1 tried: handshake 1.4 dns 4.4 tls_443 3.4 tls_50002 3.2
+node 3146 (CH)   failed    52.3 s, 2 tried: handshake 1.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3398 (CA)   ok        16.6 s, 1 tried: handshake 4.1 dns 5.8 tls_443 3.4 tls_50002 3.2
+node 2702 (SK)   ok        29.0 s, 1 tried: handshake 7.2 dns 11.5 tls_443 5.4 tls_50002 4.9
+node 3122 (NL)   ok        14.3 s, 1 tried: handshake 2.7 dns 5.5 tls_443 2.6 tls_50002 3.5
+node 1500 (CA)   ok        10.7 s, 1 tried: handshake 1.9 dns 3.7 tls_443 2.7 tls_50002 2.6
+node 2915 (FI)   ok        16.6 s, 1 tried: handshake 1.6 dns 9.1 tls_443 2.4 tls_50002 3.5
+node 3372 (NL)   ok        21.5 s, 1 tried: handshake 6.1 dns 6.3 tls_443 4.3 tls_50002 4.8
+node 2925 (BE)   ok        13.3 s, 1 tried: handshake 3.0 dns 4.0 tls_443 2.6 tls_50002 3.7
+node 2001 (FR)   ok        18.1 s, 1 tried: handshake 2.8 dns 7.8 tls_443 3.1 tls_50002 4.3
+node 2062 (EE)   failed    51.3 s, 2 tried: handshake 1.3 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3485 (UA)   ok        19.2 s, 1 tried: handshake 3.3 dns 7.1 tls_443 5.1 tls_50002 3.7
+node 2957 (ID)   ok        18.0 s, 1 tried: handshake 1.8 dns 7.0 tls_443 4.9 tls_50002 4.3
+node 1946 (RU)   ok        27.6 s, 1 tried: handshake 3.8 dns 8.8 tls_443 8.8 tls_50002 6.0
+node 2817 (NL)   ok        12.9 s, 1 tried: handshake 2.6 dns 4.3 tls_443 2.9 tls_50002 3.1
+node 2153 (AE)   failed    57.3 s, 2 tried: handshake 5.7 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3154 (CH)   failed    56.0 s, 2 tried: handshake 2.1 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2802 (ES)   failed    56.6 s, 2 tried: handshake 5.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2031        ok        14.9 s, 1 tried: handshake 2.4 dns 4.2 tls_443 3.6 tls_50002 4.8
+node 3464 (AT)   ok        20.9 s, 1 tried: handshake 4.1 dns 7.0 tls_443 3.4 tls_50002 6.4
+node 973         ok        21.4 s, 1 tried: handshake 1.5 dns 11.4 tls_443 4.3 tls_50002 4.2
+node 3273 (NL)   ok        15.8 s, 1 tried: handshake 2.6 dns 6.4 tls_443 2.6 tls_50002 4.2
+node 2074 (IN)   ok        18.9 s, 1 tried: handshake 3.3 dns 6.0 tls_443 4.8 tls_50002 4.7
+node 2666 (GE)   ok        20.9 s, 1 tried: handshake 2.8 dns 11.7 tls_443 3.0 tls_50002 3.4
+node 3219 (FR)   ok        23.5 s, 1 tried: handshake 5.5 dns 8.8 tls_443 4.4 tls_50002 4.7
+node 3385 (NL)   ok        12.5 s, 1 tried: handshake 2.0 dns 4.0 tls_443 3.1 tls_50002 3.3
+node 2951 (CA)   ok        13.2 s, 1 tried: handshake 1.6 dns 4.6 tls_443 3.6 tls_50002 3.4
+node 3366 (NL)   ok        12.5 s, 1 tried: handshake 2.0 dns 4.3 tls_443 2.9 tls_50002 3.3
+node 477         ok        18.0 s, 1 tried: handshake 2.1 dns 9.6 tls_443 2.7 tls_50002 3.6
+node 3380 (NL)   ok        11.9 s, 1 tried: handshake 2.4 dns 4.0 tls_443 2.8 tls_50002 2.6
+node 2207 (GB)   ok        13.4 s, 1 tried: handshake 2.7 dns 4.6 tls_443 2.8 tls_50002 3.3
+node 3176 (BE)   ok         9.2 s, 1 tried: handshake 1.4 dns 3.0 tls_443 1.9 tls_50002 2.9
+node 3151 (CH)   failed    52.4 s, 2 tried: handshake 1.3 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3233 (RO)   ok        10.9 s, 1 tried: handshake 1.6 dns 3.6 tls_443 2.6 tls_50002 3.1
+node 3267 (NL)   ok        11.4 s, 1 tried: handshake 2.0 dns 3.7 tls_443 2.8 tls_50002 2.9
+node 2262 (TR)   ok        10.6 s, 1 tried: handshake 1.6 dns 3.7 tls_443 2.4 tls_50002 3.0
+node 3349 (CH)   ok        11.3 s, 1 tried: handshake 1.2 dns 5.1 tls_443 2.3 tls_50002 2.7
+node 1785        ok        17.5 s, 1 tried: handshake 4.9 dns 5.6 tls_443 3.2 tls_50002 3.8
+node 3265 (NL)   ok        10.7 s, 1 tried: handshake 1.4 dns 3.0 tls_443 2.5 tls_50002 3.0
+node 3114 (NL)   ok        11.7 s, 1 tried: handshake 1.8 dns 3.5 tls_443 2.4 tls_50002 3.3
+node 2540 (PL)   ok        25.2 s, 1 tried: handshake 4.1 dns 9.6 tls_443 3.4 tls_50002 3.8
+node 3492 (PT)   ok        17.4 s, 1 tried: handshake 2.6 dns 5.4 tls_443 2.9 tls_50002 6.4
+node 3119 (NL)   ok         9.5 s, 1 tried: handshake 1.1 dns 3.3 tls_443 2.6 tls_50002 2.5
+node 3092 (FR)   ok        35.5 s, 1 tried: handshake 5.2 dns 17.0 tls_443 6.4 tls_50002 6.9
+node 2839 (AT)   ok        11.9 s, 1 tried: handshake 1.4 dns 5.6 tls_443 2.0 tls_50002 3.0
+node 3525 (MD)   ok        45.4 s, 1 tried: handshake 4.4 dns 19.6 tls_443 3.7 tls_50002 7.8
+node 2041 (FR)   ok        13.6 s, 1 tried: handshake 1.5 dns 6.5 tls_443 2.2 tls_50002 3.3
+node 2092 (FR)   ok        13.8 s, 1 tried: handshake 1.5 dns 7.1 tls_443 2.4 tls_50002 2.8
+node 3053 (NO)   ok        10.8 s, 1 tried: handshake 1.8 dns 3.8 tls_443 2.4 tls_50002 2.9
+node 2936 (KR)   ok        20.8 s, 1 tried: handshake 2.6 dns 6.8 tls_443 6.2 tls_50002 5.0
+node 3432 (FR)   ok        16.2 s, 1 tried: handshake 1.2 dns 8.1 tls_443 2.2 tls_50002 4.7
+node 2502 (DE)   ok        20.5 s, 1 tried: handshake 4.2 dns 6.8 tls_443 3.4 tls_50002 6.0
+node 2002 (HK)   failed     3.6 s, 2 tried: handshake FAILED (directory performance 24 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 3248 (ES)   ok        12.2 s, 1 tried: handshake 1.8 dns 4.2 tls_443 2.8 tls_50002 3.4
+node 3458 (JP)   ok        15.5 s, 1 tried: handshake 3.1 dns 5.0 tls_443 3.7 tls_50002 3.8
+node 3498 (UA)   ok        11.6 s, 1 tried: handshake 2.0 dns 3.9 tls_443 2.6 tls_50002 3.1
+node 3361 (NL)   ok        11.8 s, 1 tried: handshake 1.4 dns 6.1 tls_443 2.1 tls_50002 2.3
+node 2857 (FR)   ok        18.3 s, 1 tried: handshake 1.7 dns 10.9 tls_443 2.5 tls_50002 3.1
+node 2680 (AT)   ok        11.3 s, 1 tried: handshake 1.8 dns 3.7 tls_443 2.8 tls_50002 3.1
+node 3125 (NL)   ok         9.5 s, 1 tried: handshake 1.3 dns 3.3 tls_443 2.3 tls_50002 2.6
+node 3156 (CH)   failed    54.7 s, 2 tried: handshake 1.3 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2254 (ZA)   ok        17.7 s, 1 tried: handshake 1.6 dns 6.8 tls_443 4.8 tls_50002 4.5
+node 2823 (SE)   ok        26.3 s, 1 tried: handshake 4.3 dns 12.5 tls_443 4.4 tls_50002 5.1
+node 3336 (US)   ok        11.0 s, 1 tried: handshake 1.6 dns 4.2 tls_443 2.4 tls_50002 2.8
+node 915 (US)    ok        20.5 s, 1 tried: handshake 5.0 dns 6.6 tls_443 4.4 tls_50002 4.6
+node 2995 (US)   ok        11.2 s, 1 tried: handshake 1.9 dns 3.7 tls_443 2.9 tls_50002 2.7
+node 1813 (GB)   ok        14.9 s, 1 tried: handshake 1.9 dns 3.7 tls_443 2.3 tls_50002 7.0
+node 3268 (NL)   ok        19.3 s, 1 tried: handshake 4.8 dns 6.2 tls_443 4.1 tls_50002 4.2
+node 3363 (NL)   ok        13.4 s, 1 tried: handshake 2.0 dns 3.5 tls_443 2.9 tls_50002 4.9
+node 2836 (FR)   ok        18.5 s, 1 tried: handshake 1.7 dns 8.8 tls_443 4.6 tls_50002 3.4
+node 2307 (HU)   ok        14.5 s, 1 tried: handshake 1.7 dns 3.9 tls_443 2.6 tls_50002 6.4
+node 2996 (US)   failed    54.3 s, 2 tried: handshake 4.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2907 (FI)   ok        11.3 s, 1 tried: handshake 1.9 dns 3.5 tls_443 2.5 tls_50002 3.3
+node 3386 (US)   ok        15.3 s, 1 tried: handshake 1.8 dns 5.0 tls_443 5.2 tls_50002 3.3
+node 3222 (RO)   ok        16.3 s, 1 tried: handshake 1.4 dns 5.0 tls_443 6.8 tls_50002 3.1
+node 2837 (BG)   ok        17.8 s, 1 tried: handshake 3.3 dns 4.6 tls_443 6.0 tls_50002 4.0
+node 3382 (NL)   ok        13.7 s, 1 tried: handshake 4.2 dns 3.8 tls_443 2.9 tls_50002 2.9
+node 1902 (SG)   ok        14.9 s, 1 tried: handshake 3.1 dns 4.8 tls_443 3.2 tls_50002 3.7
+node 3203 (BE)   ok        11.1 s, 1 tried: handshake 1.6 dns 3.4 tls_443 2.5 tls_50002 3.5
+node 2690 (AT)   ok        10.4 s, 1 tried: handshake 1.6 dns 3.6 tls_443 2.3 tls_50002 2.8
+node 37 (NL)     ok        12.5 s, 1 tried: handshake 1.6 dns 4.4 tls_443 2.9 tls_50002 3.6
+node 2047        failed     2.6 s, 2 tried: handshake FAILED (directory performance 36 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 2780 (IT)   ok        10.8 s, 1 tried: handshake 1.8 dns 3.6 tls_443 2.7 tls_50002 2.7
+node 2844 (AT)   ok        11.0 s, 1 tried: handshake 1.9 dns 3.6 tls_443 2.4 tls_50002 3.1
+node 2706 (AT)   ok        10.7 s, 1 tried: handshake 1.2 dns 3.6 tls_443 2.9 tls_50002 3.0
+node 2805 (PL)   ok        10.8 s, 1 tried: handshake 1.5 dns 3.5 tls_443 2.7 tls_50002 3.1
+node 2869 (BE)   ok        18.5 s, 1 tried: handshake 4.3 dns 5.8 tls_443 4.0 tls_50002 4.4
+node 2926 (BE)   ok        16.8 s, 1 tried: handshake 3.6 dns 5.6 tls_443 3.0 tls_50002 4.5
+node 2870 (BE)   ok         9.8 s, 1 tried: handshake 1.8 dns 3.1 tls_443 2.1 tls_50002 2.8
+node 1957        ok        11.0 s, 1 tried: handshake 1.9 dns 3.4 tls_443 2.4 tls_50002 3.4
+node 3215 (BE)   ok        13.9 s, 1 tried: handshake 2.7 dns 4.3 tls_443 3.2 tls_50002 3.7
+node 1540 (CA)   ok         9.8 s, 1 tried: handshake 1.5 dns 3.4 tls_443 2.2 tls_50002 2.7
+node 3029 (NO)   ok        11.3 s, 1 tried: handshake 1.5 dns 4.0 tls_443 2.9 tls_50002 2.8
+node 3315 (KR)   failed    52.4 s, 2 tried: handshake 2.3 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3409 (CA)   ok        21.2 s, 1 tried: handshake 5.0 dns 7.1 tls_443 4.8 tls_50002 4.4
+node 2413 (GB)   ok        10.8 s, 1 tried: handshake 1.5 dns 3.9 tls_443 2.5 tls_50002 2.9
+node 3424 (GB)   ok        11.1 s, 1 tried: handshake 2.2 dns 3.6 tls_443 2.4 tls_50002 2.9
+node 3067 (DK)   ok        12.1 s, 1 tried: handshake 1.3 dns 5.8 tls_443 2.0 tls_50002 3.0
+node 3162 (RO)   ok        12.2 s, 1 tried: handshake 1.8 dns 3.8 tls_443 2.8 tls_50002 3.9
+node 2259 (XK)   failed     1.8 s, 2 tried: handshake FAILED (directory performance 0 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 3293 (BE)   ok        12.7 s, 1 tried: handshake 4.8 dns 2.8 tls_443 2.6 tls_50002 2.5
+node 2263 (IL)   ok        12.3 s, 1 tried: handshake 1.5 dns 4.9 tls_443 2.9 tls_50002 3.0
+node 3375 (NL)   ok        15.9 s, 1 tried: handshake 3.5 dns 5.5 tls_443 3.0 tls_50002 4.0
+node 3181 (IT)   ok        13.5 s, 1 tried: handshake 1.6 dns 4.6 tls_443 2.3 tls_50002 4.9
+node 2010        ok        15.7 s, 1 tried: handshake 1.6 dns 7.7 tls_443 3.3 tls_50002 3.1
+node 2992 (FR)   failed     3.4 s, 2 tried: handshake FAILED (directory performance 0 %: clients don't route below 50 %) dns - tls_443 - tls_50002 -
+node 2568 (US)   ok        14.1 s, 1 tried: handshake 2.1 dns 5.8 tls_443 2.8 tls_50002 3.4
+node 3364 (NL)   ok         9.2 s, 1 tried: handshake 1.2 dns 3.2 tls_443 2.0 tls_50002 2.8
+node 2237 (CO)   ok        16.7 s, 1 tried: handshake 2.8 dns 5.2 tls_443 4.3 tls_50002 4.3
+node 3371 (NL)   ok        20.4 s, 1 tried: handshake 5.4 dns 6.1 tls_443 4.3 tls_50002 4.7
+node 2256 (IN)   ok        12.9 s, 1 tried: handshake 1.9 dns 4.4 tls_443 2.8 tls_50002 3.8
+node 3397 (CA)   ok        12.1 s, 1 tried: handshake 1.7 dns 4.8 tls_443 2.7 tls_50002 2.8
+node 3370 (NL)   ok        11.0 s, 1 tried: handshake 1.7 dns 3.7 tls_443 2.6 tls_50002 3.0
+node 3278 (NL)   ok        10.6 s, 1 tried: handshake 1.9 dns 3.2 tls_443 2.4 tls_50002 3.1
+node 2909 (FI)   ok        10.9 s, 1 tried: handshake 1.1 dns 3.7 tls_443 2.8 tls_50002 3.3
+node 3083 (CH)   ok        14.4 s, 1 tried: handshake 1.7 dns 7.0 tls_443 2.5 tls_50002 3.1
+node 3241 (RO)   ok        10.7 s, 1 tried: handshake 1.5 dns 3.7 tls_443 2.4 tls_50002 3.0
+node 2057        ok        11.8 s, 1 tried: handshake 1.7 dns 3.6 tls_443 2.7 tls_50002 3.8
+node 2298 (GB)   ok        13.0 s, 1 tried: handshake 1.3 dns 6.7 tls_443 2.4 tls_50002 2.6
+node 3488 (UA)   ok        13.4 s, 1 tried: handshake 2.6 dns 4.2 tls_443 3.2 tls_50002 3.4
+node 2581 (SE)   ok        14.3 s, 1 tried: handshake 1.6 dns 3.4 tls_443 2.7 tls_50002 6.7
+node 3178 (BG)   ok         9.5 s, 1 tried: handshake 1.2 dns 3.3 tls_443 2.3 tls_50002 2.7
+node 2979 (LV)   ok        11.7 s, 1 tried: handshake 1.4 dns 4.4 tls_443 2.5 tls_50002 3.4
+node 3091 (BA)   ok        12.1 s, 1 tried: handshake 1.3 dns 5.4 tls_443 2.3 tls_50002 3.1
+node 1945        ok        15.0 s, 1 tried: handshake 2.4 dns 4.8 tls_443 3.5 tls_50002 4.2
+node 1892 (CH)   ok        11.9 s, 1 tried: handshake 1.6 dns 4.7 tls_443 2.5 tls_50002 3.0
+node 3457 (BE)   ok        13.5 s, 1 tried: handshake 1.6 dns 7.2 tls_443 2.3 tls_50002 2.4
+node 2701 (US)   ok        26.9 s, 1 tried: handshake 6.0 dns 10.1 tls_443 5.2 tls_50002 5.6
+node 2647 (CZ)   ok        13.6 s, 1 tried: handshake 1.6 dns 6.7 tls_443 2.3 tls_50002 2.9
+node 2257 (PL)   ok        10.5 s, 1 tried: handshake 1.6 dns 3.3 tls_443 2.5 tls_50002 3.1
+node 2956 (GE)   ok        22.6 s, 1 tried: handshake 1.3 dns 15.7 tls_443 2.6 tls_50002 3.0
+node 2613 (FR)   ok        13.2 s, 1 tried: handshake 1.2 dns 6.5 tls_443 2.5 tls_50002 3.0
+node 2896 (FI)   ok        17.3 s, 1 tried: handshake 3.8 dns 5.2 tls_443 3.8 tls_50002 4.4
+node 3141 (US)   ok        11.7 s, 1 tried: handshake 2.8 dns 4.0 tls_443 2.2 tls_50002 2.7
+node 2285 (FI)   ok        12.0 s, 1 tried: handshake 2.3 dns 4.0 tls_443 2.6 tls_50002 3.0
+node 3339 (IN)   ok        14.1 s, 1 tried: handshake 2.4 dns 4.8 tls_443 3.1 tls_50002 3.7
+node 2901 (FI)   ok        20.0 s, 1 tried: handshake 5.4 dns 5.7 tls_443 4.1 tls_50002 4.8
+node 3407 (CA)   ok        11.6 s, 1 tried: handshake 2.3 dns 3.8 tls_443 2.7 tls_50002 2.9
+node 2245 (SE)   ok        16.6 s, 1 tried: handshake 3.5 dns 4.9 tls_443 3.7 tls_50002 4.5
+node 2765 (CA)   ok         9.9 s, 1 tried: handshake 1.3 dns 3.5 tls_443 2.1 tls_50002 2.8
+node 2638 (DE)   ok        10.8 s, 1 tried: handshake 2.1 dns 3.2 tls_443 2.4 tls_50002 3.1
+node 3356 (NL)   ok        14.5 s, 1 tried: handshake 2.0 dns 3.8 tls_443 4.5 tls_50002 4.1
+node 3343 (AU)   ok        13.5 s, 1 tried: handshake 2.0 dns 4.8 tls_443 2.9 tls_50002 3.8
+node 3413 (DE)   ok        11.1 s, 1 tried: handshake 1.7 dns 3.6 tls_443 2.7 tls_50002 3.2
+node 1371 (SG)   failed    54.7 s, 2 tried: handshake 4.1 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2899 (FI)   ok        12.4 s, 1 tried: handshake 2.1 dns 4.4 tls_443 2.6 tls_50002 3.3
+node 3159 (CH)   failed    50.9 s, 2 tried: handshake 1.4 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3221 (RO)   ok        16.1 s, 1 tried: handshake 2.9 dns 4.6 tls_443 4.0 tls_50002 4.6
+node 3495 (UA)   ok        20.9 s, 1 tried: handshake 5.6 dns 6.6 tls_443 4.0 tls_50002 4.7
+node 3369 (NL)   ok        12.8 s, 1 tried: handshake 1.9 dns 4.6 tls_443 2.4 tls_50002 3.9
+node 3097 (IT)   ok        16.3 s, 1 tried: handshake 3.8 dns 5.4 tls_443 3.3 tls_50002 3.9
+node 3362 (NL)   ok        10.2 s, 1 tried: handshake 1.8 dns 3.6 tls_443 2.1 tls_50002 2.7
+node 3064 (RO)   ok        10.6 s, 1 tried: handshake 1.6 dns 3.5 tls_443 2.3 tls_50002 3.2
+node 2013 (FR)   ok        13.5 s, 1 tried: handshake 2.6 dns 4.8 tls_443 3.1 tls_50002 3.1
+node 3171 (BG)   ok        10.6 s, 1 tried: handshake 1.7 dns 3.7 tls_443 2.2 tls_50002 3.0
+node 1331        ok        12.9 s, 1 tried: handshake 1.6 dns 4.9 tls_443 2.8 tls_50002 3.6
+node 933 (US)    ok        15.8 s, 1 tried: handshake 3.6 dns 5.2 tls_443 3.6 tls_50002 3.5
+node 3438 (BE)   ok        10.7 s, 1 tried: handshake 1.6 dns 3.5 tls_443 2.6 tls_50002 2.9
+node 2393 (AT)   ok        16.9 s, 1 tried: handshake 3.6 dns 5.7 tls_443 4.3 tls_50002 3.3
+node 2578 (AU)   ok        16.0 s, 1 tried: handshake 3.0 dns 5.1 tls_443 3.6 tls_50002 4.3
+node 1953        ok        13.5 s, 1 tried: handshake 1.7 dns 4.2 tls_443 2.9 tls_50002 4.0
+node 2204 (MD)   ok        11.6 s, 1 tried: handshake 1.9 dns 3.7 tls_443 2.8 tls_50002 3.2
+node 2296 (IN)   ok        23.0 s, 1 tried: handshake 5.6 dns 7.0 tls_443 4.7 tls_50002 5.7
+node 755         ok        26.4 s, 1 tried: handshake 4.7 dns 13.3 tls_443 3.9 tls_50002 4.4
+node 3338 (FR)   ok        15.1 s, 1 tried: handshake 1.3 dns 8.0 tls_443 2.5 tls_50002 3.3
+node 3046 (LU)   ok        11.4 s, 1 tried: handshake 1.8 dns 3.9 tls_443 2.8 tls_50002 2.9
+node 2895 (FI)   ok        13.3 s, 1 tried: handshake 2.1 dns 3.5 tls_443 3.3 tls_50002 4.5
+node 3481 (UA)   ok        14.2 s, 1 tried: handshake 2.5 dns 6.2 tls_443 2.3 tls_50002 3.3
+node 3453 (GB)   ok        14.5 s, 1 tried: handshake 1.7 dns 6.0 tls_443 3.5 tls_50002 3.2
+node 3242 (RO)   ok        10.7 s, 1 tried: handshake 1.8 dns 3.3 tls_443 2.4 tls_50002 3.1
+node 3367 (NL)   ok        18.4 s, 1 tried: handshake 4.6 dns 5.6 tls_443 4.0 tls_50002 4.2
+node 3127 (NL)   ok        15.4 s, 1 tried: handshake 2.9 dns 6.3 tls_443 2.9 tls_50002 3.3
+node 2763 (SA)   ok        11.0 s, 1 tried: handshake 1.9 dns 3.6 tls_443 2.0 tls_50002 3.5
+node 1664 (AT)   ok        16.1 s, 1 tried: handshake 3.5 dns 5.0 tls_443 3.7 tls_50002 3.9
+node 1965 (RO)   ok        11.0 s, 1 tried: handshake 1.8 dns 3.7 tls_443 2.7 tls_50002 2.8
+node 3225 (RO)   ok        10.7 s, 1 tried: handshake 1.5 dns 3.5 tls_443 2.2 tls_50002 3.4
+node 3313 (KR)   failed    56.6 s, 2 tried: handshake 2.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3055 (LT)   ok        12.1 s, 1 tried: handshake 2.1 dns 4.0 tls_443 2.4 tls_50002 3.5
+node 3082 (AU)   ok        13.0 s, 1 tried: handshake 1.7 dns 5.0 tls_443 3.0 tls_50002 3.3
+node 1973        ok        11.6 s, 1 tried: handshake 1.6 dns 4.1 tls_443 2.8 tls_50002 3.0
+node 2078 (IE)   ok        13.8 s, 1 tried: handshake 3.3 dns 4.5 tls_443 2.8 tls_50002 3.4
+node 2759 (CA)   ok        10.6 s, 1 tried: handshake 1.7 dns 3.3 tls_443 2.5 tls_50002 3.2
+node 2933 (DE)   ok        10.6 s, 1 tried: handshake 1.7 dns 3.3 tls_443 2.0 tls_50002 3.5
+node 3302 (NL)   ok        10.0 s, 1 tried: handshake 1.5 dns 2.9 tls_443 2.5 tls_50002 3.1
+node 2938 (JP)   ok        12.4 s, 1 tried: handshake 1.7 dns 4.6 tls_443 2.9 tls_50002 3.2
+node 3182 (IT)   ok        18.5 s, 1 tried: handshake 1.5 dns 4.6 tls_443 3.5 tls_50002 8.8
+node 2997 (KR)   failed    64.4 s, 2 tried: handshake 2.9 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2830 (US)   ok        16.1 s, 1 tried: handshake 3.9 dns 5.2 tls_443 3.5 tls_50002 3.5
+node 3311 (CA)   ok        12.6 s, 1 tried: handshake 1.6 dns 4.1 tls_443 4.2 tls_50002 2.7
+node 3284 (NL)   ok        14.4 s, 1 tried: handshake 2.0 dns 4.2 tls_443 4.8 tls_50002 3.3
+node 3496 (UA)   ok        17.8 s, 1 tried: handshake 2.0 dns 4.5 tls_443 4.7 tls_50002 6.6
+node 2916 (FI)   ok        13.9 s, 1 tried: handshake 1.3 dns 6.6 tls_443 2.8 tls_50002 3.1
+node 2410 (MY)   ok        17.6 s, 1 tried: handshake 3.4 dns 5.7 tls_443 3.9 tls_50002 4.7
+node 3149 (CH)   failed    54.8 s, 2 tried: handshake 5.2 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2989 (US)   ok        11.4 s, 1 tried: handshake 1.4 dns 5.3 tls_443 2.3 tls_50002 2.5
+node 3045 (AZ)   ok        14.2 s, 1 tried: handshake 1.7 dns 5.2 tls_443 3.1 tls_50002 4.3
+node 3300 (NL)   ok        11.2 s, 1 tried: handshake 1.6 dns 4.2 tls_443 2.7 tls_50002 2.7
+node 2579 (IT)   ok        21.6 s, 1 tried: handshake 4.9 dns 8.8 tls_443 3.9 tls_50002 4.0
+node 2414 (NE)   ok        16.1 s, 1 tried: handshake 2.6 dns 5.0 tls_443 4.0 tls_50002 4.4
+node 3347 (CH)   ok        11.3 s, 1 tried: handshake 1.9 dns 3.5 tls_443 2.7 tls_50002 3.3
+node 3131 (NL)   ok        21.1 s, 1 tried: handshake 5.4 dns 7.0 tls_443 3.9 tls_50002 4.8
+node 2849 (AU)   ok        23.5 s, 1 tried: handshake 5.4 dns 7.4 tls_443 5.3 tls_50002 5.4
+node 3177 (SE)   ok        26.1 s, 1 tried: handshake 1.8 dns 3.6 tls_443 2.3 tls_50002 2.6
+node 1793 (KR)   failed    54.0 s, 2 tried: handshake 4.7 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 1992        ok        16.5 s, 1 tried: handshake 6.9 dns 4.5 tls_443 2.5 tls_50002 2.7
+node 3326 (FR)   ok        15.4 s, 1 tried: handshake 1.9 dns 7.8 tls_443 2.6 tls_50002 3.0
+node 1456 (ES)   ok        11.3 s, 1 tried: handshake 1.7 dns 4.0 tls_443 2.6 tls_50002 3.1
+node 2697 (US)   ok        12.8 s, 1 tried: handshake 1.5 dns 5.1 tls_443 2.5 tls_50002 3.7
+node 2299 (US)   ok        19.7 s, 1 tried: handshake 4.6 dns 6.0 tls_443 4.1 tls_50002 5.0
+node 2927 (FI)   ok        13.0 s, 1 tried: handshake 2.0 dns 4.2 tls_443 2.7 tls_50002 4.0
+node 3158 (CH)   failed    51.4 s, 2 tried: handshake 2.0 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 2406 (HU)   ok        22.5 s, 1 tried: handshake 5.4 dns 6.9 tls_443 4.0 tls_50002 6.0
+node 3175 (BE)   ok        13.3 s, 1 tried: handshake 2.5 dns 4.8 tls_443 2.6 tls_50002 3.2
+node 3169 (DE)   ok        18.8 s, 1 tried: handshake 3.9 dns 5.8 tls_443 4.1 tls_50002 4.9
+node 3124 (NL)   ok        15.2 s, 1 tried: handshake 3.2 dns 4.3 tls_443 3.5 tls_50002 4.1
+node 3165 (IS)   ok        14.9 s, 1 tried: handshake 2.5 dns 5.7 tls_443 2.9 tls_50002 3.8
+node 2994 (AT)   ok        18.3 s, 1 tried: handshake 3.9 dns 6.2 tls_443 3.6 tls_50002 4.5
+node 3145 (CH)   failed    51.9 s, 2 tried: handshake 1.8 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+node 3179 (IT)   ok        14.4 s, 1 tried: handshake 1.6 dns 5.0 tls_443 3.1 tls_50002 4.8
+node 2903 (FI)   ok        11.3 s, 1 tried: handshake 1.9 dns 4.4 tls_443 2.3 tls_50002 2.7
+node 2457 (KH)   ok        15.4 s, 1 tried: handshake 2.6 dns 5.5 tls_443 3.7 tls_50002 3.6
+node 2525 (RO)   ok        25.4 s, 1 tried: handshake 6.5 dns 7.4 tls_443 5.0 tls_50002 6.5
+node 2782 (IT)   ok        13.5 s, 1 tried: handshake 2.6 dns 4.1 tls_443 3.3 tls_50002 3.5
+node 3227 (RO)   ok        29.6 s, 1 tried: handshake 9.2 dns 9.1 tls_443 5.0 tls_50002 6.2
+node 3240 (RO)   ok        14.4 s, 1 tried: handshake 1.9 dns 5.9 tls_443 2.5 tls_50002 4.1
+node 2667 (HU)   ok        12.3 s, 1 tried: handshake 1.6 dns 4.2 tls_443 2.6 tls_50002 4.0
+node 3442 (JP)   ok        13.9 s, 1 tried: handshake 1.9 dns 4.7 tls_443 3.6 tls_50002 3.7
+node 2233 (DE)   ok        24.3 s, 1 tried: handshake 5.3 dns 6.6 tls_443 5.0 tls_50002 7.4
+node 2693 (NL)   ok        11.9 s, 1 tried: handshake 2.0 dns 3.8 tls_443 2.9 tls_50002 3.1
+node 2767 (BE)   ok        11.3 s, 1 tried: handshake 1.9 dns 4.0 tls_443 2.2 tls_50002 3.1
+node 2015 (IN)   ok        19.3 s, 1 tried: handshake 3.5 dns 8.1 tls_443 3.3 tls_50002 4.4
+node 3470 (UA)   ok        17.8 s, 1 tried: handshake 4.5 dns 6.1 tls_443 3.5 tls_50002 3.7
+node 3185 (LV)   ok        11.1 s, 1 tried: handshake 1.5 dns 3.4 tls_443 2.7 tls_50002 3.5
+node 2604 (AU)   ok        13.2 s, 1 tried: handshake 1.5 dns 4.6 tls_443 3.2 tls_50002 3.9
+node 3090 (HK)   ok        13.5 s, 1 tried: handshake 1.6 dns 4.7 tls_443 3.3 tls_50002 3.9
+node 2818 (AT)   ok        18.7 s, 1 tried: handshake 1.7 dns 4.3 tls_443 2.6 tls_50002 10.0
+node 3400 (CA)   ok        22.8 s, 1 tried: handshake 5.5 dns 7.2 tls_443 5.5 tls_50002 4.7
+node 2900 (FI)   ok        11.9 s, 1 tried: handshake 1.7 dns 4.4 tls_443 2.6 tls_50002 3.2
+node 2570        ok        17.6 s, 1 tried: handshake 2.3 dns 8.7 tls_443 3.1 tls_50002 3.5
+node 3148 (CH)   failed    55.2 s, 2 tried: handshake 5.4 dns FAILED (quad9: no answer within 12s; cloudflare: no answer within 12s) tls_443 - tls_50002 -
+623 exits in 1806 s: 573 ok, 0 partial, 50 failed, 0 unknown
+rc 0
+Sat Dec 26 03:03:01 PM UTC 2026

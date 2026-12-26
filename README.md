@@ -11,6 +11,7 @@ nymdial get https://blockstream.info/api/blocks/tip/height
 nymdial resolve electrum.blockstream.info mempool.space
 nymdial connect electrum.blockstream.info 50002 --tls     # stdin/stdout pipe, e.g. Electrum JSON-RPC
 nymdial --dead-first whoami        # put a dead exit first and watch it fail over
+nymdial --health whoami            # leave out the exits that failed in the last daily check
 ```
 
 ```rust
@@ -136,7 +137,8 @@ connection, and talk to the server over its stdin and stdout. mixpool (Python) a
    IPR address on their own gateway, and run a release that speaks IPR v9 (≥ 1.30.0). That is the same filter as
    nym-sdk's own discovery, plus node ids, countries and IPs, which nym-sdk doesn't keep. The list is fetched over
    the clearnet, as every Nym client fetches its topology: it tells the API that you use Nym, nothing about where
-   you connect.
+   you connect. With `health_url` set (off by default), nymdial also reads the daily health list and leaves out the exits
+   it calls failed (see "Which exits work").
 2. **Order.** The exits are put in a random order weighted by directory performance, without repeats
    (Efraimidis-Spirakis): better exits tend to come first, every allowed exit appears once, and two users don't
    walk the list in the same order. You can filter by country (`selection.countries`), skip low scores
@@ -259,6 +261,113 @@ for 10 s gets a quick DoH probe (8 s budget) before the next connect, and is rep
 (`Config::liveness_after`). It can't rescue a stream that is already open: **streams have no read timeout of their own,
 so put a timeout on every read or request**, as the CLI does (30 s per HTTP exchange).
 
+## Which exits work: the health list
+
+**<https://apeirs.github.io/nymdial/>** shows which exits worked when they were last tried. A GitHub Actions job tries
+every exit once a day and publishes the page with a file next to it, [`exits.json`](https://apeirs.github.io/nymdial/exits.json).
+nymdial can read that file and leave out the exits that failed, instead of waiting for each of them to time out:
+
+```
+nymdial --health whoami                      # with the published list
+nymdial --health=./site/exits.json whoami    # with a file, or your own https:// URL (the = is needed)
+```
+
+```rust
+let cfg = nymdial::Config { health_url: Some(nymdial::health::DEFAULT_URL.into()), ..Default::default() };
+```
+
+It is off by default.
+
+**What nymdial does with it.** It leaves out an exit only if the list says `failed`, and that result is at most 48 hours
+old. An exit that isn't in the list, or is `partial` or `unknown`, stays in. Exits you pin are tried whatever the list
+says. If the list can't be fetched within 10 s, is older than 48 hours, is dated in the future, is larger than 4 MiB, has
+another format version, or calls more than half of the exits you could use failed, nymdial logs a warning and goes on
+with all of them.
+
+**What it costs in privacy.** One more HTTPS request over the clearnet per start, next to the one to the nym-api. GitHub,
+which hosts the page, sees your IP asking for nymdial's list, so it learns that this IP uses nymdial, not only Nym. To
+avoid it, download the file some other way and pass its path. With a path nothing is fetched. Your DNS resolver and your
+internet provider can see the name `apeirs.github.io`, too.
+
+**What a wrong or hostile list can do.** Whoever controls the file (this repository's account, GitHub, or a copy you point
+to) could call good exits failed to push you towards others.
+
+- It can only take exits away. It can't add one, change the order, or touch the ones you pinned.
+- It can't take more than half, so you never end up without exits. That can still about double the chance that you get
+  any given exit, and more if the ones it leaves had low directory scores. The price: on a day when more than half of the
+  exits really fail, the list doesn't help.
+- Not covered: within that limit it can steer you, and the host could send a different list to one particular IP. The
+  file isn't signed; HTTPS is all that protects it. If which exit you get matters more to you than setup time, leave the
+  list off, or pin exits.
+- An exit operator can also answer the daily check well and everyone else badly. The list says what was measured, not who
+  is honest.
+
+**What is measured.** Every node that runs an IP Packet Router, 623 on 2026-12-26. Only 100 of them hold the exit role at
+a time, and nymdial picks from those, but the role moves every hour: after one change that day, 19 of the 100 were still
+the same. The mixnet delivers to an exit whether it holds the role or not, so one pass can try them all. For each: a new
+mixnet client with the IPR handshake, a DNS lookup through the exit, TLS to a host on port 443, TLS to a public Electrum
+server on port 50002. Each step has its own time limit and error, and each port a second host in case the first one is
+down. If anything fails, the exit gets one more try with a new client. An exit that failed, but not in the previous list,
+is tried once more in the same way at the end of the pass, so that a short fault on the measuring side doesn't mark it.
+
+| State | Meaning | nymdial |
+|---|---|---|
+| `ok` | every step worked | keeps it |
+| `partial` | tunnel and DNS work, one of the two ports doesn't | keeps it |
+| `failed` | no tunnel, no DNS, or neither port | skips it |
+| `unknown` | not measured: something failed before the exit was reached | keeps it |
+
+A pass in which more than half of the exits fail at one step says more about the test than about the exits. It isn't
+published, and the previous list stays online until it is too old to be used.
+
+**Its limits.** One pass a day, from one place. An exit can work in the check and fail for you an hour later.
+
+**Run it yourself:**
+
+```
+cargo build --release
+target/release/exit_health probe --out site           # half an hour or more; writes site/exits.json and the page
+target/release/exit_health validate site/exits.json
+```
+
+`--previous old/exits.json` carries over the last time each exit worked, and results of the past week for exits
+that are missing from the directory right now. Without it, every failed exit counts as newly failed. A handshake also fails when an exit's directory performance is below 50 %:
+clients don't route to those. These are other people's nodes: please don't run it in a loop.
+
+### Does it help?
+
+**Not measurably, on the day I tried it.** Two sets of 10 pairs on 2026-12-26, with a list made minutes before, connecting
+to `electrum.blockstream.info:50002` over TLS. All 40 runs connected.
+
+| | Median | Slowest | Failed tries before a working exit |
+|---|---|---|---|
+| Set 1, without the list | 13.4 s | 39.1 s | 3 in 10 runs |
+| Set 1, with it | 15.5 s | 22.6 s | 1 in 10 runs |
+| Set 2, without | 11.2 s | 23.1 s | 0 |
+| Set 2, with it | 12.3 s | 26.2 s | 0 |
+| Both, without | 11.8 s | 39.1 s | 3 in 20 runs |
+| Both, with it | 13.8 s | 26.2 s | 1 in 20 runs |
+
+The differences are within what the mixnet does from one run to the next, and nothing in the last column can be credited
+to the list either: the one failure with the list was an exit that the list didn't mark, and set 1 didn't record whether
+the three without it were on the list. More wasn't to be expected: the full pass found 573 of 623 exits ok and 50 failed, but only 4 of the 100 that nymdial could pick from were among those 50. The other
+failed ones had no exit role at the time. So the list saves you a bad first exit about once in 25 connects. Such an exit
+completes the handshake and then carries nothing, which cost the probe about 27 s per try. The list matters more when more
+exits are broken.
+
+Logs: `examples/2026-12-26-health-compare.txt` and, for the pass, `examples/2026-12-26-exit-health-pass.txt`.
+
+To repeat it, with the published list:
+
+```
+cargo build --release
+examples/health-compare.sh
+```
+
+It makes 10 pairs of fresh connections to `electrum.blockstream.info:50002`, one without the list and one with it, taking
+turns at going first, and prints the median, the slowest, and which exits failed first. For another list, count or
+server: `examples/health-compare.sh LIST N HOST PORT`.
+
 ## Limits, plainly
 
 - **IPv4 only.** The tunnel gets an IPv4 address from the IPR, and AAAA answers are not used (`nym-smolmix`
@@ -269,7 +378,8 @@ so put a timeout on every read or request**, as the CLI does (30 s per HTTP exch
   server can link them to each other (not to you). Call `rotate()` between things that must not be linked, for
   example one exit per transaction broadcast.
 - **What leaves outside the mixnet:** the nym-api directory fetch, and nym-sdk's own lookup of the entry
-  gateway's hostname. Both say "this IP uses Nym", nothing more.
+  gateway's hostname. Both say "this IP uses Nym", nothing more. With `--health` or `health_url` also the health list,
+  from GitHub: that says "this IP uses nymdial", to GitHub and to whoever sees your DNS lookups or your connections.
 - **A dead tunnel gives no error.** nymdial probes a tunnel that has been quiet for 10 s before the next connect, and
   fails over when the probe fails. Streams already open on a dead tunnel are not moved to the new one. Put your own
   timeout on reads.
@@ -277,17 +387,19 @@ so put a timeout on every read or request**, as the CLI does (30 s per HTTP exch
   ports (443, 50002) worked in these runs.
 - **Unreleased dependency.** nymdial is pinned to one commit of nym's `develop` branch, not to a release, until a crate
   release has the stall fix (see "Use" for what that means in your own project).
-- **Not audited.** It's a thin layer over Nym's crates (about 1,100 lines of library code, plus the CLI and
+- **Not audited.** It's a thin layer over Nym's crates (about 1,700 lines of library code, plus the CLI and
   tests), and it hasn't had an external review.
 
 ## Tests
 
-`cargo test`: 24 unit tests and 1 doc test, all offline (no network): exit parsing against real nym-api records and the SDK's
+`cargo test`: 50 unit tests and 1 doc test, all offline (no network): exit parsing against real nym-api records and the SDK's
 filter rules, the weighted order (permutation, preference for performance, zero-score exits last, filters),
 rotation with fake exits on a paused clock (a dead exit, a failing exit, the attempt cap, a late success that
 must be shut down rather than leaked), DoH query building (ID 0, padding, no client subnet) and answer parsing
 (CNAME chains, NXDOMAIN, SERVFAIL, garbage), the TTL cache, URL and IP parsing in the CLI, the `connect` pipe (returns when the server closes, half-closes when
-the input ends) and the `--events` lines.
+the input ends), the `--events` lines, and the health list: what is skipped and what never is, lists that are too old, too
+large, broken or of another version, last-good dates, when a pass counts as invalid, which failed tries count, what an
+operator can write into the directory, and escaping on the page.
 
 ## License
 

@@ -1,0 +1,97 @@
+# Try every Nym IPR exit once a day (half an hour or more) and publish the result at https://apeirs.github.io/nymdial/.
+#
+# The page and exits.json go to GitHub Pages as a workflow artifact, so nothing is committed. When a pass isn't valid,
+# or anything else goes wrong, the deploy job doesn't run and the last good list stays online; page and nymdial both
+# say so once it is older than 48 hours.
+#
+# Needs, once: repository Settings > Pages > Source: "GitHub Actions".
+# GitHub switches scheduled workflows off after 60 days without activity in a public repository, and mails about it.
+name: Exit health
+
+on:
+  schedule:
+    - cron: "43 4 * * *" # UTC, away from the full hour, when GitHub is busiest and may start late
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: exit-health
+  cancel-in-progress: false
+
+env:
+  SITE: https://apeirs.github.io/nymdial
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cached probe
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target/release/exit_health
+          key: exit-health-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'Cargo.toml', 'src/**') }}
+
+      - name: Build the probe
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          cargo +1.99.1 build --release --locked --bin exit_health
+
+      # Last-good dates come from the list that is online now. Without it they would start again, so only a 404 (nothing
+      # published yet) counts as "there is none"; any other trouble stops the run.
+      - name: Get the published list
+        run: |
+          code=$(curl -sSL --proto '=https' --max-time 60 --max-filesize 4194304 --retry 3 -o previous.json -w '%{http_code}' "$SITE/exits.json")
+          case "$code" in
+            200) ls -l previous.json ;;
+            404) rm -f previous.json; echo "nothing published yet" ;;
+            *) echo "::error::$SITE/exits.json answered $code"; exit 1 ;;
+          esac
+
+      - name: Try the exits
+        run: |
+          previous=()
+          if [ -f previous.json ]; then previous=(--previous previous.json); fi
+          target/release/exit_health probe --out site "${previous[@]}"
+
+      - name: Check the result
+        run: |
+          target/release/exit_health validate site/exits.json
+          ls -l site
+          test "$(find site -type f | wc -l)" = 4
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+      # Kept for looking into a pass that wasn't valid.
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: not-published
+          path: site/exits.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  publish:
+    needs: probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

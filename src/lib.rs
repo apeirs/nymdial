@@ -28,6 +28,7 @@ pub mod dialer;
 pub mod dns;
 mod error;
 pub mod exits;
+pub mod health;
 pub mod rotate;
 pub mod tls;
 

@@ -148,12 +148,7 @@ pub fn parse_described(described_json: &str) -> Result<NodeMap, Error> {
     let d: Described = serde_json::from_str(described_json).map_err(|e| Error::Directory(e.to_string()))?;
     Ok(d.data
         .into_iter()
-        .map(|n| {
-            (
-                n.node_id,
-                (n.description.host_information.ip_address, n.description.auxiliary_details.location),
-            )
-        })
+        .map(|n| (n.node_id, (n.description.host_information.ip_address, n.description.auxiliary_details.location)))
         .collect())
 }
 
@@ -164,13 +159,24 @@ pub fn parse_described(described_json: &str) -> Result<NodeMap, Error> {
 /// Same filter as nym-sdk's own IPR discovery: active exit role, `exit_ipr` support, a parseable IPR address and
 /// a release that speaks IPR v9.
 pub fn parse_exits(skimmed_json: &str, described_json: &str) -> Result<Vec<Exit>, Error> {
+    parse(skimmed_json, described_json, |role| role == "ExitGateway")
+}
+
+/// Like [`parse_exits`], with every node that runs an IPR, whatever its role this epoch. The exit role moves to other
+/// nodes every epoch (one hour), so this is the set that a client meets over a day. The mixnet delivers to all of them:
+/// a client's topology holds every gateway, and only a node acting as a mixnode is refused as the last hop.
+pub fn parse_all_iprs(skimmed_json: &str, described_json: &str) -> Result<Vec<Exit>, Error> {
+    parse(skimmed_json, described_json, |_| true)
+}
+
+fn parse(skimmed_json: &str, described_json: &str, role: impl Fn(&str) -> bool) -> Result<Vec<Exit>, Error> {
     let skimmed: Skimmed = serde_json::from_str(skimmed_json).map_err(|e| Error::Directory(e.to_string()))?;
     let described: Described = serde_json::from_str(described_json).map_err(|e| Error::Directory(e.to_string()))?;
     let by_id: HashMap<u32, &DescribedNode> = described.data.iter().map(|n| (n.node_id, n)).collect();
 
     let mut out = Vec::new();
     for n in skimmed.nodes.data {
-        if n.role != "ExitGateway" || !n.supported_roles.exit_ipr {
+        if !role(&n.role) || !n.supported_roles.exit_ipr {
             continue;
         }
         let Some(d) = by_id.get(&n.node_id) else { continue };
@@ -286,12 +292,18 @@ pub async fn fetch(api: &str, timeout: Duration) -> Result<Vec<Exit>, Error> {
     parse_exits(&s, &d)
 }
 
+/// Fetch and parse every node that runs an IPR ([`parse_all_iprs`]).
+pub async fn fetch_all_iprs(api: &str, timeout: Duration) -> Result<Vec<Exit>, Error> {
+    let (s, d) = fetch_raw(api, timeout).await?;
+    parse_all_iprs(&s, &d)
+}
+
 /// Which Nym node announces `ip`, if any (node id, country). Used to show that a server saw an exit gateway.
-pub fn node_for_ip(described: &HashMap<u32, (Vec<IpAddr>, Option<String>)>, ip: IpAddr) -> Option<(u32, Option<String>)> {
-    described
-        .iter()
-        .find(|(_, (ips, _))| ips.contains(&ip))
-        .map(|(id, (_, c))| (*id, c.clone()))
+pub fn node_for_ip(
+    described: &HashMap<u32, (Vec<IpAddr>, Option<String>)>,
+    ip: IpAddr,
+) -> Option<(u32, Option<String>)> {
+    described.iter().find(|(_, (ips, _))| ips.contains(&ip)).map(|(id, (_, c))| (*id, c.clone()))
 }
 
 #[cfg(test)]
@@ -325,6 +337,9 @@ mod tests {
         // Filtered: 2716 is IPR-capable but not in the exit role this epoch; 9001 has the exit role but no
         // exit_ipr support; 9003 runs a release too old for IPR v9; 9004 announces an IPR on another gateway;
         // 9005 has no described record.
+        // Without the role filter only 2716 comes back.
+        let all: Vec<u32> = parse_all_iprs(SKIMMED, DESCRIBED).unwrap().iter().map(|e| e.node_id).collect();
+        assert_eq!(all, vec![2871, 3287, 2716]);
         let e = &exits[0];
         assert_eq!(e.country.as_deref(), Some("GR"));
         assert!(e.ipr_address.ends_with(&format!("@{}", e.identity)));
@@ -376,7 +391,8 @@ mod tests {
 
     #[test]
     fn filters() {
-        let exits = vec![exit(1, 0.9, Some("DE")), exit(2, 0.9, Some("ch")), exit(3, 0.9, None), exit(4, 0.2, Some("DE"))];
+        let exits =
+            vec![exit(1, 0.9, Some("DE")), exit(2, 0.9, Some("ch")), exit(3, 0.9, None), exit(4, 0.2, Some("DE"))];
         let mut rng = StdRng::seed_from_u64(3);
         let sel = Selection { countries: vec!["de".into(), "CH".into()], ..Default::default() };
         let mut ids: Vec<u32> = order(&exits, &sel, &mut rng).iter().map(|e| e.node_id).collect();
@@ -388,7 +404,8 @@ mod tests {
         ids.sort();
         assert_eq!(ids, vec![1, 2, 3]);
 
-        let sel = Selection { exclude: ["2".to_string(), "id3".to_string()].into_iter().collect(), ..Default::default() };
+        let sel =
+            Selection { exclude: ["2".to_string(), "id3".to_string()].into_iter().collect(), ..Default::default() };
         let mut ids: Vec<u32> = order(&exits, &sel, &mut rng).iter().map(|e| e.node_id).collect();
         ids.sort();
         assert_eq!(ids, vec![1, 4]);

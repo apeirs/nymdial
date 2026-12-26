@@ -1,0 +1,57 @@
+# First set. The script didn't yet print which exits failed, nor what the list did.
+electrum.blockstream.info:50002, list: /t/run/p2/exits.json, started 2026-12-26 15:05:19 UTC
+   1  without  connected    12.2 s   1 failed exits  
+   1  with     connected    16.5 s   0 failed exits  
+   2  with     connected    16.7 s   1 failed exits  
+   2  without  connected     9.8 s   0 failed exits  
+   3  without  connected    18.5 s   0 failed exits  
+   3  with     connected     8.8 s   0 failed exits  
+   4  with     connected    10.2 s   0 failed exits  
+   4  without  connected    39.1 s   2 failed exits  
+   5  without  connected    14.7 s   0 failed exits  
+   5  with     connected    11.7 s   0 failed exits  
+   6  with     connected    11.7 s   0 failed exits  
+   6  without  connected    22.5 s   0 failed exits  
+   7  without  connected     8.8 s   0 failed exits  
+   7  with     connected    21.5 s   0 failed exits  
+   8  with     connected    17.2 s   0 failed exits  
+   8  without  connected    10.1 s   0 failed exits  
+   9  without  connected    16.0 s   0 failed exits  
+   9  with     connected    14.5 s   0 failed exits  
+  10  with     connected    22.6 s   0 failed exits  
+  10  without  connected    10.1 s   0 failed exits  
+without: connected 10 of 10, median 13.4 s, slowest 39.1 s, 3 failed exits
+with:    connected 10 of 10, median 15.5 s, slowest 22.6 s, 1 failed exits
+
+# Second set, with both.
+electrum.blockstream.info:50002, list: /t/run/p2/exits.json, started 2026-12-26 15:11:26 UTC
+   1  without  connected     9.9 s   0 failed exits  
+   1  with     connected    14.8 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   2  with     connected     9.5 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   2  without  connected    16.1 s   0 failed exits  
+   3  without  connected    12.1 s   0 failed exits  
+   3  with     connected     9.6 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   4  with     connected    15.3 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   4  without  connected    11.5 s   0 failed exits  
+   5  without  connected     9.5 s   0 failed exits  
+   5  with     connected    13.1 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   6  with     connected    11.6 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   6  without  connected    23.1 s   0 failed exits  
+   7  without  connected    10.9 s   0 failed exits  
+   7  with     connected     8.7 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   8  with     connected    21.6 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+   8  without  connected     9.7 s   0 failed exits  
+   9  without  connected     9.1 s   0 failed exits  
+   9  with     connected     9.8 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+  10  with     connected    26.2 s   0 failed exits  health list: skipping 4 exits that failed, 96 left
+  10  without  connected    12.2 s   0 failed exits  
+without: connected 10 of 10, median 11.2 s, slowest 23.1 s, 0 failed exits
+with:    connected 10 of 10, median 12.3 s, slowest 26.2 s, 0 failed exits
+
+# An attempt before these two, stopped after 4 runs: the FAILED after 0.0 s is a bug in the script, fixed since. It read the
+# log of the run before and stopped the new process at once.
+electrum.blockstream.info:50002, list: /t/run/p2/exits.json, started 2026-12-26 15:03:07 UTC
+   1  without  connected    14.3 s   0 failed exits  
+   1  with     FAILED        0.0 s   0 failed exits  
+   2  with     connected    10.1 s   0 failed exits  
+   2  without  connected    23.7 s   0 failed exits  
