@@ -72,10 +72,10 @@ struct Sync {
     #[arg(long, default_value_t = 20)]
     gap: usize,
     /// Seconds for one answer from the server.
-    #[arg(long, default_value_t = 30, value_parser = clap::value_parser!(u64).range(1..=3600))]
+    #[arg(long, default_value_t = Limits::default().call.as_secs(), value_parser = clap::value_parser!(u64).range(1..=3600))]
     timeout: u64,
     /// Seconds for everything together, starting the mixnet client included.
-    #[arg(long, default_value_t = 600, value_parser = clap::value_parser!(u64).range(1..=86400))]
+    #[arg(long, default_value_t = 1800, value_parser = clap::value_parser!(u64).range(1..=86400))]
     max_time: u64,
     /// Try this exit first (node id or IPR address); repeat for more.
     #[arg(long = "exit")]
@@ -319,5 +319,19 @@ fn main() -> ExitCode {
             eprintln!("nymdial-bdk: {e}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_default_budget_leaves_room_for_every_retry() {
+        let Cmd::Sync(a) =
+            Cli::parse_from(["nymdial-bdk", "sync", "--descriptor", "x", "--server", "a.test:50002"]).cmd;
+        let l = Limits::default();
+        assert_eq!(Duration::from_secs(a.timeout), l.call);
+        assert!(Duration::from_secs(a.max_time) > (l.connect + l.call) * (l.retries as u32 + 1));
     }
 }

@@ -148,6 +148,8 @@ enum Act {
     LateError,
     /// Notifications without end.
     Flood,
+    /// The honest answer, but only after this long.
+    Late(Duration),
 }
 
 type Script = Box<dyn Fn(usize, &str) -> Act + Send + Sync>;
@@ -277,6 +279,10 @@ async fn serve(
                 Act::LateError => {
                     late = format!("{}\n", reply(Err("missing".into()))).into_bytes();
                     continue;
+                }
+                Act::Late(d) => {
+                    tokio::time::sleep(d).await;
+                    reply(answer(chain, &method, &q["params"])).to_string().into_bytes()
                 }
                 Act::Flood => {
                     let some = b"{\"jsonrpc\":\"2.0\",\"method\":\"x\",\"params\":[]}\n".repeat(400);
@@ -707,6 +713,16 @@ fn a_slow_drip_does_not_extend_the_timeout() {
     .unwrap();
     assert!(matches!(e, Error::Timeout { .. }), "{e}");
     assert!(t.elapsed() < Duration::from_secs(4), "{:?}", t.elapsed());
+}
+
+#[test]
+fn the_default_limits_wait_for_a_slow_answer() {
+    // On a slow day the mixnet needs far more than 30 s for a large answer. Giving up starts it from the beginning.
+    let m = mock(|_, method| if method == "server.ping" { Act::Late(Duration::from_secs(32)) } else { Act::Honest });
+    let (dial, pin) = (m.dial(), Trust::Pin(m.fingerprint));
+    let c = NymElectrum::with_dial(dial, m.rt.handle().clone(), m.server(), pin, Limits::default()).unwrap();
+    c.ping().unwrap();
+    assert_eq!((c.connections(), m.count("server.ping")), (1, 1));
 }
 
 #[test]

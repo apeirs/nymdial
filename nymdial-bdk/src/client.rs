@@ -88,7 +88,8 @@ pub struct Limits {
 impl Default for Limits {
     fn default() -> Self {
         Self {
-            call: Duration::from_secs(30),
+            // Measured on 2026-12-27: a batch of 50 transactions, 260 kB, took 45 to 135 s through the mixnet.
+            call: Duration::from_secs(180),
             connect: Duration::from_secs(180),
             retries: 2,
             max_message: 10 * 1024 * 1024,
