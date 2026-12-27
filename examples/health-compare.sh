@@ -19,10 +19,11 @@ run() { # run PAIR without|with
   if [ "$2" = with ]; then opt=("--health=$list"); fi
   : >"$log" # now, not when the process below gets around to it: the last run's "connected" line would count
   start=$(date +%s%N)
-  timeout 400 "$nymdial" -v "${opt[@]}" connect "$host" "$port" --tls --events </dev/null >/dev/null 2>"$log" &
-  local pid=$!
+  # ${opt[@]+...}: the bash 3.2 that macOS has calls an empty array unbound; it has no `timeout` either
+  "$nymdial" -v ${opt[@]+"${opt[@]}"} connect "$host" "$port" --tls --events </dev/null >/dev/null 2>"$log" &
+  local pid=$! giveup=$((SECONDS + 400))
   # the process stays until the server hangs up; the clock stops at the "connected" line
-  while kill -0 "$pid" 2>/dev/null && ! grep -q '"event":"connected"' "$log"; do sleep 0.05; done
+  while kill -0 "$pid" 2>/dev/null && ! grep -q '"event":"connected"' "$log" && ((SECONDS < giveup)); do sleep 0.05; done
   end=$(date +%s%N)
   if grep -q '"event":"connected"' "$log"; then result=connected; else result=FAILED; fi
   kill "$pid" 2>/dev/null || true
@@ -31,7 +32,7 @@ run() { # run PAIR without|with
   # a run that gives up says how many it tried instead of listing them
   if [ "$result" = FAILED ]; then failed=$(grep -oE 'after [0-9]+ attempts' "$log" | head -1 | tr -dc 0-9 || true); fi
   skipped=$(grep -oE 'health list(: skipping| not used).*' "$log" | head -1 || true)
-  which=$(grep '"event":"attempt"' "$log" | grep '"ok":false' | grep -oE '"node_id":[0-9]+' | cut -d: -f2 | paste -sd' ' || true)
+  which=$(grep '"event":"attempt"' "$log" | grep '"ok":false' | grep -oE '"node_id":[0-9]+' | cut -d: -f2 | paste -sd' ' - || true)
   if [ -n "$which" ]; then skipped="node $which${skipped:+; $skipped}"; fi
   awk -v p="$1" -v w="$2" -v r="$result" -v ms="$(((end - start) / 1000000))" -v f="$failed" -v s="$skipped" \
     'BEGIN { printf "%4d  %-8s %-10s %6.1f s  %2d failed exits  %s\n", p, w, r, ms / 1000, f, s }' | tee -a "$times"
@@ -48,4 +49,4 @@ sort -n -k 4,4 "$times" | awk '
     printf "%-8s connected %d of %d, median %.1f s, slowest %.1f s, %d failed exits\n", w ":", k, n[w],
       k ? (t[w, int((k + 1) / 2)] + t[w, int(k / 2) + 1]) / 2 : 0, k ? t[w, k] : 0, f[w]
   }
-  END { sum("without"); sum("with") }'
+  END { sum("without"); sum("with"); exit !(c["without"] + c["with"]) }' # nothing connected at all: exit code 1
