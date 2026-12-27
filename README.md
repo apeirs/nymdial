@@ -60,8 +60,9 @@ nymdial = { git = "https://github.com/apeirs/nymdial" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
-Needs Rust 1.94 or newer (nym-sdk 4.0.0 pulls in sqlx 0.9.1, which asks for it). The first build compiles nym-sdk and
-takes a few minutes (9 minutes with 12 jobs on my laptop).
+Needs Rust 1.94 or newer (nym-sdk 4.0.0 pulls in sqlx 0.9.1, which asks for it), git and a C compiler (`gcc` or `clang`), on
+Linux or macOS. On Windows nym-sdk doesn't build. The first build compiles nym-sdk and takes a few minutes (9 minutes with
+12 jobs on my laptop).
 
 What the git pin means for a library user:
 

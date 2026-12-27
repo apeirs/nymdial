@@ -12,7 +12,7 @@ inside the process, through [nymdial](../README.md).
 
 ## Sync a descriptor
 
-You need Rust 1.94 or newer, a C compiler and git. In a clone of this repository:
+You need Linux or macOS, Rust 1.94 or newer, a C compiler and git. In a clone of this repository:
 
 ```sh
 cargo run --release -p nymdial-bdk -- sync \
@@ -20,7 +20,8 @@ cargo run --release -p nymdial-bdk -- sync \
   --server electrum.blockstream.info:50002
 ```
 
-That is the public BIP 84 test descriptor: empty now, but with 287 old transactions. The output:
+That is the public BIP 84 test descriptor: empty now, but with 287 old transactions (on 2026-12-26). On a slow day a sync
+can take 13 minutes, see [Measured](#measured). The output:
 
 ```
 starting the mixnet client ...
@@ -51,7 +52,7 @@ cargo run --release -p nymdial-bdk -- sync --server electrum.blockstream.info:50
 | `--change-descriptor` | for the change addresses, if the descriptor doesn't have both paths as `<0;1>` |
 | `--network` | `bitcoin` (default), `testnet4` or `signet` |
 | `--pin SHA256`, `--tofu` | for self-signed servers, see below |
-| `--timeout S`, `--max-time S` | seconds for one answer (30) and for everything (600) |
+| `--timeout S`, `--max-time S` | seconds for one answer (180) and for everything (1800) |
 | `--exit ID`, `--country XX` | choose the mixnet exit |
 | `--json` | print one JSON object |
 
@@ -147,9 +148,14 @@ randomly drawn exit each time.
 | electrum.emzy.de:50002, self-signed, `--pin` | 5 | 5 | 73 s (69-165 s) |
 
 Every run gave 0 sat and 287 transactions, the same as mempool.space's explorer. The times include 6 to 17 s to start the mixnet
-client. In the 212 s run two answers took longer than 30 s, and the sync reconnected twice before it finished. Other builds
+client. In the 212 s run two answers took longer than 30 s, the limit then, and the sync reconnected twice before it finished. Other builds
 and syncs ran on the same laptop during part of the runs. The speed depends mostly on the exit: if a sync is slow, run it
 again for another one.
+
+**On a slow day.** On 2026-12-27 from 08:00 to 08:50 CET the same sync from blockstream.info worked 10 of 10 times, over 10
+different exits, with 289 transactions each time, but took 501 s (median; 310-793 s). Two processes ran side by side. The first
+batch of transactions is 260 kB, and that answer alone took 45 to 135 s in three logged runs. With the earlier limits (30 s
+for an answer, 600 s for everything) most syncs failed that morning.
 
 ## Tests
 
