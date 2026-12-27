@@ -134,6 +134,8 @@ second server.
 
 - `sync` keeps nothing: every run scans the whole wallet again.
 - A slow or hostile server can use up the time until `--max-time`.
+- If a connection dies without a word, the program notices after 180 s and prints nothing until then; three in a row take
+  9 minutes or more. A broadcast can wait that long too.
 - Exits are IPv4 only (as in nymdial), and servers without TLS or on `.onion` don't work.
 - nym-sdk comes from git until a release has the fix nymdial needs, so this crate can't be on crates.io yet.
 
@@ -153,9 +155,10 @@ and syncs ran on the same laptop during part of the runs. The speed depends most
 again for another one.
 
 **On a slow day.** On 2026-12-27 from 08:00 to 08:50 CET the same sync from blockstream.info worked 10 of 10 times, over 10
-different exits, with 289 transactions each time, but took 501 s (median; 310-793 s). Two processes ran side by side. The first
-batch of transactions is 260 kB, and that answer alone took 45 to 135 s in three logged runs. With the earlier limits (30 s
-for an answer, 600 s for everything) most syncs failed that morning.
+different exits, with 289 transactions each time, but took 501 s (median; 310-793 s). Two of these ran side by side, with
+other syncs on the same laptop. The first batch of transactions is 260 kB, and that answer alone took 39 to 135 s in seven
+logged runs. In 2 of the 10 runs one answer took longer than even the new 180 s and was asked for again. With the earlier
+limits (30 s for an answer, 600 s for everything) 21 of 24 syncs failed that morning.
 
 ## Tests
 

@@ -12,22 +12,28 @@ list=${1:-https://apeirs.github.io/nymdial/exits.json}
 n=${2:-10} host=${3:-electrum.blockstream.info} port=${4:-50002}
 nymdial=${NYMDIAL:-target/release/nymdial}
 log=$(mktemp) times=$(mktemp)
-trap 'rm -f "$log" "$times"' EXIT
+pid=
+trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -f "$log" "$times"' EXIT
+trap 'exit 130' INT TERM
+
+now() { local t; t=$(date +%s%N); case $t in *N) t=${t%N}000000000 ;; esac; echo "$t"; } # older macOS: no %N, whole seconds
 
 run() { # run PAIR without|with
   local opt=() start end result failed skipped which
   if [ "$2" = with ]; then opt=("--health=$list"); fi
   : >"$log" # now, not when the process below gets around to it: the last run's "connected" line would count
-  start=$(date +%s%N)
+  start=$(now)
   # ${opt[@]+...}: the bash 3.2 that macOS has calls an empty array unbound; it has no `timeout` either
   "$nymdial" -v ${opt[@]+"${opt[@]}"} connect "$host" "$port" --tls --events </dev/null >/dev/null 2>"$log" &
-  local pid=$! giveup=$((SECONDS + 400))
+  pid=$!
+  local giveup=$((SECONDS + 400))
   # the process stays until the server hangs up; the clock stops at the "connected" line
   while kill -0 "$pid" 2>/dev/null && ! grep -q '"event":"connected"' "$log" && ((SECONDS < giveup)); do sleep 0.05; done
-  end=$(date +%s%N)
+  end=$(now)
   if grep -q '"event":"connected"' "$log"; then result=connected; else result=FAILED; fi
   kill "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
+  pid=
   failed=$(grep '"event":"attempt"' "$log" | grep -c '"ok":false' || true)
   # a run that gives up says how many it tried instead of listing them
   if [ "$result" = FAILED ]; then failed=$(grep -oE 'after [0-9]+ attempts' "$log" | head -1 | tr -dc 0-9 || true); fi

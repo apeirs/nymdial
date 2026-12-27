@@ -88,7 +88,7 @@ pub struct Limits {
 impl Default for Limits {
     fn default() -> Self {
         Self {
-            // Measured on 2026-12-27: a batch of 50 transactions, 260 kB, took 45 to 135 s through the mixnet.
+            // Measured on 2026-12-27: a batch of 50 transactions, 260 kB, took 39 to 135 s through the mixnet.
             call: Duration::from_secs(180),
             connect: Duration::from_secs(180),
             retries: 2,
