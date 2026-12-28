@@ -10,7 +10,10 @@ name: Exit health
 
 on:
   schedule:
-    - cron: "43 4 * * *" # UTC, away from the full hour, when GitHub is busiest and may start late
+    # UTC. GitHub starts these hours late on some days (6 h 44 min on 2026-12-27; by 13:05 UTC on 2026-12-28 not at all),
+    # so there are two a day. The second one stops at once if the list online is fresh.
+    - cron: "43 4 * * *"
+    - cron: "17 15 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -23,7 +26,30 @@ env:
   SITE: https://apeirs.github.io/nymdial
 
 jobs:
+  # A run started by hand always goes on. A scheduled one goes on unless the list online is less than 18 hours old.
+  due:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.age.outputs.go }}
+    steps:
+      - id: age
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          go=yes
+          if [ "$EVENT" = schedule ]; then
+            made=$(curl -fsSL --proto '=https' --max-time 60 --max-filesize 4194304 --retry 3 "$SITE/exits.json" | jq -r '.generated_at | fromdateiso8601') || made=0
+            case "$made" in ''|*[!0-9]*) made=0 ;; esac
+            age=$(( $(date +%s) - made ))
+            echo "the list online is $age seconds old"
+            if [ "$age" -lt 64800 ]; then go=no; fi
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
+
   probe:
+    needs: due
+    if: needs.due.outputs.go == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
