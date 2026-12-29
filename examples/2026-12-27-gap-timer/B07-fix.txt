@@ -1,0 +1,127 @@
+start 2026-12-27 10:05:49
+end 2026-12-27 10:09:27 rc=0 secs=217.975993558
+--- output
+balance       0 sat (0.00000000 BTC)
+              confirmed 0, unconfirmed 0, immature 0
+transactions  289 (unspent outputs: 0)
+height        981817 on bitcoin
+server        electrum.blockstream.info:50002, certificate valid under the public CAs
+              sha256 36:EB:58:50:F2:7E:96:72:59:B8:5A:8A:DE:37:58:8F:FA:06:0B:22:D8:CE:C5:DF:40:A3:2D:50:3C:9B:44:7A
+exit          node 2681 (AU), 77.90.35.15, 2406:ef80:3:1b38::1
+time          217.9 s (12.5 s of it to start the mixnet client), 1 connection to the server
+--- log
+starting the mixnet client ...
+2026-12-27T09:05:49.633268Z  INFO nymdial::dialer: nym-api lists 99 IPR exits
+2026-12-27T09:05:50.789324Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-27T09:05:50.809288Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 69y4y9dg2FiKKMdUuyTvp833mSnYkYY8mEVVyPiVbUwe.GheAs2mvafyoHG8gd6oFzYDYQyZr7hLTDsbKSTbt4GBg@2L7jtonY8fuXvfy2kytCA9uypkWxoSbxfqZVETMAWLYT
+2026-12-27T09:05:53.256098Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.37.101, IPv6: fc00::2565, MTU: 1500
+2026-12-27T09:05:53.256193Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.37.101
+2026-12-27T09:05:53.258531Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-27T09:06:01.762209Z  INFO nymdial::dialer: health check: DoH via quad9 in 8.5s
+2026-12-27T09:06:01.762322Z  INFO nymdial::rotate: node 2681 (AU): tunnel up in 12.1s
+exit node 2681 (AU), 77.90.35.15, 2406:ef80:3:1b38::1, up after 12.5 s; syncing with electrum.blockstream.info:50002 ...
+2026-12-27T09:06:02.753821Z DEBUG nymdial::dialer: electrum.blockstream.info -> [23.155.96.131] via quad9
+2026-12-27T09:06:07.380501Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 18 missing while later frames waited 1.500549542s, skipping to 19 (3 messages pending)
+2026-12-27T09:06:07.380545Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:09.409839Z DEBUG nymdial_bdk::client: call 1 took 2.23µs
+2026-12-27T09:06:10.312572Z DEBUG nymdial_bdk::client: call 2 took 902.48ms
+2026-12-27T09:06:11.471839Z DEBUG nymdial_bdk::client: call 3 took 1.16s
+2026-12-27T09:06:16.451566Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 26 missing while later frames waited 1.501163517s, skipping to 27 (2 messages pending)
+2026-12-27T09:06:16.451625Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:18.551364Z DEBUG nymdial_bdk::client: call 4 took 7.08s
+2026-12-27T09:06:23.796119Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 33 missing while later frames waited 1.501573966s, skipping to 34 (16 messages pending)
+2026-12-27T09:06:23.796200Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:24.459197Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 43 missing while later frames waited 1.501844243s, skipping to 44 (7 messages pending)
+2026-12-27T09:06:24.459263Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:24.570867Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 46 missing while later frames waited 1.503161635s, skipping to 47 (5 messages pending)
+2026-12-27T09:06:24.570929Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:25.665053Z DEBUG nymdial_bdk::client: call 5 took 7.11s
+2026-12-27T09:06:31.501584Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 70 missing while later frames waited 1.501058484s, skipping to 71 (25 messages pending)
+2026-12-27T09:06:31.501623Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:31.967520Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 75 missing while later frames waited 1.500228367s, skipping to 76 (22 messages pending)
+2026-12-27T09:06:31.967567Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:34.322375Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 103 missing while later frames waited 1.501261216s, skipping to 104 (21 messages pending)
+2026-12-27T09:06:34.322459Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:35.983560Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 126 missing while later frames waited 1.500920265s, skipping to 127 (18 messages pending)
+2026-12-27T09:06:35.983621Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:38.656709Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 161 missing while later frames waited 1.501188428s, skipping to 162 (28 messages pending)
+2026-12-27T09:06:38.656769Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:39.507941Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 182 missing while later frames waited 1.501280257s, skipping to 183 (12 messages pending)
+2026-12-27T09:06:39.508018Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:43.921665Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 215 missing while later frames waited 1.500798394s, skipping to 216 (4 messages pending)
+2026-12-27T09:06:43.921719Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:46.665043Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 241 missing while later frames waited 1.501363656s, skipping to 242 (3 messages pending)
+2026-12-27T09:06:46.665122Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:49.016065Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 245 missing while later frames waited 1.501717413s, skipping to 246 (1 messages pending)
+2026-12-27T09:06:49.016148Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:51.425582Z DEBUG nymdial_bdk::client: call 6 took 25.76s
+2026-12-27T09:06:55.257830Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 254 missing while later frames waited 1.500706016s, skipping to 255 (51 messages pending)
+2026-12-27T09:06:55.257949Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:55.569832Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 267 missing while later frames waited 1.501282086s, skipping to 268 (39 messages pending)
+2026-12-27T09:06:55.569883Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:06:55.666227Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 270 missing while later frames waited 1.501295551s, skipping to 271 (37 messages pending)
+2026-12-27T09:06:55.666273Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:07:00.854187Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 309 missing while later frames waited 1.501301829s, skipping to 310 (3 messages pending)
+2026-12-27T09:07:00.854227Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:07:03.254090Z DEBUG nymdial_bdk::client: call 7 took 11.83s
+2026-12-27T09:07:08.934506Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 366 missing while later frames waited 1.500347222s, skipping to 367 (12 messages pending)
+2026-12-27T09:07:08.934567Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:07:10.012583Z DEBUG nymdial_bdk::client: call 8 took 6.76s
+2026-12-27T09:07:15.384939Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 400 missing while later frames waited 1.500943215s, skipping to 401 (6 messages pending)
+2026-12-27T09:07:15.384995Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:07:16.419428Z DEBUG nymdial_bdk::client: call 9 took 6.41s
+2026-12-27T09:07:20.208134Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 412 missing while later frames waited 1.500874002s, skipping to 413 (31 messages pending)
+2026-12-27T09:07:20.208198Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:07:20.208669Z DEBUG nymdial_bdk::client: call 10 took 3.79s
+2026-12-27T09:07:24.011281Z DEBUG nymdial_bdk::client: call 11 took 3.80s
+2026-12-27T09:07:26.467309Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 453 missing while later frames waited 1.501355701s, skipping to 454 (4 messages pending)
+2026-12-27T09:07:26.467367Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:07:27.902828Z DEBUG nymdial_bdk::client: call 12 took 3.89s
+2026-12-27T09:07:31.489759Z DEBUG nymdial_bdk::client: call 13 took 3.58s
+2026-12-27T09:07:34.198734Z DEBUG nymdial_bdk::client: call 14 took 2.71s
+2026-12-27T09:07:36.395260Z DEBUG nymdial_bdk::client: call 15 took 2.19s
+2026-12-27T09:07:38.849647Z DEBUG nymdial_bdk::client: call 16 took 2.45s
+2026-12-27T09:07:42.441079Z DEBUG nymdial_bdk::client: call 17 took 3.59s
+2026-12-27T09:07:43.572617Z DEBUG nymdial_bdk::client: call 18 took 1.13s
+2026-12-27T09:07:45.794856Z DEBUG nymdial_bdk::client: call 19 took 2.22s
+2026-12-27T09:07:51.268055Z DEBUG nymdial_bdk::client: call 20 took 5.47s
+2026-12-27T09:07:55.703076Z DEBUG nymdial_bdk::client: call 21 took 4.43s
+2026-12-27T09:08:04.150610Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 541 missing while later frames waited 1.501273551s, skipping to 543 (1 messages pending)
+2026-12-27T09:08:04.150650Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:04.936264Z DEBUG nymdial_bdk::client: call 22 took 9.23s
+2026-12-27T09:08:08.319846Z DEBUG nymdial_bdk::client: call 23 took 3.38s
+2026-12-27T09:08:11.067853Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 551 missing while later frames waited 1.501025483s, skipping to 552 (2 messages pending)
+2026-12-27T09:08:11.067918Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:17.903243Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 554 missing while later frames waited 1.501561315s, skipping to 555 (3 messages pending)
+2026-12-27T09:08:17.903314Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:22.150677Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 558 missing while later frames waited 1.500914302s, skipping to 559 (6 messages pending)
+2026-12-27T09:08:22.150728Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:27.926220Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 577 missing while later frames waited 1.501152474s, skipping to 578 (6 messages pending)
+2026-12-27T09:08:27.926263Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:30.217446Z DEBUG nymdial_bdk::client: call 24 took 21.90s
+2026-12-27T09:08:33.001606Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 593 missing while later frames waited 1.501245258s, skipping to 594 (2 messages pending)
+2026-12-27T09:08:33.001668Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:41.342601Z DEBUG nymdial_bdk::client: call 25 took 11.13s
+2026-12-27T09:08:50.323359Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 650 missing while later frames waited 1.501180752s, skipping to 651 (7 messages pending)
+2026-12-27T09:08:50.323416Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:51.517576Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 657 missing while later frames waited 1.5007886s, skipping to 658 (6 messages pending)
+2026-12-27T09:08:51.517641Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:59.255225Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 666 missing while later frames waited 1.501647328s, skipping to 667 (1 messages pending)
+2026-12-27T09:08:59.255289Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:08:59.258490Z DEBUG nymdial_bdk::client: call 26 took 17.92s
+2026-12-27T09:09:02.064133Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 669 missing while later frames waited 1.501530267s, skipping to 670 (2 messages pending)
+2026-12-27T09:09:02.064227Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:09:07.377108Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 688 missing while later frames waited 1.501660234s, skipping to 689 (9 messages pending)
+2026-12-27T09:09:07.377177Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:09:09.876682Z DEBUG nymdial_bdk::client: call 27 took 10.62s
+2026-12-27T09:09:19.348469Z DEBUG nymdial_bdk::client: call 28 took 9.47s
+2026-12-27T09:09:25.895045Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 772 missing while later frames waited 1.501280161s, skipping to 773 (7 messages pending)
+2026-12-27T09:09:25.895107Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:09:26.073054Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0x3c275e78a4383fe2): seq 774 missing while later frames waited 1.500980661s, skipping to 775 (6 messages pending)
+2026-12-27T09:09:26.073117Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-27T09:09:27.135573Z DEBUG nymdial_bdk::client: call 29 took 7.79s
+2026-12-27T09:09:27.170336Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-27T09:09:27.170417Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=585 packets_received=860
+2026-12-27T09:09:27.170438Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-27T09:09:27.170890Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-27T09:09:27.171123Z  INFO nym_smolmix::tunnel: Tunnel shut down
