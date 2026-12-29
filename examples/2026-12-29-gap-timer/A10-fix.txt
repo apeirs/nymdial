@@ -1,0 +1,64 @@
+start 2026-12-29 17:33:29
+end 2026-12-29 17:35:14 rc=0 secs=105.393664600
+--- output
+balance       0 sat (0.00000000 BTC)
+              confirmed 0, unconfirmed 0, immature 0
+transactions  289 (unspent outputs: 0)
+height        982192 on bitcoin
+server        electrum.blockstream.info:50002, certificate valid under the public CAs
+              sha256 36:EB:58:50:F2:7E:96:72:59:B8:5A:8A:DE:37:58:8F:FA:06:0B:22:D8:CE:C5:DF:40:A3:2D:50:3C:9B:44:7A
+exit          node 2906 (FI), 185.100.86.119, 2a06:1700:1:13::21
+time          105.4 s (11.2 s of it to start the mixnet client), 1 connection to the server
+--- log
+starting the mixnet client ...
+2026-12-29T16:33:29.724333Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-29T16:33:32.858942Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-29T16:33:33.017017Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at 8MDXPLjpXb23mZhQ2cWsMAocUorm94DvL6Mi7Lw9jNjt.BVNDeF9nR3ymtH86wpjFgV5TyQrBQizDPtec2Sjhe6F6@2cH2CxSKHtR4NXSm4aVCTESkqdEkduCoHvYqxytNGma9
+2026-12-29T16:33:33.924048Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.73.146, IPv6: fc00::4992, MTU: 1500
+2026-12-29T16:33:33.924089Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.73.146
+2026-12-29T16:33:33.924098Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-29T16:33:40.322280Z  INFO nymdial::dialer: health check: DoH via quad9 in 6.4s
+2026-12-29T16:33:40.322312Z  INFO nymdial::rotate: node 2906 (FI): tunnel up in 10.6s
+exit node 2906 (FI), 185.100.86.119, 2a06:1700:1:13::21, up after 11.2 s; syncing with electrum.blockstream.info:50002 ...
+2026-12-29T16:33:41.207356Z DEBUG nymdial::dialer: electrum.blockstream.info -> [23.155.96.131] via quad9
+2026-12-29T16:33:46.557072Z DEBUG nymdial_bdk::client: call 1 took 1.58µs
+2026-12-29T16:33:47.912217Z DEBUG nymdial_bdk::client: call 2 took 1.35s
+2026-12-29T16:33:48.898816Z DEBUG nymdial_bdk::client: call 3 took 986.58ms
+2026-12-29T16:33:50.046095Z DEBUG nymdial_bdk::client: call 4 took 1.15s
+2026-12-29T16:33:52.741092Z DEBUG nymdial_bdk::client: call 5 took 2.69s
+2026-12-29T16:33:55.316683Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xa8e0a4eda80d4e7e): seq 45 missing while later frames waited 1.500829765s, skipping to 46 (2 messages pending)
+2026-12-29T16:33:55.316714Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-29T16:34:00.122525Z DEBUG nymdial_bdk::client: call 6 took 7.38s
+2026-12-29T16:34:03.630029Z DEBUG nymdial_bdk::client: call 7 took 3.51s
+2026-12-29T16:34:06.376701Z DEBUG nymdial_bdk::client: call 8 took 2.75s
+2026-12-29T16:34:09.464036Z DEBUG nymdial_bdk::client: call 9 took 3.09s
+2026-12-29T16:34:12.141289Z DEBUG nymdial_bdk::client: call 10 took 2.68s
+2026-12-29T16:34:15.973816Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xa8e0a4eda80d4e7e): seq 424 missing while later frames waited 1.501220428s, skipping to 425 (2 messages pending)
+2026-12-29T16:34:15.973859Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-29T16:34:16.977278Z DEBUG nymdial_bdk::client: call 11 took 4.83s
+2026-12-29T16:34:20.094349Z DEBUG nymdial_bdk::client: call 12 took 3.12s
+2026-12-29T16:34:22.550658Z DEBUG nymdial_bdk::client: call 13 took 2.46s
+2026-12-29T16:34:23.535720Z DEBUG nymdial_bdk::client: call 14 took 985.02ms
+2026-12-29T16:34:26.476816Z DEBUG nymdial_bdk::client: call 15 took 2.94s
+2026-12-29T16:34:29.389833Z DEBUG nymdial_bdk::client: call 16 took 2.91s
+2026-12-29T16:34:38.014670Z DEBUG nymdial_bdk::client: call 17 took 8.62s
+2026-12-29T16:34:39.051251Z DEBUG nymdial_bdk::client: call 18 took 1.04s
+2026-12-29T16:34:42.356855Z DEBUG nymdial_bdk::client: call 19 took 3.30s
+2026-12-29T16:34:45.366001Z DEBUG nymdial_bdk::client: call 20 took 3.01s
+2026-12-29T16:34:47.558053Z DEBUG nymdial_bdk::client: call 21 took 2.19s
+2026-12-29T16:34:49.583978Z DEBUG nymdial_bdk::client: call 22 took 2.03s
+2026-12-29T16:34:50.829490Z DEBUG nymdial_bdk::client: call 23 took 1.25s
+2026-12-29T16:34:54.090983Z DEBUG nymdial_bdk::client: call 24 took 3.26s
+2026-12-29T16:34:56.999667Z DEBUG nymdial_bdk::client: call 25 took 2.91s
+2026-12-29T16:34:59.944976Z DEBUG nymdial_bdk::client: call 26 took 2.95s
+2026-12-29T16:35:04.736314Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xa8e0a4eda80d4e7e): seq 703 missing while later frames waited 1.500635204s, skipping to 704 (45 messages pending)
+2026-12-29T16:35:04.736360Z  WARN nym_sdk::ipr_wrapper::ip_mix_stream: dropping lost mixnet messages: stream data lost: skipped missing messages (reorder buffer overflow or gap timeout)
+2026-12-29T16:35:06.028663Z DEBUG nymdial_bdk::client: call 27 took 6.08s
+2026-12-29T16:35:06.672844Z  WARN nym_sdk::mixnet::stream: Stream StreamId(0xa8e0a4eda80d4e7e): dropping old seq 703 (expected >= 752)
+2026-12-29T16:35:11.749471Z DEBUG nymdial_bdk::client: call 28 took 5.72s
+2026-12-29T16:35:14.466956Z DEBUG nymdial_bdk::client: call 29 took 2.72s
+2026-12-29T16:35:14.483791Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-29T16:35:14.483832Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=355 packets_received=1190
+2026-12-29T16:35:14.483850Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-29T16:35:14.484046Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-29T16:35:14.484067Z  INFO nym_smolmix::tunnel: Tunnel shut down

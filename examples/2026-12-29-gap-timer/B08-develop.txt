@@ -1,0 +1,57 @@
+start 2026-12-29 17:33:20
+end 2026-12-29 17:34:48 rc=0 secs=88.192658458
+--- output
+balance       0 sat (0.00000000 BTC)
+              confirmed 0, unconfirmed 0, immature 0
+transactions  289 (unspent outputs: 0)
+height        982192 on bitcoin
+server        electrum.blockstream.info:50002, certificate valid under the public CAs
+              sha256 36:EB:58:50:F2:7E:96:72:59:B8:5A:8A:DE:37:58:8F:FA:06:0B:22:D8:CE:C5:DF:40:A3:2D:50:3C:9B:44:7A
+exit          node 3097 (IT), 57.131.28.186
+time          88.2 s (8.3 s of it to start the mixnet client), 1 connection to the server
+--- log
+starting the mixnet client ...
+2026-12-29T16:33:20.658865Z  INFO nymdial::dialer: nym-api lists 100 IPR exits
+2026-12-29T16:33:22.506733Z  WARN nym_gateway_client::client: Not enough bandwidth. Trying to get more bandwidth, this might take a while
+2026-12-29T16:33:22.586654Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connecting to IP packet router at DPG41qbZQD5r5RpurVZ3skEXrAtf3xXUGi9DUyRNoowc.8e612KLKvezWZhpPW1RWGcuLpW4HNQ95yQMaz1vztG1g@3Lz3iQncjYZWZoz6mv3H3Jhn5kDTmnigXR5MbZ8DxtQR
+2026-12-29T16:33:23.497279Z  INFO nym_sdk::ipr_wrapper::ip_mix_stream: Connected — IPv4: 10.0.17.1, IPv6: fc00::1101, MTU: 1500
+2026-12-29T16:33:23.497325Z  INFO nym_smolmix::tunnel: Tunnel ready, allocated IP: 10.0.17.1
+2026-12-29T16:33:23.497383Z  INFO nym_smolmix::bridge: Starting bridge
+2026-12-29T16:33:28.522546Z  INFO nymdial::dialer: health check: DoH via quad9 in 5.0s
+2026-12-29T16:33:28.522578Z  INFO nymdial::rotate: node 3097 (IT): tunnel up in 7.9s
+exit node 3097 (IT), 57.131.28.186, up after 8.3 s; syncing with electrum.blockstream.info:50002 ...
+2026-12-29T16:33:29.387501Z DEBUG nymdial::dialer: electrum.blockstream.info -> [23.155.96.131] via quad9
+2026-12-29T16:33:33.339368Z DEBUG nymdial_bdk::client: call 1 took 993.00ns
+2026-12-29T16:33:34.324519Z DEBUG nymdial_bdk::client: call 2 took 985.06ms
+2026-12-29T16:33:35.087291Z DEBUG nymdial_bdk::client: call 3 took 762.75ms
+2026-12-29T16:33:35.711953Z DEBUG nymdial_bdk::client: call 4 took 624.62ms
+2026-12-29T16:33:38.078390Z DEBUG nymdial_bdk::client: call 5 took 2.37s
+2026-12-29T16:33:45.477014Z DEBUG nymdial_bdk::client: call 6 took 7.40s
+2026-12-29T16:33:51.091362Z DEBUG nymdial_bdk::client: call 7 took 5.61s
+2026-12-29T16:33:54.066510Z DEBUG nymdial_bdk::client: call 8 took 2.97s
+2026-12-29T16:33:57.203070Z DEBUG nymdial_bdk::client: call 9 took 3.14s
+2026-12-29T16:33:59.974022Z DEBUG nymdial_bdk::client: call 10 took 2.77s
+2026-12-29T16:34:02.086304Z DEBUG nymdial_bdk::client: call 11 took 2.11s
+2026-12-29T16:34:04.817213Z DEBUG nymdial_bdk::client: call 12 took 2.73s
+2026-12-29T16:34:07.003591Z DEBUG nymdial_bdk::client: call 13 took 2.18s
+2026-12-29T16:34:08.068669Z DEBUG nymdial_bdk::client: call 14 took 1.07s
+2026-12-29T16:34:10.068365Z DEBUG nymdial_bdk::client: call 15 took 2.00s
+2026-12-29T16:34:11.069262Z DEBUG nymdial_bdk::client: call 16 took 1.00s
+2026-12-29T16:34:13.017310Z DEBUG nymdial_bdk::client: call 17 took 1.95s
+2026-12-29T16:34:13.831934Z DEBUG nymdial_bdk::client: call 18 took 814.58ms
+2026-12-29T16:34:15.904251Z DEBUG nymdial_bdk::client: call 19 took 2.07s
+2026-12-29T16:34:18.032300Z DEBUG nymdial_bdk::client: call 20 took 2.13s
+2026-12-29T16:34:20.062601Z DEBUG nymdial_bdk::client: call 21 took 2.03s
+2026-12-29T16:34:22.012889Z DEBUG nymdial_bdk::client: call 22 took 1.95s
+2026-12-29T16:34:22.967088Z DEBUG nymdial_bdk::client: call 23 took 954.17ms
+2026-12-29T16:34:25.266330Z DEBUG nymdial_bdk::client: call 24 took 2.30s
+2026-12-29T16:34:30.497495Z DEBUG nymdial_bdk::client: call 25 took 5.23s
+2026-12-29T16:34:35.372259Z DEBUG nymdial_bdk::client: call 26 took 4.87s
+2026-12-29T16:34:41.275700Z DEBUG nymdial_bdk::client: call 27 took 5.90s
+2026-12-29T16:34:45.686160Z DEBUG nymdial_bdk::client: call 28 took 4.41s
+2026-12-29T16:34:48.419107Z DEBUG nymdial_bdk::client: call 29 took 2.73s
+2026-12-29T16:34:48.432246Z  INFO nym_smolmix::tunnel: Shutting down tunnel
+2026-12-29T16:34:48.432288Z  INFO nym_smolmix::bridge: Bridge received shutdown signal packets_sent=437 packets_received=1334
+2026-12-29T16:34:48.432306Z  INFO nym_smolmix::bridge: Disconnecting from mixnet...
+2026-12-29T16:34:48.432468Z  INFO nym_smolmix::bridge: Disconnected
+2026-12-29T16:34:48.432477Z  INFO nym_smolmix::tunnel: Tunnel shut down
